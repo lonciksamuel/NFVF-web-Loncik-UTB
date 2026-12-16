@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galerie – Jak Vltavská filharmonie vzniká</title>
+<meta name="description" content="Vizualizace budovy, okamžiky z přípravy projektu a lidé, kteří u toho jsou. Materiály ke stažení pro média.">
+<meta name="theme-color" content="#ebebeb">
+<link rel="icon" href="img/logo-vfh-modra.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Rinter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/papir.css?v=33h">
+<link rel="stylesheet" href="css/stranky.css?v=30k">
+<link rel="stylesheet" href="css/galerie.css?v=30c">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="hdr">
+  <a class="brand" href="index.html" aria-label="Vltava Philharmonic Hall Prague – úvod"><img src="img/logo-vfh-modra.png" alt="Vltava Philharmonic Hall Prague" width="120" height="70"></a>
+  <nav class="nav" aria-label="Hlavní menu"><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html" aria-current="page">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  <a class="link hdr__cta" href="podporte.html"><span>Podpořte</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html" aria-current="page">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+
+<main id="obsah">
+
+<!-- Galerie 3.0 (15. 12. 2026, PLAN-galerie-3.0.md): Pro média (čierny panel, od 16. 12. 2026 navrchu) → čísla → mozaika fotiek.
+     Texty doslovne z podkladu (4.7). Pôvodná stránka v _archiv/2026-12-15-galerie-magazin/. -->
+
+<h1 class="sr">Jak Vltavská filharmonie vzniká</h1>
+
+<!-- 1 · Pro média (od 16. 12. 2026 navrchu stránky, predtým na konci): čierny panel, materiály ako riadky (hover = páska) -->
+<section class="section g-media" id="media" aria-labelledby="media-title">
+  <div class="panel">
+    <div class="wrap g-media__grid">
+      <div class="g-media__head">
+        <p class="mark strip head-mark grow" data-no-reveal>Pro média</p>
+        <h2 id="media-title">Materiály ke stažení</h2>
+        <p class="perex">Fotografie a&nbsp;vizualizace v&nbsp;tiskové kvalitě, loga a&nbsp;tiskové zprávy fondu. Při použití uveďte zdroj.</p>
+        <a class="link" href="kontakt.html#media"><span>Kontakt pro média</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+      <ul class="g-docs">
+        <li><a class="g-doc" href="#"><h3 class="g-doc__name"><span>Tiskový balíček</span></h3><p class="g-doc__what">Vybrané fotografie a&nbsp;vizualizace</p><span class="g-doc__fmt">ZIP <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3v12M5 10l5 5 5-5"/></svg></span></a></li>
+        <li><a class="g-doc" href="#"><h3 class="g-doc__name"><span>Logo fondu</span></h3><span class="g-doc__fmt">SVG, PNG <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3v12M5 10l5 5 5-5"/></svg></span></a></li>
+        <li><a class="g-doc" href="#"><h3 class="g-doc__name"><span>Tiskové zprávy</span></h3><span class="g-doc__fmt">Archiv <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span></a></li>
+        <li><div class="g-doc g-doc--terms"><h3 class="g-doc__name">Podmínky užití</h3><p class="g-doc__what">Vizualizace © BIG / Vltavská filharmonie</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Čísla (od 16. 12. 2026 pod Pro média; 15. 12. 2026: páska, nadpis, perex a odkaz Pro média nad nimi odstránené, h1 len pre čítačku).
+     Čísla sú filter (počet fotiek v kategórii, dobehnú od nuly); vybrané modré, ostatné čierne. -->
+<section class="g-head" aria-label="Filtr fotografií" data-gal-filters>
+  <div class="wrap">
+    <div class="g-nums" role="group" aria-label="Filtr fotografií" data-view>
+      <button class="g-num" type="button" data-filter="all" aria-pressed="true" aria-controls="galerie"><span class="g-num__n" data-count>28</span><span class="g-num__t"><span>Vše</span></span></button>
+      <button class="g-num" type="button" data-filter="vizualizace" aria-pressed="false" aria-controls="galerie"><span class="g-num__n" data-count>16</span><span class="g-num__t"><span>Vizualizace</span></span></button>
+      <button class="g-num" type="button" data-filter="projekt" aria-pressed="false" aria-controls="galerie"><span class="g-num__n" data-count>6</span><span class="g-num__t"><span>Projekt a&nbsp;soutěž</span></span></button>
+      <button class="g-num" type="button" data-filter="lide" aria-pressed="false" aria-controls="galerie"><span class="g-num__n" data-count>6</span><span class="g-num__t"><span>Lidé a&nbsp;akce</span></span></button>
+      <button class="g-num g-num--planned" type="button" data-filter="stavba" aria-pressed="false" aria-controls="galerie"><span class="g-num__n">0</span><span class="g-num__t"><span>Stavba · od 2028</span></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Mozaika od okraja po okraj (js/galerie.js): pásy „veľká vizualizácia + štyri menšie“, zvyšok v radoch; klik = prehliadač
+     so šípkami. Bez JS obyčajná mriežka a odkazy na fotky. Veľké dlaždice len pre fotky vo vysokom rozlíšení (data-big),
+     fotky z fotky/os/ majú 520 px. -->
+<section class="g-gal" aria-label="Fotografie">
+  <div class="gal" id="galerie" aria-live="polite">
+      <a class="gal__tile" href="fotky/uvod/noc-2560.jpg" data-cat="vizualizace" data-cap="Exteriér budovy" data-credit="Vizualizace © BIG" data-big><img src="fotky/uvod/noc-1440.jpg" srcset="fotky/uvod/noc-900.jpg 900w, fotky/uvod/noc-1440.jpg 1440w" sizes="(max-width: 760px) 100vw, 50vw" alt="Exteriér budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Exteriér budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/exteriery_01.jpg" data-cat="vizualizace" data-cap="Exteriér budovy" data-credit="Vizualizace © BIG"><img src="fotky/os/exteriery_01.jpg" alt="Exteriér budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Exteriér budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/exteriery_03.jpg" data-cat="vizualizace" data-cap="Exteriér budovy" data-credit="Vizualizace © BIG"><img src="fotky/os/exteriery_03.jpg" alt="Exteriér budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Exteriér budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/exteriery_05.jpg" data-cat="vizualizace" data-cap="Exteriér budovy" data-credit="Vizualizace © BIG"><img src="fotky/os/exteriery_05.jpg" alt="Exteriér budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Exteriér budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/exteriery_06.jpg" data-cat="vizualizace" data-cap="Exteriér budovy" data-credit="Vizualizace © BIG"><img src="fotky/os/exteriery_06.jpg" alt="Exteriér budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Exteriér budovy</span></span></a>
+      <a class="gal__tile" href="fotky/uvod/most-2560.jpg" data-cat="vizualizace" data-cap="Exteriér budovy" data-credit="Vizualizace © BIG" data-big><img src="fotky/uvod/most-1440.jpg" srcset="fotky/uvod/most-900.jpg 900w, fotky/uvod/most-1440.jpg 1440w" sizes="(max-width: 760px) 100vw, 50vw" alt="Exteriér budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Exteriér budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/verejny_prostor_01.jpg" data-cat="vizualizace" data-cap="Veřejný prostor u budovy" data-credit="Vizualizace © BIG"><img src="fotky/os/verejny_prostor_01.jpg" alt="Veřejný prostor u budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Veřejný prostor u budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/verejny_prostor_02.jpg" data-cat="vizualizace" data-cap="Veřejný prostor u budovy" data-credit="Vizualizace © BIG"><img src="fotky/os/verejny_prostor_02.jpg" alt="Veřejný prostor u budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Veřejný prostor u budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/verejny_prostor_03.jpg" data-cat="vizualizace" data-cap="Veřejný prostor u budovy" data-credit="Vizualizace © BIG"><img src="fotky/os/verejny_prostor_03.jpg" alt="Veřejný prostor u budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Veřejný prostor u budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/foyer_01.jpg" data-cat="vizualizace" data-cap="Foyer" data-credit="Vizualizace © BIG"><img src="fotky/os/foyer_01.jpg" alt="Foyer" loading="lazy" decoding="async"><span class="gal__cap"><span>Foyer</span></span></a>
+      <a class="gal__tile" href="fotky/uvod/arch-strecha-1802.jpg" data-cat="vizualizace" data-cap="Veřejný prostor u budovy" data-credit="Vizualizace © BIG" data-big><img src="fotky/uvod/arch-strecha-1440.jpg" srcset="fotky/uvod/arch-strecha-900.jpg 900w, fotky/uvod/arch-strecha-1440.jpg 1440w" sizes="(max-width: 760px) 100vw, 50vw" alt="Veřejný prostor u budovy" loading="lazy" decoding="async"><span class="gal__cap"><span>Veřejný prostor u budovy</span></span></a>
+      <a class="gal__tile" href="fotky/os/sal_hlavni.jpg" data-cat="vizualizace" data-cap="Hlavní sál" data-credit="Vizualizace © BIG"><img src="fotky/os/sal_hlavni.jpg" alt="Hlavní sál" loading="lazy" decoding="async"><span class="gal__cap"><span>Hlavní sál</span></span></a>
+      <a class="gal__tile" href="fotky/os/saly_hlavni.jpg" data-cat="vizualizace" data-cap="Hlavní sál" data-credit="Vizualizace © BIG"><img src="fotky/os/saly_hlavni.jpg" alt="Hlavní sál" loading="lazy" decoding="async"><span class="gal__cap"><span>Hlavní sál</span></span></a>
+      <a class="gal__tile" href="fotky/os/saly_skolni.jpg" data-cat="vizualizace" data-cap="Školní sál" data-credit="Vizualizace © BIG"><img src="fotky/os/saly_skolni.jpg" alt="Školní sál" loading="lazy" decoding="async"><span class="gal__cap"><span>Školní sál</span></span></a>
+      <a class="gal__tile" href="fotky/os/interiery_01.jpg" data-cat="vizualizace" data-cap="Interiér" data-credit="Vizualizace © BIG"><img src="fotky/os/interiery_01.jpg" alt="Interiér" loading="lazy" decoding="async"><span class="gal__cap"><span>Interiér</span></span></a>
+      <a class="gal__tile" href="fotky/uvod/arch-sal-1536.jpg" data-cat="vizualizace" data-cap="Hlavní sál" data-credit="Vizualizace © BIG" data-big><img src="fotky/uvod/arch-sal-1440.jpg" srcset="fotky/uvod/arch-sal-900.jpg 900w, fotky/uvod/arch-sal-1440.jpg 1440w" sizes="(max-width: 760px) 100vw, 50vw" alt="Hlavní sál" loading="lazy" decoding="async"><span class="gal__cap"><span>Hlavní sál</span></span></a>
+      <a class="gal__tile" href="fotky/os/vyhlaseni_01.jpg" data-cat="projekt" data-cap="Vyhlášení architektonické soutěže" data-credit="Projekt a soutěž"><img src="fotky/os/vyhlaseni_01.jpg" alt="Vyhlášení architektonické soutěže" loading="lazy" decoding="async"><span class="gal__cap"><span>Vyhlášení architektonické soutěže</span></span></a>
+      <a class="gal__tile" href="fotky/os/vyhlaseni_02.jpg" data-cat="projekt" data-cap="Vyhlášení architektonické soutěže" data-credit="Projekt a soutěž"><img src="fotky/os/vyhlaseni_02.jpg" alt="Vyhlášení architektonické soutěže" loading="lazy" decoding="async"><span class="gal__cap"><span>Vyhlášení architektonické soutěže</span></span></a>
+      <a class="gal__tile" href="fotky/os/vyhlaseni_03.jpg" data-cat="projekt" data-cap="Vyhlášení architektonické soutěže" data-credit="Projekt a soutěž"><img src="fotky/os/vyhlaseni_03.jpg" alt="Vyhlášení architektonické soutěže" loading="lazy" decoding="async"><span class="gal__cap"><span>Vyhlášení architektonické soutěže</span></span></a>
+      <a class="gal__tile" href="fotky/os/vyhlaseni_04.jpg" data-cat="projekt" data-cap="Vyhlášení architektonické soutěže" data-credit="Projekt a soutěž"><img src="fotky/os/vyhlaseni_04.jpg" alt="Vyhlášení architektonické soutěže" loading="lazy" decoding="async"><span class="gal__cap"><span>Vyhlášení architektonické soutěže</span></span></a>
+      <a class="gal__tile" href="fotky/os/vyhlaseni_05.jpg" data-cat="projekt" data-cap="Vyhlášení architektonické soutěže" data-credit="Projekt a soutěž"><img src="fotky/os/vyhlaseni_05.jpg" alt="Vyhlášení architektonické soutěže" loading="lazy" decoding="async"><span class="gal__cap"><span>Vyhlášení architektonické soutěže</span></span></a>
+      <a class="gal__tile" href="fotky/os/vyhlaseni_06.jpg" data-cat="projekt" data-cap="Vyhlášení architektonické soutěže" data-credit="Projekt a soutěž"><img src="fotky/os/vyhlaseni_06.jpg" alt="Vyhlášení architektonické soutěže" loading="lazy" decoding="async"><span class="gal__cap"><span>Vyhlášení architektonické soutěže</span></span></a>
+      <a class="gal__tile" href="fotky/os/navsteva_01.jpg" data-cat="lide" data-cap="Návštěva místa budoucí filharmonie" data-credit="Lidé a akce"><img src="fotky/os/navsteva_01.jpg" alt="Návštěva místa budoucí filharmonie" loading="lazy" decoding="async"><span class="gal__cap"><span>Návštěva místa budoucí filharmonie</span></span></a>
+      <a class="gal__tile" href="fotky/os/navsteva_02.jpg" data-cat="lide" data-cap="Návštěva místa budoucí filharmonie" data-credit="Lidé a akce"><img src="fotky/os/navsteva_02.jpg" alt="Návštěva místa budoucí filharmonie" loading="lazy" decoding="async"><span class="gal__cap"><span>Návštěva místa budoucí filharmonie</span></span></a>
+      <a class="gal__tile" href="fotky/os/navsteva_03.jpg" data-cat="lide" data-cap="Návštěva místa budoucí filharmonie" data-credit="Lidé a akce"><img src="fotky/os/navsteva_03.jpg" alt="Návštěva místa budoucí filharmonie" loading="lazy" decoding="async"><span class="gal__cap"><span>Návštěva místa budoucí filharmonie</span></span></a>
+      <a class="gal__tile" href="fotky/os/participace_01.jpg" data-cat="lide" data-cap="Participace veřejnosti" data-credit="Lidé a akce"><img src="fotky/os/participace_01.jpg" alt="Participace veřejnosti" loading="lazy" decoding="async"><span class="gal__cap"><span>Participace veřejnosti</span></span></a>
+      <a class="gal__tile" href="fotky/os/participace_02.jpg" data-cat="lide" data-cap="Participace veřejnosti" data-credit="Lidé a akce"><img src="fotky/os/participace_02.jpg" alt="Participace veřejnosti" loading="lazy" decoding="async"><span class="gal__cap"><span>Participace veřejnosti</span></span></a>
+      <a class="gal__tile" href="fotky/os/participace_03.jpg" data-cat="lide" data-cap="Participace veřejnosti" data-credit="Lidé a akce"><img src="fotky/os/participace_03.jpg" alt="Participace veřejnosti" loading="lazy" decoding="async"><span class="gal__cap"><span>Participace veřejnosti</span></span></a>
+  </div>
+  <div class="g-empty" hidden>
+    <p class="g-empty__t" data-no-reveal>Fotografie ze stavby přibudou se zahájením výstavby v&nbsp;roce 2028.</p>
+    <div class="sq-line" aria-hidden="true"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-cols">
+      <div><h3>Nadační fond VF</h3><ul><li><a href="pribeh.html#fond">Kdo za tím stojí</a></li><li><a href="pribeh.html#transparentnost">Transparentnost</a></li><li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li></ul></div>
+      <div><h3>Web</h3><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="podporte.html">Podpořte</a></li></ul></div>
+      <div><h3>Pro</h3><ul><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="galerie.html#media">Pro média</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="otazky.html">Časté otázky</a></li></ul></div>
+      <div><h3>Ekosystém</h3><ul><li><a href="https://www.vltavskafilharmonie.cz">vltavskafilharmonie.cz</a></li><li><a href="vydrzte.html">vydrzte.cz</a></li><li><a href="#">Sociální sítě</a></li></ul></div>
+    </div>
+    <div class="ftr-legal"><span>© Nadační fond Vltavské filharmonie, 2026</span><span>U Radnice 10/2, 110 00 Praha 1</span><a href="mailto:office@nadacnifondvf.cz">office@nadacnifondvf.cz</a><span>Informace odpovídají stavu projektu k říjnu 2026.</span></div>
+    <p class="ftr-word" aria-hidden="true">Stavíme spolu</p>
+  </div>
+</footer>
+
+<script src="js/papir.js?v=31p"></script>
+<script src="js/papir-odhalenie.js?v=30i"></script>
+<script src="js/uvod-sceny.js?v=30q"></script>
+<script src="js/stranky.js?v=30h"></script>
+<script src="js/galerie.js?v=30a"></script>
+</body>
+</html>

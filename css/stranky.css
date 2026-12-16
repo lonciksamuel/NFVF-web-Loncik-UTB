@@ -1,0 +1,450 @@
+/* ==========================================================================
+   NFVF 3.0 – podstránky na systéme úvodu (vznikli s Příběhom 8. 12. 2026, PLAN-pribeh-3.0.md).
+   Stojí na css/papir.css (páska, scény, čierne panely, maska stĺpcov). Komponenty (rez budovou, dock,
+   veľké čísla, riadky „jedna vec = jeden fakt“, rozbaľovacie otázky…) zdieľajú ďalšie stránky,
+   ich vlastné časti sú v css/<stranka>.css (napr. css/partnerstvi.css). Pohyb len pre prefers-reduced-motion:
+   no-preference, triedu .is-on píše js/uvod-sceny.js ([data-view], .grow), rez, dock a os riadi js/stranky.js.
+   ========================================================================== */
+
+:root { --planned-text: #84847f; }   
+.t-dot { font-family: var(--font-t); }   /* Rinter nemá stredovú bodku */   /* plánované roky osi: tlmené, ale 3,1 : 1 na papieri (veľké písmo) */
+
+/* ---------- 1 · Úvod: len písmo ---------- */
+.p-head { display: flex; flex-direction: column; min-height: calc(100svh - var(--hdr)); padding-bottom: clamp(36px, 7vh, 80px); }
+.p-head__top { display: grid; padding-top: clamp(16px, 4vh, 40px); }
+.p-head__mark { justify-self: end; margin: 0 0 clamp(28px, 8vh, 96px); }
+.p-head h1 { font-size: clamp(3rem, 8vw, 9rem); line-height: .95; letter-spacing: -.03em; color: var(--black); }
+.p-head h1 span { display: block; }
+.p-head__foot { margin-top: auto; padding-top: 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(40px, 6vw, 112px); }
+.p-head__foot > * { grid-column: 2; }
+.p-head__foot .perex { margin: 0; }
+.p-head__foot .link { justify-self: start; }
+
+/* fotka v hmle: od okraja po okraj, odkryje sa cez masku stĺpcov (css/papir.css .wipe), popisok na páske */
+.p-photo .scene__media { margin: 0; }
+.p-photo .p-photo__caption { position: absolute; z-index: 4; right: var(--edge); bottom: var(--edge); font-size: var(--fs-mark); }
+
+/* ---------- 2 · Vize ---------- */
+.p-vize__grid { align-items: start; }
+.p-vize h2 { max-width: 12ch; margin-bottom: 24px; }
+.quote { margin: 0; }
+.quote blockquote { margin: 0; }
+.quote blockquote p {
+  max-width: 24ch; margin: 0; padding-left: .42em; text-indent: -.42em;
+  font-family: var(--font-r); font-size: clamp(1.75rem, .8rem + 2.4vw, 3.25rem); line-height: 1.06; letter-spacing: -.015em; color: var(--black);
+}
+.quote figcaption { margin-top: 22px; padding-left: clamp(.75rem, .4rem + 1vw, 1.4rem); font: 500 var(--fs-small)/1.4 var(--font-t); color: var(--ink-2); }
+.quote--dark blockquote p { color: var(--ink); }
+.p-residents { display: grid; justify-items: end; margin-top: clamp(64px, 9vw, 136px); padding: 0 var(--edge) 0 var(--gutter); }
+.p-residents__label { margin: 0 0 12px; font: 500 var(--fs-small)/1.4 var(--font-t); color: var(--ink-2); text-align: right; }
+.p-residents__list { display: grid; justify-items: end; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.p-residents__list .strip { font-size: var(--fs-mark); text-align: right; }
+
+/* ---------- 3 · Sály: čierny pás od okraja po okraj ---------- */
+.p-saly .panel { row-gap: clamp(56px, 7vw, 112px); padding-block: clamp(80px, 9vw, 150px); }
+.p-saly__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 112px); align-items: end; }
+.p-saly__head h2 { max-width: 12ch; margin-bottom: 20px; }
+.p-fig { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 .6em; margin: 0; max-width: none; }
+.p-fig__num { font-family: var(--font-r); font-size: clamp(4.5rem, 1rem + 10vw, 11rem); line-height: .86; letter-spacing: -.02em; color: var(--blue); }
+.p-fig__label { max-width: 14ch; font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); }
+
+/* Rez budovou: schéma (SVG obrys, zem, rieka, metro) a miestnosti ako tlačidlá v percentách plochy.
+   Aktívna miestnosť = modrý pás s čiernym textom (páska v čiernej ploche), vedľa veľké číslo a veta z podkladu. */
+.rez { display: grid; grid-template-columns: minmax(0, 3fr) minmax(260px, 1fr); gap: 20px clamp(32px, 4vw, 72px); align-items: end; }
+.rez__stage { position: relative; aspect-ratio: 16 / 9; }
+.rez__plan { position: absolute; inset: 0; }
+.rez__lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rez__lines path { fill: none; stroke: var(--ink); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.rez__lines .rez__ground { stroke: var(--line); stroke-width: 1px; }
+.rez__lines .rez__river { stroke: var(--blue); }
+.rez__lines .rez__metro { stroke: var(--ink-2); stroke-width: 1.5px; stroke-dasharray: 7 6; }
+.rez__tag { position: absolute; font: 500 12px/1 var(--font-t); letter-spacing: .02em; color: var(--ink-2); }
+.rez__tag--river { left: 0; top: calc(100% + 8px); color: var(--blue); }
+.rez__tag--metro { right: 0; top: calc(95% - 20px); }
+.rez__rooms { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }   /* klik prejde na .rez__part pod zoznamom */
+.rez__room { pointer-events: auto; }
+.rez__room, .rez__shape, .rez__part {
+  position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%);
+}
+.rez__room, .rez__part {
+  display: flex; align-items: flex-start; gap: .45em; padding: .7em .8em; margin: 0;
+  border: 1px solid var(--line); border-radius: 0; color: var(--ink); cursor: pointer; text-align: left;
+  font: 500 clamp(11px, .55rem + .35vw, 14px)/1.2 var(--font-t);
+  background: transparent linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 0 no-repeat;
+  transition: background-size .45s var(--ease), color .2s, border-color .2s;
+}
+.rez__room:hover, .rez__part:hover { border-color: var(--blue); color: var(--blue); }
+.rez__room[aria-pressed="true"], .rez__part.is-active { background-size: 100% 100%; border-color: var(--blue); color: var(--black); }
+.rez__room:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.rez__n { display: none; }
+/* terasy a strecha: stupňovitý pás pod obrysom strechy (clip-path podľa súradníc v SVG, prepočítané na plochu tlačidla) */
+.rez__room--roof, .rez__shape--roof, .rez__part--roof {
+  border: 0; padding: 0; background-color: var(--hair);
+  clip-path: polygon(0 88.37%, 21.59% 88.37%, 21.59% 60.47%, 43.18% 60.47%, 43.18% 0, 79.55% 0, 79.55% 51.16%, 100% 51.16%,
+    100% 62.79%, 78.18% 62.79%, 78.18% 11.63%, 44.55% 11.63%, 44.55% 72.09%, 22.95% 72.09%, 22.95% 100%, 0 100%);
+}
+.rez__roof-label { position: absolute; left: 46%; top: 0; height: 11.63%; display: flex; align-items: center; white-space: nowrap; }
+.rez__room--roof:focus-visible { outline: 0; background-color: rgba(0, 178, 255, .4); color: var(--blue); }   /* obrys by orezal clip-path */
+.rez__room--roof[aria-pressed="true"]:focus-visible { color: var(--black); }
+.rez__shape { display: none; }
+
+.rez__info { display: grid; align-self: stretch; align-content: end; padding-top: 18px; border-top: 1px solid var(--hair); }
+.js .rez__item { grid-area: 1 / 1; }   /* všetky na jednom mieste: panel má výšku najvyššieho, pri prepnutí nič neskáče */
+.rez__item[hidden] { display: block; visibility: hidden; }
+.rez__fig { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45em; margin: 0 0 14px; }
+.rez__num { font-family: var(--font-r); font-size: clamp(3.25rem, 1rem + 4.6vw, 6.5rem); line-height: .86; letter-spacing: -.02em; color: var(--blue); white-space: nowrap; }
+.rez__unit { font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); }
+.rez__item h3 { margin-bottom: 12px; color: var(--ink); }
+.rez__item p:not(.rez__fig) { margin: 0; max-width: 38ch; font-size: var(--fs-small); line-height: 1.55; color: var(--ink-2); }
+.rez__note { margin: 6px 0 0; font: 500 var(--fs-note)/1.3 var(--font-t); color: var(--ink-2); }
+
+/* štyri technológie: štítok a nadpis */
+.p-feats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 2.4vw, 40px); margin: 0; list-style: none; }
+.p-feats li { padding-top: 16px; border-top: 1px solid var(--hair); }
+.p-feats__label { margin: 0 0 12px; font: 500 var(--fs-note)/1.3 var(--font-t); color: var(--ink-2); }
+.p-feats h3 { color: var(--ink); }
+
+/* ---------- 4 · Vzdělávání ---------- */
+.p-learn h2 { max-width: 13ch; }
+.p-library { display: grid; justify-items: end; text-align: right; }
+.p-library__num { margin: 0 calc(var(--edge) - var(--gutter)) 0 0; max-width: none; font-family: var(--font-r); font-size: clamp(4.5rem, .5rem + 10vw, 11.5rem); line-height: .78; letter-spacing: -.02em; color: var(--black); white-space: nowrap; }
+.p-library__unit { margin: 16px calc(var(--edge) - var(--gutter)) 0 0; font-size: var(--fs-mark); }
+.p-library__text { margin: 24px 0 0; max-width: 40ch; font-size: var(--fs-small); color: var(--ink-2); }
+.p-library__text b { font-weight: 600; color: var(--ink); }
+.p-rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(20px, 2.4vw, 40px); margin: clamp(64px, 8vw, 120px) 0 0; list-style: none; }
+.p-rows li { padding-top: 16px; border-top: 1px solid var(--line); }
+.p-rows h3 { margin-bottom: 10px; }
+.p-rows p { margin: 0; max-width: 34ch; font-size: var(--fs-small); color: var(--ink-2); }
+
+/* ---------- 5 · Dům pro všechny ---------- */
+.p-dum h2 { max-width: 12ch; margin-bottom: 24px; }
+.p-green { display: grid; justify-items: end; text-align: right; }
+.p-green__list { display: grid; justify-items: end; gap: clamp(6px, 1vw, 14px); margin: 0 calc(var(--edge) - var(--gutter)) 0 0; padding: 0; list-style: none; }
+.p-green__list li { display: flex; align-items: baseline; gap: .3em; }
+.p-green__num { font-family: var(--font-r); font-size: clamp(4rem, .5rem + 9vw, 10rem); line-height: .82; letter-spacing: .03em; color: var(--black); }   /* vlajka „1“ v Rinteri by v 6 012 inak siahala na 0 */
+.p-green__unit { font-family: var(--font-r); font-size: var(--fs-mark); line-height: 1; letter-spacing: -.01em; }
+.p-green__unit sup { font-size: .55em; line-height: 0; vertical-align: .75em; }
+.p-green__note { margin: 22px 0 0; max-width: 34ch; font-size: var(--fs-small); color: var(--ink-2); }
+
+/* Dock fotiek (jazyk osi z úvodu): rad prekrývajúcich sa miniatúr, okolo kurzora sa zväčšia na mieste (js/stranky.js),
+   klik otvorí prehliadač (css/papir.css .photo-viewer). Dotyk a úzke okno: vodorovný pás bez zväčšenia. */
+.dock { --ph: clamp(56px, 5.4vw, 84px); display: flex; align-items: flex-end; margin: clamp(8px, 1.5vw, 24px) 0 0; padding: calc(var(--ph) * 1.5) var(--gutter) 0; }
+.dock__photo {
+  position: relative; z-index: var(--z, auto); flex: none; width: calc(var(--ph) * var(--a)); height: var(--ph); padding: 0; margin: 0; border: 0;
+  background: #d4d4d0; cursor: zoom-in; transform-origin: 50% 100%; transform: scale(var(--mag, 1)); transition: transform .2s var(--ease);
+}
+.dock__photo + .dock__photo { margin-left: calc(var(--ph) * var(--a) * -.3); }
+.dock__photo img { width: 100%; height: 100%; object-fit: cover; }
+.dock__photo:focus-visible { z-index: 40; outline: 2px solid var(--blue); outline-offset: 3px; }
+.dock--small { --ph: clamp(44px, 3.8vw, 60px); margin-top: 0; padding: calc(var(--ph) * 1.4) 0 0; }
+
+/* Prieskum: dve pásky na riadok, ČR čierna s modrým číslom, Praha modrá s čiernym */
+.survey { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px clamp(40px, 6vw, 112px); margin-top: clamp(72px, 9vw, 136px); }
+.survey__head h3 { margin-bottom: 14px; }
+.survey__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); }
+.survey__key { width: 14px; height: 14px; background: var(--black); }
+.survey__key--praha { margin-left: 12px; background: var(--blue); }
+.bars { display: grid; gap: clamp(24px, 3vw, 40px); margin: 0; padding: 0; list-style: none; }
+.bars__label { margin: 0 0 10px; font-family: var(--font-r); font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.01em; }
+.bar {
+  display: block; width: calc(var(--v) * 1%); min-width: 3.4em; padding: .06em .22em .04em;
+  background: var(--black); color: var(--blue); text-align: right;
+  font-family: var(--font-r); font-size: clamp(1.25rem, .9rem + 1vw, 1.875rem); line-height: 1.1; font-variant-numeric: lining-nums tabular-nums;
+}
+.bar + .bar { margin-top: 4px; }
+.bar--praha { background: var(--blue); color: var(--black); }
+.survey__note { grid-column: 2; margin: 0; }
+
+/* ---------- 6 · Architektura: čierny panel ---------- */
+.p-arch .panel { row-gap: clamp(48px, 6vw, 96px); padding-block: clamp(72px, 8vw, 128px); }
+.p-arch__top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 112px); align-items: end; }
+.p-arch__top h2 { max-width: 11ch; margin-bottom: 22px; }
+.p-big {
+  display: flex; justify-content: flex-end; margin: 0 calc(var(--edge) - var(--gutter)) 0 0; max-width: none;
+  font-family: var(--font-r); font-size: clamp(9rem, 1rem + 24vw, 25rem); line-height: .74; letter-spacing: -.05em; color: var(--blue);
+}
+.p-big span { display: inline-block; }
+.p-arch__bottom { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 6vw, 112px); align-items: end; }
+.p-arch__side { display: grid; justify-items: end; gap: 32px; }
+.p-materials { display: grid; justify-items: end; gap: 6px; margin: 0 calc(var(--edge) - var(--gutter)) 0 0; padding: 0; list-style: none; }
+.p-materials .strip { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); text-align: right; }
+.p-materials small { margin-left: .45em; font: 500 13px/1 var(--font-t); color: rgba(17, 17, 17, .72); vertical-align: .25em; }
+
+/* ---------- 7 · Město a svět ---------- */
+.p-mesto h2 { max-width: 11ch; margin-bottom: 24px; }
+.p-city { display: grid; justify-items: end; text-align: right; }
+.p-city__list { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-end; gap: 24px clamp(32px, 4vw, 72px); margin: 0 calc(var(--edge) - var(--gutter)) 0 0; padding: 0; list-style: none; }
+.p-city__list li { display: grid; justify-items: end; }
+.p-city__num { font-family: var(--font-r); font-size: clamp(4.5rem, .5rem + 9vw, 10.5rem); line-height: .8; letter-spacing: -.02em; color: var(--black); }
+.p-city__unit { margin-top: 14px; font-size: var(--fs-mark); }
+.p-city__note { margin: 24px 0 0; max-width: 40ch; }
+.p-svet { padding-top: 0; }
+.cities { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(20px, 2.4vw, 40px); margin: clamp(40px, 5vw, 72px) 0 0; list-style: none; }
+.cities li { padding-top: 18px; border-top: 1px solid var(--line); }
+.cities__city { margin: 0 0 14px; font-family: var(--font-r); font-size: clamp(2.75rem, 1rem + 3.4vw, 4.75rem); line-height: .9; letter-spacing: -.03em; color: var(--black); }
+.cities__hall { margin: 0 0 18px; font-size: clamp(1.05rem, .95rem + .3vw, 1.25rem); }
+.cities__fact { margin: 0; max-width: 18ch; font-family: var(--font-r); font-size: clamp(1.3rem, 1rem + .8vw, 1.75rem); line-height: 1.12; letter-spacing: -.01em; }
+
+/* ---------- 8 · Cesta: zvislá os ----------
+   Stĺpce: rok | linka | text. Odstup riadkov podľa počtu rokov (--gap), takže dlhé čakanie 2008 → 2017 je vidieť.
+   Sivá linka po celej dĺžke (plánované úseky čiarkované), modrú výplň po dnešok kreslí js/stranky.js (--f v každom riadku). */
+.p-cesta__perex { align-self: end; margin: 0; }
+.road {
+  --yr: clamp(10px, 1.6vh, 18px); --rail: 26px; --cg: clamp(16px, 2.4vw, 40px);
+  --rail-x: calc((100% - 2 * var(--cg) - var(--rail)) * 4 / 11 + var(--cg) + var(--rail) / 2);   /* stred linky v riadku */
+  --dot: 18px; --dot-y: 10px;
+  position: relative; display: grid; margin: clamp(56px, 7vw, 104px) 0 0; list-style: none;
+}
+.road__step { position: relative; display: grid; grid-template-columns: minmax(0, 4fr) var(--rail) minmax(0, 7fr); column-gap: var(--cg); padding: calc(var(--gap) * var(--yr)) 0 clamp(28px, 3.4vw, 48px); }
+/* úsek linky v riadku: modrá časť má výšku --f (js podľa scrollu; bez js a s reduced-motion celá po dnešok), zvyšok sivý */
+.road__step { --f: 100%; }
+.road__step.is-current { --f: calc(var(--gap) * var(--yr) + var(--dot-y)); }
+.road__step::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: calc(var(--rail-x) - 1.5px); width: 3px;
+  background: linear-gradient(var(--blue), var(--blue)) 0 0 / 100% var(--f) no-repeat, var(--planned-line);
+}
+.road__step:first-child::before { top: var(--dot-y); }
+.road__step:last-child::before { bottom: auto; height: calc(var(--gap) * var(--yr) + var(--dot-y)); }
+.road__step.is-planned::before { background: repeating-linear-gradient(to bottom, var(--planned-line) 0 8px, transparent 8px 14px); }
+.road__step::after {    /* bod roka */
+  content: ""; position: absolute; z-index: 1; top: calc(var(--gap) * var(--yr) + var(--dot-y) - var(--dot) / 2); left: calc(var(--rail-x) - var(--dot) / 2);
+  width: var(--dot); height: var(--dot); background: var(--blue); transition: transform .4s var(--ease), background-color .3s;
+}
+.road__step.is-planned::after { background: var(--planned-line); }
+.road__step.is-current::after { --dot: 26px; }
+.road__year { grid-column: 1; justify-self: end; margin: 0; max-width: none; text-align: right; font-family: var(--font-r); font-size: clamp(2.5rem, 1rem + 4vw, 5.5rem); line-height: .86; letter-spacing: -.03em; color: var(--ink); transition: color .5s; }
+.road__year small { display: block; margin-top: 8px; font: 500 var(--fs-note)/1.2 var(--font-t); letter-spacing: 0; color: var(--ink-2); }
+.road__step.is-current .road__year span { padding: .04em .08em .02em; background: var(--black); color: var(--blue); }
+.road__step.is-planned .road__year { color: var(--planned-text); }
+.road__body { grid-column: 3; min-width: 0; padding-top: .15em; }
+.road__body h3 { margin-bottom: 8px; }
+.road__body p { margin: 0 0 .6em; max-width: 46ch; font-size: var(--fs-small); color: var(--ink-2); }
+.road__body .link { margin-top: 6px; }
+.road__label { font: 600 var(--fs-note)/1.3 var(--font-t); color: var(--ink) !important; }
+.road__step.is-current .road__label { display: inline-block; width: fit-content; margin-bottom: 14px; padding: .05em .14em .07em; background: var(--black); color: var(--blue) !important; font: 400 clamp(1.05rem, .95rem + .4vw, 1.375rem)/1.05 var(--font-r); }
+.road__step.is-current h3 { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); }
+
+/* ---------- 9 · Časová schránka ---------- */
+.p-capsule .panel { padding-block: clamp(72px, 8vw, 128px); }
+.capsule { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 112px); align-items: start; }
+.capsule__head h2 { max-width: 12ch; margin-bottom: 22px; }
+.capsule__form { display: grid; gap: 22px; }
+.capsule__field {
+  width: 100%; min-height: 52px; padding: 10px 2px; margin: 0; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  color: var(--ink); font: 400 1.25rem/1.4 var(--font-t); caret-color: var(--blue);
+}
+.capsule__text { min-height: 7em; resize: vertical; }   /* 16. 12. 2026: rovnaké písmo ako e-mail pod ním (predtým Rinter 1,5–2 rem) */
+.capsule__field::placeholder { color: var(--ink-2); opacity: 1; }
+.capsule__field:focus { outline: none; border-bottom-color: var(--blue); box-shadow: inset 0 -2px 0 var(--blue); }
+.capsule__field[aria-invalid="true"] { border-bottom-color: #ff8a80; box-shadow: inset 0 -2px 0 #ff8a80; }
+.capsule__check { display: flex; align-items: center; gap: 12px; font-size: var(--fs-small); color: var(--ink); cursor: pointer; }
+.capsule__check input { appearance: none; flex: none; display: grid; place-content: center; width: 20px; height: 20px; margin: 0; border: 1.5px solid var(--ink); border-radius: 0; cursor: pointer; }
+.capsule__check input:checked { background: var(--blue); border-color: var(--blue); }
+.capsule__check input:checked::after { content: ""; width: 10px; height: 6px; border: solid var(--black); border-width: 0 0 2px 2px; transform: translateY(-1px) rotate(-45deg); }
+.capsule__check input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.capsule .cta { --cta-fill: var(--blue); --cta-on: var(--black); --cta-line: var(--ink); color: var(--ink); }
+.capsule .msg { margin: 0; color: var(--ink); }
+.capsule .msg.err { color: #ff8a80; font-weight: 600; }
+
+/* ---------- 10 · Kdo za tím stojí ---------- */
+.p-fond h2 { max-width: 16ch; }
+.org { display: grid; margin: clamp(40px, 5vw, 72px) 0 0; list-style: none; }
+.org li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr); gap: 10px clamp(20px, 2.4vw, 40px); align-items: baseline; padding-block: 22px; border-top: 1px solid var(--line); }
+.org li:last-child { border-bottom: 1px solid var(--line); }
+.org__role { margin: 0; font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); }
+.org__what { margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
+.org__who { margin: 0; font-size: var(--fs-small); line-height: 1.5; }
+.team { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 11fr); gap: 16px clamp(20px, 2.4vw, 40px); margin-top: clamp(48px, 6vw, 88px); }
+.team__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 22px clamp(20px, 2.4vw, 40px); margin: 0; }
+.team__list > div { padding-top: 12px; border-top: 1px solid var(--hair); }
+.team__list dt { font-family: var(--font-r); font-size: 1.375rem; line-height: 1.1; letter-spacing: -.01em; }
+.team__list dd { margin: 6px 0 0; font-size: var(--fs-small); color: var(--ink-2); overflow-wrap: anywhere; }
+.team__list a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.team__list a:is(:hover, :focus-visible) { background: var(--black); color: var(--blue); text-decoration: none; }
+
+/* ---------- 11 · Kam jdou peníze ---------- */
+.p-money h2 { margin-bottom: 24px; }
+.p-cost { display: grid; justify-items: end; text-align: right; }
+.p-cost__fig { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-end; gap: 0 .2em; margin: 0 calc(var(--edge) - var(--gutter)) 0 0; max-width: none; }
+.p-cost__num { font-family: var(--font-r); font-size: clamp(5rem, .5rem + 11vw, 12.5rem); line-height: .8; letter-spacing: -.02em; color: var(--black); white-space: nowrap; }
+.p-cost__unit { font-size: var(--fs-mark); }
+.p-cost__label { margin: 18px 0 0; max-width: 30ch; font-size: var(--fs-small); color: var(--ink-2); }
+.p-money__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px clamp(40px, 6vw, 112px); align-items: start; margin-top: clamp(56px, 7vw, 104px); }
+/* rozbaľovacie otázky: názov zdroja v Rinteri, + / −, hover = páska */
+.faq { border-bottom: 1px solid var(--line); }
+.faq details { border-top: 1px solid var(--line); }
+.faq summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; cursor: pointer; list-style: none;
+  font-family: var(--font-r); font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -.01em;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: ""; flex: none; width: 18px; height: 18px;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.6px no-repeat, linear-gradient(currentColor, currentColor) center / 1.6px 100% no-repeat;
+  transition: background-size .35s var(--ease);
+}
+.faq details[open] summary::after { background-size: 100% 1.6px, 1.6px 0; }
+.faq summary span {
+  padding: .04em .12em; margin-inline: -.12em;
+  background: linear-gradient(var(--strip-bg), var(--strip-bg)) 0 100% / 100% 0 no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-size .45s var(--ease), color .2s;
+}
+.faq summary:is(:hover, :focus-visible) span { background-size: 100% 100%; color: var(--strip-fg); }
+.faq summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.faq details p { margin: 0 0 24px; max-width: 52ch; color: var(--ink-2); }
+.docs { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.docs .link small { font: 500 12px/1 var(--font-t); color: var(--ink-2); }
+
+/* ---------- 12 · Výzva ---------- */
+.p-cta .panel { padding-block: clamp(72px, 8vw, 128px); }
+.p-cta .together__body .note { margin: 12px 0 0; }
+
+/* ---------- Pohyb (len bez prefers-reduced-motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* rez: obrys sa nakreslí zľava, miestnosti sa zjavia jedna po druhej */
+  .js .rez .rez__lines { clip-path: inset(-4px 100% -4px -4px); transition: clip-path 1.4s cubic-bezier(.65, 0, .35, 1); }
+  .js .rez.is-on .rez__lines { clip-path: inset(-4px -4px -4px -4px); }
+  .js .rez :is(.rez__room, .rez__part) { opacity: 0; translate: 0 10px; transition: background-size .45s var(--ease), color .2s, border-color .2s, opacity .5s calc(.5s + var(--i) * .09s), translate .7s var(--ease) calc(.5s + var(--i) * .09s); }
+  .js .rez.is-on :is(.rez__room, .rez__part) { opacity: 1; translate: 0 0; }
+  .js .rez .rez__info { opacity: 0; transition: opacity .6s 1.1s; }
+  .js .rez.is-on .rez__info { opacity: 1; }
+  /* prepnutie miestnosti: číslo, nadpis a veta sa odhalia maskou zdola */
+  .rez__item.is-in > * { animation: p-rise .6s cubic-bezier(.65, 0, .35, 1) backwards; }
+  .rez__item.is-in > :nth-child(2) { animation-delay: .06s; }
+  .rez__item.is-in > :nth-child(3) { animation-delay: .12s; }
+
+  /* dock: miniatúry sa odkryjú zľava jedna po druhej */
+  .js .dock .dock__photo { clip-path: inset(0 100% 0 0); transition: transform .2s var(--ease), clip-path .6s var(--ease) calc(var(--i) * 45ms); }
+  .js .dock.is-on .dock__photo { clip-path: inset(0); }
+
+  /* prieskum: pásky vyrastú zľava (Praha o kúsok neskôr) */
+  .js .bars .bar { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s cubic-bezier(.65, 0, .35, 1) calc(var(--k) * .16s + var(--b, 0s)); }
+  .js .bars .bar--praha { --b: .14s; }
+  .js .bars.is-on .bar { clip-path: inset(0 -1px 0 0); }
+
+  /* BIG: písmená vyjdú zdola cez masku */
+  .js .p-big span { clip-path: inset(calc(100% + .3em) -.2em -.3em -.2em); transition: clip-path 1s cubic-bezier(.65, 0, .35, 1) calc(var(--k) * .13s); }
+  .js .p-big.is-on span { clip-path: inset(-.3em -.2em -.3em -.2em); }
+
+  /* veľké čísla: kým nedobehnú (js), nie sú vidieť */
+  .js [data-view]:not(.is-on) [data-count] { visibility: hidden; }
+
+  /* os: ešte nedosiahnuté roky sú sivé, bod sa pri dosiahnutí zväčší; páska 2026 sa zotrie zľava */
+  .js .road__step:not(.is-planned):not(.is-reached) .road__year { color: var(--planned-line); }
+  .js .road__step:not(.is-planned):not(.is-reached)::after { background: var(--planned-line); transform: scale(.6); }
+  .js .road__step.is-current .road__year span { background: linear-gradient(var(--black), var(--black)) 0 0 / 0 100% no-repeat; transition: background-size .8s cubic-bezier(.65, 0, .35, 1) .1s, color .2s .1s; }
+  .js .road__step.is-current.is-reached .road__year span { background-size: 100% 100%; }
+  .js .road__step.is-current:not(.is-reached) .road__year span { color: var(--planned-line); }
+  .js .road__step.is-current:not(.is-reached) .road__label { background: transparent; color: var(--ink-2) !important; transition: background-color .3s, color .3s; }
+
+  /* rozbaľovacie otázky: plynulé otvorenie (prehliadače s interpolate-size) */
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq details::details-content { height: 0; overflow: clip; transition: height .45s var(--ease), content-visibility .45s allow-discrete; }
+    .faq details[open]::details-content { height: auto; }
+  }
+}
+@keyframes p-rise { from { clip-path: inset(calc(100% + .3em) -.2em -.3em -.2em); } to { clip-path: inset(-.3em -.2em -.3em -.2em); } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+  .rez { grid-template-columns: minmax(0, 1fr); }
+  .rez__info { align-content: start; }
+}
+@media (max-width: 900px) {
+  .p-head__foot, .p-saly__head, .survey, .p-arch__top, .p-arch__bottom, .capsule, .team, .p-money__grid { grid-template-columns: minmax(0, 1fr); }
+  .p-head__foot > * { grid-column: 1; }
+  .p-fig { justify-content: flex-start; }
+  .p-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .p-library, .p-green, .p-city, .p-cost { justify-items: start; text-align: left; }
+  .p-library__num, .p-library__unit, .p-green__list, .p-city__list, .p-cost__fig { margin-right: 0; }
+  .p-green__list { justify-items: start; }
+  .p-city__list { justify-content: flex-start; }
+  .p-city__list li { justify-items: start; }
+  .p-cost__fig { justify-content: flex-start; }
+  .survey__note { grid-column: 1; }
+  .p-arch__side { justify-items: start; }
+  .p-materials { justify-items: start; margin-right: 0; }
+  .p-materials .strip { text-align: left; }
+  .cities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .org li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .org li > :nth-child(n+3) { grid-column: 2; }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 760px) {
+  .p-head { min-height: 0; }
+  .link { white-space: normal; }   /* dlhé odkazy (3D prehliadka, dokumenty) sa zalomia */
+  .capsule__field { font-size: clamp(16px, 4.8vw, 1.25rem); }   /* celý zástupný text „E-mail (pošleme…)“; vzkaz rovnako */
+  .p-head__mark, .p-residents__list .strip, .p-library__unit, .p-city__unit, .p-cost__unit, .p-green__unit { font-size: 1.375rem; }
+  .p-head__mark { margin-bottom: 28px; }
+  .p-head__foot { padding-top: 32px; }
+  .p-photo .p-photo__caption { font-size: 1.375rem; }
+  .quote blockquote p { font-size: clamp(1.5rem, 1rem + 2.4vw, 2rem); }
+  .p-residents { justify-items: start; padding-right: var(--gutter); }
+  .p-residents__label { text-align: left; }
+  .p-residents__list { justify-items: start; }
+  .p-residents__list .strip { text-align: left; }
+  .p-rows { grid-template-columns: minmax(0, 1fr); }
+
+  /* rez: schéma s číslami (len obrázok), miestnosti ako zoznam tlačidiel pod ním */
+  .rez__stage { aspect-ratio: auto; }
+  .rez__plan { position: relative; inset: auto; aspect-ratio: 4 / 3; }
+  .rez__shape { display: flex; align-items: flex-start; padding: 3px 5px; border: 1px solid var(--line); font: 400 .9375rem/1 var(--font-r); color: var(--ink-2); transition: background-color .3s, color .3s, border-color .3s; }
+  .rez__shape--roof { border: 0; padding: 0; }
+  .rez__shape--roof b { position: absolute; left: 46%; top: 0; height: 11.63%; display: flex; align-items: center; font-weight: 400; font-size: .75rem; }
+  .rez__shape.is-active { background-color: var(--blue); border-color: var(--blue); color: var(--black); }
+  .rez__tag--river { top: calc(100% - 14px); left: 0; }
+  .rez__tag--metro { top: calc(95% - 16px); font-size: 11px; }
+  .rez__rooms { position: static; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 28px; }
+  .rez__room { position: relative; left: auto; top: auto; width: auto; height: auto; min-height: 46px; align-items: center; padding: 10px 12px; font-size: 14px; }
+  .rez__room--roof { clip-path: none; border: 1px solid var(--line); padding: 10px 12px; background-color: transparent; }
+  .rez__roof-label { position: static; height: auto; white-space: normal; }
+  .rez__part { display: none; }   /* na mobile len číslované tvary a zoznam tlačidiel */
+  .rez__n { display: inline; min-width: 1.1em; font: 400 1rem/1 var(--font-r); opacity: .75; }
+  .rez__info { margin-top: 8px; }
+
+  .p-feats { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .dock, .dock--small {
+    --ph: 92px; gap: 6px; padding: 0 var(--gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
+  }
+  .dock--small { --ph: 76px; margin-inline: calc(-1 * var(--gutter)); }
+  .dock::-webkit-scrollbar { display: none; }
+  .dock__photo { scroll-snap-align: start; }
+  .dock__photo + .dock__photo { margin-left: 0; }
+  .bar { min-width: 3.8em; }
+  .p-big { font-size: 46vw; margin-right: calc(var(--edge) - var(--gutter)); justify-content: flex-end; }
+  .p-materials .strip { font-size: 1.25rem; }
+  .p-materials small { display: block; margin: 2px 0 0; vertical-align: 0; }
+  .cities { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .cities__fact { max-width: 24ch; }
+
+  /* os: linka vľavo, rok nad textom */
+  .road { --rail: 22px; --rail-x: calc(var(--rail) / 2); --dot-y: 14px; }
+  .road__step { grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: 18px; padding-bottom: 32px; }
+  .road__year { grid-column: 2; justify-self: start; text-align: left; font-size: clamp(2.25rem, 1.4rem + 4vw, 3rem); margin-bottom: 10px; }
+  .road__body { grid-column: 2; }
+  .org li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .org li > :nth-child(n+3) { grid-column: 1; }
+  .org h3 { margin-bottom: 4px; }
+}
+@media (max-width: 420px) {
+  .p-head h1 { font-size: 2.6rem; }
+}
+
+/* ---------- Linka so štvorčekmi (15. 12. 2026) ----------
+   Ako časová os úvodu po roku 2028: čierna linka, v nej biele štvorčeky v mierke sály (krok --g ≈ 11 px pri 1440, štvorček 0,62 kroku,
+   nad aj pod ním okraj ako medzera medzi štvorčekmi). Plánované veci: Galerie (Stavba · od 2028), Magazín (Deník stavby).
+   S [data-view] sa vykreslí zľava doprava, keď vojde do okna. */
+.sq-line {
+  --g: clamp(8px, .772vw, 14px); --sq: calc(var(--g) * .62);
+  height: calc(var(--sq) + 2 * (var(--g) - var(--sq)));
+  background:
+    repeating-linear-gradient(90deg, var(--sq-c, #fff) 0 var(--sq), transparent 0 var(--g)) calc(var(--g) - var(--sq)) 50% / 100% var(--sq) no-repeat,
+    var(--black);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .sq-line[data-view] { clip-path: inset(0 100% 0 0); }
+  .js .sq-line[data-view].is-on { clip-path: inset(0); transition: clip-path 1.4s cubic-bezier(.65, 0, .35, 1) .2s; }
+}
+

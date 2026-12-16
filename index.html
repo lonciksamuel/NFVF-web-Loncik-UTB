@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nadační fond Vltavské filharmonie – Budova pro hudbu. Postavená lidmi.</title>
+<meta name="description" content="Vltavská filharmonie vzniká před očima. Každý v ní může mít svůj kámen – a čekání na ni je součástí příběhu.">
+<meta name="theme-color" content="#ebebeb">
+<link rel="icon" href="img/logo-vfh-modra.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Rinter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/papir.css?v=33h">
+<noscript><style>.loader { display: none; } body.is-loading { overflow: auto; }</style></noscript>
+<script>document.documentElement.classList.add("js", "has-hero");</script>
+</head>
+<body class="is-loading">
+<div class="loader" data-loader aria-hidden="true">
+  <span class="loader__col" style="--i: 0"><span class="loader__part loader__part--top"></span><span class="loader__part loader__part--bottom"></span></span>
+  <span class="loader__col" style="--i: 1"><span class="loader__part loader__part--top"></span><span class="loader__part loader__part--bottom"></span></span>
+  <span class="loader__col" style="--i: 2"><span class="loader__part loader__part--top"></span><span class="loader__part loader__part--bottom"></span></span>
+  <span class="loader__col" style="--i: 3"><span class="loader__part loader__part--top"></span><span class="loader__part loader__part--bottom"></span></span>
+  <span class="loader__col" style="--i: 4"><span class="loader__part loader__part--top"></span><span class="loader__part loader__part--bottom"></span></span>
+  <span class="loader__col" style="--i: 5"><span class="loader__part loader__part--top"></span><span class="loader__part loader__part--bottom"></span></span>
+</div>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="hdr">
+  <a class="brand" href="index.html" aria-label="Vltava Philharmonic Hall Prague – úvod"><img src="img/logo-vfh-modra.png" alt="Vltava Philharmonic Hall Prague" width="120" height="70"></a>
+  <nav class="nav" aria-label="Hlavní menu"><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  <a class="link hdr__cta" href="podporte.html"><span>Podpořte</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+
+<main id="obsah">
+
+<!-- Úvod 3.0 (8. 12. 2026): príbeh stavby v scénach, každá s jedným odkazom ďalej. Plán: PLAN-uvod-3.0.md.
+     Texty sú doslovné vety z podklady/NFVF-obsah-a-struktura-v3.md. Fáza 1: kostra bez pohybu scén.
+     Úprava 2: časová os so schodmi späť hneď za hero (schody stúpajú); fotka dominuje len v hero a v Architektúre,
+     Hudba a Dům pro všechny stoja na písme. Město (35 hektarů) odstránené 10. 12. 2026. -->
+
+<!-- Hero a odpočet v jednom obale (10. 12. 2026): hero sa prichytí a stojí, sekcia s odpočtom (papier) zdola prejde ponad neho.
+     Na konci obalu je hero celý zakrytý a odíde spolu s odpočtom (css/papir.css, .hero-stack). -->
+<div class="hero-stack">
+
+<!-- 1 · Úvod: nočná vizualizácia, nadpis, fond v páskach, dole pás darcov a výzva (popisok o pôvode fotky odstránený 10. 12. 2026) -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-head">
+    <h1 id="hero-title"><span>Nadační fond</span> <span>Vltavské filharmonie</span></h1>
+    <p class="fund"><span>Nový domov hudby.</span><br><span>Na břehu Vltavy.</span></p>
+  </div>
+  <div class="hero-media">
+    <img src="fotky/uvod/noc-1440.jpg" srcset="fotky/uvod/noc-900.jpg 900w, fotky/uvod/noc-1440.jpg 1440w, fotky/uvod/noc-2560.jpg 2560w" sizes="100vw" width="2560" height="1705" alt="Vizualizace Vltavské filharmonie v noci, budova se zrcadlí ve Vltavě" fetchpriority="high">
+    <!-- Pás darcov (10. 12. 2026 späť v hero): čierna páska, meno najnovšieho darcu s pulzom, staršie mená plynú doľava, vpravo modrý blok výzvy.
+         SYNTETICKÉ DÁTA: ukážkové mená (od 10. 12. 2026 bez štítku „Ukázka“, bez času a sumy). V ostrej verzii napojiť na platobnú bránu (mená len so súhlasom darcu). -->
+    <div class="hero-bar">
+      <div class="donors" data-donors>
+        <span class="donors__pulse" aria-hidden="true"></span>
+        <p class="donors__now" aria-live="polite"></p>
+        <div class="donors__run"><ul class="donors__list" aria-label="Předchozí dárci"></ul></div>
+      </div>
+      <a class="cta" href="podporte.html"><span>Podpořte</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Cesta: časová os so schodmi (vrátená z Papíra 2.0, schody stúpajú zľava doprava) -->
+<!-- Cesta (prenesené z nfvf-web): úvod s odpočtom, potom prichytená os so schodmi.
+     Desktop: rám sa prichytí a scroll vedie modrú linku po schodoch rok po roku. Mobil a reduced-motion: zvislá os. -->
+<section class="timeline-intro" id="cesta" aria-labelledby="cesta-title">
+  <div class="wrap">
+    <div class="timeline-intro__text" data-intro-text>
+      <h2 id="cesta-title"><span>Šest let do otevření.</span> <span>Můžete být u&nbsp;každého kroku.</span></h2>
+      <!-- Odpočet v hodinách (10. 12. 2026): nie na minúty, len hodiny, bez ďalších časových údajov. Jeden riadok:
+           vľavo hore „Zbývá přibližně“ (na pravý prapor), v strede číslo hodín (valčekové počítadlo, dobehne pri vstupe do okna,
+           potom ubudne raz za hodinu), vpravo hore „hodin“ (na ľavý prapor). Číslo počíta js/papir.js z data-hours,
+           v HTML je len záloha bez JS (stav k 10. 12. 2026). Oba nápisy sú pásky: chvíľu po dobehu čísla vyrastú z linky,
+           asi 3 s ostanú a rovnakým pohybom (opačne) zmiznú; pri ďalšom vstupe znova. Pre čítačky je celá veta v .sr. -->
+      <div class="hours" data-hours="2033-09-01T00:00:00+02:00">
+        <p class="hours__tag" aria-hidden="true"><span class="strip">Zbývá</span><span class="strip">přibližně</span></p>
+        <p class="hours__num num" data-hours-num aria-hidden="true">58 955</p>
+        <p class="hours__unit" aria-hidden="true"><span class="strip" data-hours-unit>hodin</span></p>
+        <p class="sr" data-hours-sr>Do otevření zbývá přibližně 58 955 hodin.</p>
+      </div>
+      <!-- Preklik na celý příběh (10. 12. 2026): odhalí sa maskou spolu s páskami odpočtu (.hours.is-labels ~ .timeline-intro__more) -->
+      <p class="timeline-intro__more" data-no-reveal><a class="link" href="pribeh.html"><span>Celý příběh</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.hero-stack -->
+<section class="timeline-pin" data-pin aria-labelledby="cesta-title">
+  <div class="timeline-pin__frame">
+    <ol class="phases" data-reveal>
+      <li class="is-current" aria-current="step"><span class="phases__year">2026</span><span class="phases__title">Povolovací řízení</span><p class="phases__text">Žádost podána. Hlavní město Praha financuje přípravu projektu a povolovací proces.</p><a class="link phases__more" href="pribeh.html#cesta"><span>Celá cesta</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><div class="phases__photos"><button class="phases__photo" type="button" tabindex="-1" style="--i: 0; --a: 1.333; background-image: url(fotky/os/vyhlaseni_01.jpg)" data-full="fotky/os/vyhlaseni_01.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 1; --a: 0.75; background-image: url(fotky/os/navsteva_01.jpg)" data-full="fotky/os/navsteva_01.jpg" aria-label="Návštěva místa budoucí filharmonie – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 2; --a: 1; background-image: url(fotky/os/vyhlaseni_02.jpg)" data-full="fotky/os/vyhlaseni_02.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 3; --a: 1.5; background-image: url(fotky/os/participace_01.jpg)" data-full="fotky/os/participace_01.jpg" aria-label="Participace veřejnosti – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 4; --a: 0.667; background-image: url(fotky/os/vyhlaseni_03.jpg)" data-full="fotky/os/vyhlaseni_03.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 5; --a: 1.25; background-image: url(fotky/os/navsteva_02.jpg)" data-full="fotky/os/navsteva_02.jpg" aria-label="Návštěva místa budoucí filharmonie – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 6; --a: 0.8; background-image: url(fotky/os/vyhlaseni_04.jpg)" data-full="fotky/os/vyhlaseni_04.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 7; --a: 1.333; background-image: url(fotky/os/participace_02.jpg)" data-full="fotky/os/participace_02.jpg" aria-label="Participace veřejnosti – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 8; --a: 0.75; background-image: url(fotky/os/vyhlaseni_05.jpg)" data-full="fotky/os/vyhlaseni_05.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 9; --a: 1.5; background-image: url(fotky/os/navsteva_03.jpg)" data-full="fotky/os/navsteva_03.jpg" aria-label="Návštěva místa budoucí filharmonie – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 10; --a: 1; background-image: url(fotky/os/vyhlaseni_06.jpg)" data-full="fotky/os/vyhlaseni_06.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 11; --a: 0.667; background-image: url(fotky/os/participace_03.jpg)" data-full="fotky/os/participace_03.jpg" aria-label="Participace veřejnosti – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 12; --a: 1.333; background-image: url(fotky/os/vyhlaseni_01.jpg)" data-full="fotky/os/vyhlaseni_01.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 13; --a: 0.75; background-image: url(fotky/os/navsteva_02.jpg)" data-full="fotky/os/navsteva_02.jpg" aria-label="Návštěva místa budoucí filharmonie – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 14; --a: 1; background-image: url(fotky/os/vyhlaseni_06.jpg)" data-full="fotky/os/vyhlaseni_06.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 15; --a: 1.5; background-image: url(fotky/os/participace_01.jpg)" data-full="fotky/os/participace_01.jpg" aria-label="Participace veřejnosti – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 16; --a: 0.667; background-image: url(fotky/os/vyhlaseni_05.jpg)" data-full="fotky/os/vyhlaseni_05.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 17; --a: 1.25; background-image: url(fotky/os/navsteva_01.jpg)" data-full="fotky/os/navsteva_01.jpg" aria-label="Návštěva místa budoucí filharmonie – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 18; --a: 0.8; background-image: url(fotky/os/vyhlaseni_04.jpg)" data-full="fotky/os/vyhlaseni_04.jpg" aria-label="Vyhlášení architektonické soutěže – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 19; --a: 1.333; background-image: url(fotky/os/participace_03.jpg)" data-full="fotky/os/participace_03.jpg" aria-label="Participace veřejnosti – zobrazit fotografii"></button></div></li>
+      <li><span class="phases__year">2027</span><span class="phases__title">Povolení záměru</span><p class="phases__text">Předpoklad získání povolení záměru v 1. čtvrtletí 2027. Nejbližší milník.</p><a class="link phases__more" href="pribeh.html#cesta"><span>Celá cesta</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a><div class="phases__photos"><button class="phases__photo" type="button" tabindex="-1" style="--i: 0; --a: 1.333; background-image: url(fotky/os/exteriery_01.jpg)" data-full="fotky/os/exteriery_01.jpg" aria-label="Exteriér budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 1; --a: 0.75; background-image: url(fotky/os/interiery_01.jpg)" data-full="fotky/os/interiery_01.jpg" aria-label="Interiér – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 2; --a: 1; background-image: url(fotky/os/exteriery_03.jpg)" data-full="fotky/os/exteriery_03.jpg" aria-label="Exteriér budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 3; --a: 1.5; background-image: url(fotky/os/verejny_prostor_01.jpg)" data-full="fotky/os/verejny_prostor_01.jpg" aria-label="Veřejný prostor u budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 4; --a: 0.667; background-image: url(fotky/os/foyer_01.jpg)" data-full="fotky/os/foyer_01.jpg" aria-label="Foyer – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 5; --a: 1.25; background-image: url(fotky/os/exteriery_05.jpg)" data-full="fotky/os/exteriery_05.jpg" aria-label="Exteriér budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 6; --a: 0.8; background-image: url(fotky/os/verejny_prostor_02.jpg)" data-full="fotky/os/verejny_prostor_02.jpg" aria-label="Veřejný prostor u budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 7; --a: 1.333; background-image: url(fotky/os/saly_hlavni.jpg)" data-full="fotky/os/saly_hlavni.jpg" aria-label="Sály – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 8; --a: 0.75; background-image: url(fotky/os/exteriery_06.jpg)" data-full="fotky/os/exteriery_06.jpg" aria-label="Exteriér budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 9; --a: 1.5; background-image: url(fotky/os/verejny_prostor_03.jpg)" data-full="fotky/os/verejny_prostor_03.jpg" aria-label="Veřejný prostor u budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 10; --a: 1; background-image: url(fotky/os/sal_hlavni.jpg)" data-full="fotky/os/sal_hlavni.jpg" aria-label="Hlavní sál – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 11; --a: 1.25; background-image: url(fotky/os/saly_skolni.jpg)" data-full="fotky/os/saly_skolni.jpg" aria-label="Školní sál – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 12; --a: 0.8; background-image: url(fotky/os/foyer_01.jpg)" data-full="fotky/os/foyer_01.jpg" aria-label="Foyer – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 13; --a: 1.333; background-image: url(fotky/os/exteriery_01.jpg)" data-full="fotky/os/exteriery_01.jpg" aria-label="Exteriér budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 14; --a: 0.75; background-image: url(fotky/os/interiery_01.jpg)" data-full="fotky/os/interiery_01.jpg" aria-label="Interiér – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 15; --a: 1.5; background-image: url(fotky/os/verejny_prostor_02.jpg)" data-full="fotky/os/verejny_prostor_02.jpg" aria-label="Veřejný prostor u budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 16; --a: 1; background-image: url(fotky/os/exteriery_03.jpg)" data-full="fotky/os/exteriery_03.jpg" aria-label="Exteriér budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 17; --a: 0.667; background-image: url(fotky/os/saly_hlavni.jpg)" data-full="fotky/os/saly_hlavni.jpg" aria-label="Sály – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 18; --a: 1.333; background-image: url(fotky/os/verejny_prostor_01.jpg)" data-full="fotky/os/verejny_prostor_01.jpg" aria-label="Veřejný prostor u budovy – zobrazit fotografii"></button><button class="phases__photo" type="button" tabindex="-1" style="--i: 19; --a: 0.75; background-image: url(fotky/os/exteriery_05.jpg)" data-full="fotky/os/exteriery_05.jpg" aria-label="Exteriér budovy – zobrazit fotografii"></button></div></li>
+      <li class="is-planned"><span class="phases__year">2028</span><span class="phases__title">Zahájení výstavby</span><p class="phases__text">Plánované zahájení výstavby v 1. čtvrtletí 2028. Deník stavby a Schody do nebe.</p><a class="link phases__more" href="pribeh.html#cesta"><span>Celá cesta</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></li>
+      <li class="is-planned"><span class="phases__year">2033</span><span class="phases__title">Zkušební provoz</span><p class="phases__text">Předpokládané zahájení zkušebního provozu a otevření časové schránky.</p><a class="link phases__more" href="pribeh.html#cesta"><span>Celá cesta</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></li>
+      <li class="is-planned"><span class="phases__year">2034</span><span class="phases__title">První oficiální sezóna</span><p class="phases__text">Očekávaná první oficiální sezóna Vltavské filharmonie.</p><a class="link phases__more" href="pribeh.html#cesta"><span>Celá cesta</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 · Architektura (10. 12. 2026): fotka od okraja po okraj, odkryje sa cez diagonálne stĺpce z loadera (js/uvod-sceny.js).
+     Štyri otázky laika na páskach vpravo hore; ku každej iná fotka (autor, tvar, sál, terasy). Odpoveď v papierovom paneli:
+     jedna krátka veta a malá vizualizácia. Pri prepnutí prebehnú cez celú scénu modré stĺpce loadera a pod nimi sa vymení
+     fotka aj odpoveď. Na desktope sa otázky striedajú so scrollom počas prichytenia, dajú sa aj vybrať (js/uvod-arch.js). -->
+<section class="scene scene--photo scene--bleed arch" id="architektura" data-scene data-arch aria-labelledby="arch-title" style="--len: 2.8">
+  <div class="scene__frame">
+    <div class="scene__media">
+      <img class="arch-photo is-active" src="fotky/uvod/arch-autor2-1440.jpg" srcset="fotky/uvod/arch-autor2-900.jpg 900w, fotky/uvod/arch-autor2-1440.jpg 1440w, fotky/uvod/arch-autor2-2560.jpg 2560w" sizes="100vw" width="1440" height="960" alt="Architekt Bjarke Ingels v koncertním sále" loading="lazy" data-credit="Foto vltavskafilharmonie.cz" style="object-position: 50% 35%">
+      <img class="arch-photo arch-photo--most" src="fotky/uvod/most-1440.jpg" srcset="fotky/uvod/most-900.jpg 900w, fotky/uvod/most-1440.jpg 1440w, fotky/uvod/most-2560.jpg 2560w" sizes="100vw" width="2560" height="1810" alt="Vizualizace Vltavské filharmonie přes Vltavu za soumraku, šikmé střechy stoupají jako terasy" loading="lazy" data-credit="Vizualizace © BIG" style="object-position: 30% 72%">
+      <img class="arch-photo" src="fotky/uvod/arch-sal-1440.jpg" srcset="fotky/uvod/arch-sal-900.jpg 900w, fotky/uvod/arch-sal-1440.jpg 1440w, fotky/uvod/arch-sal-1536.jpg 1536w" sizes="100vw" width="1536" height="864" alt="Vizualizace hlavního sálu obloženého dřevem" loading="lazy" data-credit="Hlavní sál · vizualizace © BIG" style="object-position: 40% 50%">
+      <img class="arch-photo" src="fotky/uvod/arch-strecha-1440.jpg" srcset="fotky/uvod/arch-strecha-900.jpg 900w, fotky/uvod/arch-strecha-1440.jpg 1440w, fotky/uvod/arch-strecha-1802.jpg 1802w" sizes="100vw" width="1802" height="1014" alt="Vizualizace veřejné terasy na střeše s výhledem na Vltavu" loading="lazy" data-credit="Terasy · vizualizace © BIG" style="object-position: 30% 50%">
+      <span class="credit" data-arch-credit>Foto vltavskafilharmonie.cz</span>
+    </div>
+    <div class="arch-card">
+      <!-- nadpisy „Architektura“ a „Nová dominanta Prahy“ odstránené (10. 12. 2026): otázky, odpovede a vizualizácie sú v jednom paneli -->
+      <h2 class="sr" id="arch-title">Architektura</h2>
+      <!-- 15. 12. 2026: odpoveď sa rozbalí priamo pod vybranou otázkou (ako menu, .arch-q__ans); dole ostáva len vizualizácia a odkaz -->
+      <div class="arch-qs" role="tablist" aria-label="Otázky o architektuře" aria-orientation="vertical">
+        <button class="arch-q" type="button" role="tab" id="arch-q1" aria-controls="arch-a1" aria-selected="true" style="--i: 0">Kdo ji navrhl?</button>
+        <p class="arch-q__ans" id="arch-t1" aria-hidden="true">Kodaňské studio BIG architekta Bjarkeho Ingelse, autora LEGO House či CopenHillu.</p>
+        <button class="arch-q" type="button" role="tab" id="arch-q2" aria-controls="arch-a2" aria-selected="false" tabindex="-1" style="--i: 1">Proč takový tvar?</button>
+        <p class="arch-q__ans" id="arch-t2" aria-hidden="true">Budovu inspirovala Vltava a členitost města – jeho kopce, náměstí a vyhlídky.</p>
+        <button class="arch-q" type="button" role="tab" id="arch-q3" aria-controls="arch-a3" aria-selected="false" tabindex="-1" style="--i: 2">Z čeho bude?</button>
+        <p class="arch-q__ans" id="arch-t3" aria-hidden="true">Česká krajina a řemeslo se propíšou i do interiérů.</p>
+        <button class="arch-q" type="button" role="tab" id="arch-q4" aria-controls="arch-a4" aria-selected="false" tabindex="-1" style="--i: 3">Dá se vyjít na střechu?</button>
+        <p class="arch-q__ans" id="arch-t4" aria-hidden="true">Po veřejných ochozech od nábřeží až na střechu. Výhledy na Prahu a venkovní amfiteátr.</p>
+      </div>
+      <div class="arch-panels" data-no-reveal>
+        <!-- 01 · autor: logo BIG (15. 12. 2026, predtým rok 2022), modré. Prevzaté z mriežky loga do SVG; bloky písmen vyrastú
+             zdola jeden po druhom (--i), potom sa zľava odkryje podpis. -->
+        <div class="arch-a is-active" id="arch-a1" role="tabpanel" aria-labelledby="arch-q1" aria-describedby="arch-t1" tabindex="0">
+          <div class="arch-viz arch-viz--logo" aria-hidden="true">
+<svg class="arch-logo" viewBox="0 0 451 251">
+<rect x="0" y="164.8" width="164" height="41.2" style="--i: 0"/>
+<rect x="0" y="123.6" width="41" height="41.2" style="--i: 1"/>
+<rect x="0" y="82.4" width="164" height="41.2" style="--i: 2"/>
+<rect x="0" y="41.2" width="41" height="41.2" style="--i: 3"/>
+<rect x="0" y="0" width="123" height="41.2" style="--i: 4"/>
+<rect x="82" y="41.2" width="41" height="41.2" style="--i: 5"/>
+<rect x="123" y="123.6" width="41" height="41.2" style="--i: 6"/>
+<rect x="205" y="0" width="41" height="206" style="--i: 7"/>
+<rect x="287" y="164.8" width="164" height="41.2" style="--i: 8"/>
+<rect x="287" y="41.2" width="41" height="123.6" style="--i: 9"/>
+<rect x="287" y="0" width="164" height="41.2" style="--i: 10"/>
+<rect x="369" y="82.4" width="82" height="41.2" style="--i: 11"/>
+<rect x="410" y="123.6" width="41" height="41.2" style="--i: 12"/>
+<path class="arch-logo__cap" d="M0 225h15.6v5.2h-15.6zM41.5 225h5.2v20.8h-5.2zM51.8 225h20.7v5.2h-20.7zM77.8 225h20.7v5.2h-20.7zM103.7 225h5.2v10.4h-5.2zM119.2 225h5.2v10.4h-5.2zM129.6 225h20.7v5.2h-20.7zM171.1 225h5.2v26h-5.2zM181.4 225h20.7v5.2h-20.7zM207.4 225h20.7v5.2h-20.7zM233.3 225h20.7v5.2h-20.7zM259.2 225h5.2v20.8h-5.2zM285.1 225h20.7v5.2h-20.7zM326.6 225h20.7v5.2h-20.7zM352.5 225h20.7v5.2h-20.7zM378.4 225h20.7v5.2h-20.7zM404.3 225h5.2v20.8h-5.2zM419.9 225h5.2v20.8h-5.2zM430.3 225h20.7v5.2h-20.7zM0 230.2h5.2v5.2h-5.2zM10.4 230.2h5.2v5.2h-5.2zM51.8 230.2h5.2v5.2h-5.2zM67.4 230.2h5.2v5.2h-5.2zM77.8 230.2h5.2v5.2h-5.2zM93.3 230.2h5.2v5.2h-5.2zM129.6 230.2h5.2v5.2h-5.2zM181.4 230.2h5.2v20.8h-5.2zM197 230.2h5.2v20.8h-5.2zM207.4 230.2h5.2v15.6h-5.2zM233.3 230.2h5.2v5.2h-5.2zM285.1 230.2h5.2v5.2h-5.2zM326.6 230.2h5.2v15.6h-5.2zM352.5 230.2h5.2v5.2h-5.2zM368.1 230.2h5.2v5.2h-5.2zM378.4 230.2h5.2v15.6h-5.2zM394 230.2h5.2v15.6h-5.2zM430.3 230.2h5.2v5.2h-5.2zM445.8 230.2h5.2v5.2h-5.2zM0 235.4h20.7v5.2h-20.7zM51.8 235.4h20.7v5.2h-20.7zM77.8 235.4h15.6v5.2h-15.6zM103.7 235.4h15.6v5.2h-15.6zM129.6 235.4h20.7v5.2h-20.7zM217.7 235.4h10.4v5.2h-10.4zM233.3 235.4h20.7v5.2h-20.7zM285.1 235.4h20.7v5.2h-20.7zM337 235.4h10.4v5.2h-10.4zM352.5 235.4h15.6v5.2h-15.6zM430.3 235.4h20.7v5.2h-20.7zM0 240.6h5.2v5.2h-5.2zM15.6 240.6h5.2v5.2h-5.2zM25.9 240.6h5.2v5.2h-5.2zM51.8 240.6h5.2v10.4h-5.2zM67.4 240.6h5.2v10.4h-5.2zM77.8 240.6h5.2v10.4h-5.2zM93.3 240.6h5.2v10.4h-5.2zM103.7 240.6h5.2v10.4h-5.2zM119.2 240.6h5.2v10.4h-5.2zM129.6 240.6h5.2v5.2h-5.2zM222.9 240.6h5.2v5.2h-5.2zM233.3 240.6h5.2v5.2h-5.2zM300.7 240.6h5.2v5.2h-5.2zM342.1 240.6h5.2v5.2h-5.2zM352.5 240.6h5.2v10.4h-5.2zM368.1 240.6h5.2v10.4h-5.2zM430.3 240.6h5.2v10.4h-5.2zM0 245.8h20.7v5.2h-20.7zM25.9 245.8h20.7v5.2h-20.7zM129.6 245.8h20.7v5.2h-20.7zM207.4 245.8h20.7v5.2h-20.7zM233.3 245.8h20.7v5.2h-20.7zM259.2 245.8h20.7v5.2h-20.7zM285.1 245.8h20.7v5.2h-20.7zM326.6 245.8h20.7v5.2h-20.7zM378.4 245.8h20.7v5.2h-20.7zM404.3 245.8h20.7v5.2h-20.7z"/>
+</svg>
+          </div>
+        </div>
+        <!-- 02 · tvar: obrys filharmónie spredu podľa náčrtu základného tvaru na nočnej fotke (15. 12. 2026, úprava 5): prízemné
+             presklené jadro pod veľkou doskou, ktorá vľavo vybieha do previsu na stĺpoch; rampa od zeme pri jadre stúpa doprava
+             a za jadrom končí previsom; nad doskou menšie horné jadro a dve strechy, ktoré sa krížia (jedna klesá doprava,
+             druhá stúpa); konce striech siahajú po ďalšiu strechu. Sklo plnou modrou, okraje skla vždy na stĺpe, rampa rovnako hrubá, zem čierna, stĺpy, Vltava. Bez popiskov. Generované: scratchpad tools/shape5.py. -->
+        <div class="arch-a" id="arch-a2" role="tabpanel" aria-labelledby="arch-q2" aria-describedby="arch-t2" tabindex="0">
+          <div class="arch-viz arch-viz--shape" aria-hidden="true">
+            <div class="arch-fig" style="--ar: 1000 / 273.6">
+            <svg viewBox="0 0 1000 273.6">
+              <polygon class="arch-shape__glass" style="--i: 0" points="255,97.5 261.8,97.8 268.6,98 275.4,98.3 282.2,98.6 289,98.8 295.8,99.1 302.6,99.4 309.4,99.6 316.2,99.9 323,100.2 329.8,100.4 336.6,100.7 343.4,101 350.2,101.2 357,101.5 363.8,101.8 370.6,102 377.4,102.3 384.2,102.5 391,102.8 397.8,103.1 404.6,103.3 411.4,103.6 418.2,103.9 425,104.1 431.8,104.4 438.6,104.7 445.4,104.9 452.2,105.2 459,105.5 465.8,105.7 472.6,106 479.4,106.2 486.2,106.5 493,106.8 499.8,107 506.6,107.3 513.4,107.6 520.2,107.8 527,108.1 533.8,108.4 540.6,108.6 547.4,108.9 554.2,109.2 561,109.4 567.8,109.7 574.6,109.9 581.4,110.2 588.2,110.5 595,110.7 601.8,111 608.6,111.3 615.4,111.5 622.2,111.8 629,112.1 635.8,112.3 642.6,112.6 649.4,112.9 656.2,113.1 663,113.4 669.8,113.6 676.6,113.9 683.4,114.2 690.2,114.4 697,114.7 703.8,115 710.6,115.2 717.4,115.5 724.2,115.8 731,116 737.8,116.3 744.6,116.6 751.4,116.8 758.2,117.1 765,117.3 771.8,117.6 778.6,117.9 785.4,118.1 792.2,118.4 797.3,118.6 797.3,217.6 792.2,217.6 785.4,217.6 778.6,217.6 771.8,217.6 765,217.6 758.2,217.6 751.4,217.6 744.6,217.6 737.8,217.6 731,217.6 724.2,217.6 717.4,217.6 710.6,217.6 703.8,217.6 697,217.6 690.2,217.6 683.4,217.6 676.6,217.6 669.8,217.6 663,217.6 656.2,217.6 649.4,217.6 642.6,217.6 635.8,217.6 629,217.6 622.2,217.6 615.4,217.6 608.6,217.6 601.8,217.6 595,217.6 588.2,217.6 581.4,217.6 574.6,217.6 567.8,217.6 561,217.6 554.2,217.6 547.4,217.6 540.6,217.6 533.8,217.6 527,217.6 520.2,217.6 513.4,217.6 506.6,217.6 499.8,217.6 493,217.6 486.2,217.6 479.4,217.6 472.6,217.6 465.8,217.6 459,217.6 452.2,217.6 445.4,217.6 438.6,217.6 431.8,217.6 425,217.6 418.2,217.6 411.4,217.6 404.6,217.6 397.8,217.6 391,217.6 384.2,217.6 377.4,217.6 370.6,217.6 363.8,217.6 357,217.6 350.2,217.6 343.4,217.6 336.6,217.6 329.8,217.6 323,217.6 316.2,217.6 309.4,217.6 302.6,217.6 295.8,217.6 289,217.6 282.2,217.6 275.4,217.6 268.6,217.6 261.8,217.6 255,217.6"/>
+              <polygon class="arch-shape__glass" style="--i: 1" points="329.8,32.5 336.6,33.1 343.4,33.7 350.2,34.2 357,34.8 363.8,35.4 370.6,36 377.4,36.6 384.2,37.2 391,37.8 397.8,38.4 404.6,38.9 411.4,39.5 418.2,40.1 425,40.7 431.8,41.3 438.6,41.9 445.4,42.5 452.2,43.1 459,43.6 465.8,44.2 472.6,44.8 479.4,45.4 486.2,46 493,46.6 499.8,47.2 506.6,47.8 513.4,48.3 520.2,48.9 527,49.5 533.8,50.1 540.6,50.7 547.4,51.3 554.2,51.9 561,52.5 567.8,53 574.6,53.6 581.4,54.2 588.2,54.8 595,55.4 601.8,56 608.6,56.6 615.4,57.2 622.2,57.7 629,58.3 635.8,58.3 642.6,57.4 649.4,56.6 656.2,55.8 663,54.9 669.8,54.1 676.6,53.3 683.4,52.4 690.2,51.6 697,50.8 703.8,49.9 710.6,49.1 717.4,48.2 722.5,47.6 722.5,105.5 717.4,105.3 710.6,105 703.8,104.8 697,104.5 690.2,104.2 683.4,104 676.6,103.7 669.8,103.4 663,103.2 656.2,102.9 649.4,102.7 642.6,102.4 635.8,102.1 629,101.9 622.2,101.6 615.4,101.3 608.6,101.1 601.8,100.8 595,100.5 588.2,100.3 581.4,100 574.6,99.7 567.8,99.5 561,99.2 554.2,99 547.4,98.7 540.6,98.4 533.8,98.2 527,97.9 520.2,97.6 513.4,97.4 506.6,97.1 499.8,96.8 493,96.6 486.2,96.3 479.4,96 472.6,95.8 465.8,95.5 459,95.3 452.2,95 445.4,94.7 438.6,94.5 431.8,94.2 425,93.9 418.2,93.7 411.4,93.4 404.6,93.1 397.8,92.9 391,92.6 384.2,92.3 377.4,92.1 370.6,91.8 363.8,91.6 357,91.3 350.2,91 343.4,90.8 336.6,90.5 329.8,90.2"/>
+              <path class="arch-shape__fins" style="--i: 0" d="M30.6 88.8V217.6M49.3 89.5V217.6M68 90.3V217.6M86.7 91V217.6M105.4 91.7V217.6M124.1 92.4V217.6M142.8 93.2V217.6M161.5 93.9V217.6M180.2 94.6V217.6M198.9 95.3V217.6M217.6 96.1V217.6M236.3 96.8V217.6M255 97.5V217.6M273.7 27.6V88M273.7 98.2V214.3M292.4 29.3V88.8M292.4 99V211.2M311.1 30.9V88M311.1 99.7V208.2M329.8 32.5V85.7M329.8 100.4V205.2M348.5 34.1V83.4M348.5 101.2V202.2M348.5 212.4V217.6M367.2 35.7V81.1M367.2 101.9V199.2M367.2 209.4V217.6M385.9 37.3V78.8M385.9 89V92.4M385.9 102.6V196.1M385.9 206.3V217.6M404.6 38.9V76.5M404.6 86.7V93.1M404.6 103.3V193.1M404.6 203.3V217.6M423.3 40.6V74.2M423.3 84.4V93.9M423.3 104.1V190.1M423.3 200.3V217.6M442 42.2V71.9M442 82.1V94.6M442 104.8V187.1M442 197.3V217.6M460.7 43.8V69.6M460.7 79.8V95.3M460.7 105.5V184.1M460.7 194.3V217.6M479.4 45.4V67.3M479.4 77.5V96M479.4 106.2V181M479.4 191.2V217.6M498.1 47V65M498.1 75.2V96.8M498.1 107V178M498.1 188.2V217.6M516.8 48.6V62.7M516.8 72.9V97.5M516.8 107.7V175M516.8 185.2V217.6M535.5 50.3V60.4M535.5 70.6V98.2M535.5 108.4V172M535.5 182.2V217.6M554.2 51.9V58.1M554.2 68.3V99M554.2 109.2V169M554.2 179.2V217.6M572.9 66V99.7M572.9 109.9V165.9M572.9 176.1V217.6M591.6 63.7V100.4M591.6 110.6V162.9M591.6 173.1V217.6M610.3 61.4V101.1M610.3 111.3V159.9M610.3 170.1V217.6M629 59.1V101.9M629 112.1V156.9M629 167.1V217.6M647.7 56.8V102.6M647.7 112.8V153.9M647.7 164.1V217.6M666.4 54.5V103.3M666.4 113.5V150.9M666.4 161.1V217.6M685.1 52.2V104M685.1 114.2V147.8M685.1 158V217.6M703.8 49.9V104.8M703.8 115V144.8M703.8 155V217.6M722.5 47.6V105.5M722.5 115.7V141.8M722.5 152V217.6M741.2 45.3V106.2M741.2 116.4V138.8M741.2 149V217.6M759.9 43V106.9M759.9 117.1V135.8M759.9 146V217.6M778.6 40.7V107.7M778.6 117.9V132.7M778.6 142.9V217.6M797.3 38.4V108.4M797.3 118.6V129.7M797.3 139.9V217.6M816 36.1V109.1M816 119.3V126.7M816 136.9V217.6M834.7 120.1V123.7M834.7 133.9V217.6M853.4 130.9V217.6M872.1 127.8V217.6M890.8 124.8V217.6M909.5 121.8V217.6M928.2 118.8V217.6M946.9 115.8V217.6"/>
+              <polygon class="arch-shape__slab " style="--i: 0" points="20.4,78.2 903.7,112.5 903.7,122.7 20.4,88.4"/>
+              <polygon class="arch-shape__slab " style="--i: 1" points="268.6,17 632.8,48.5 632.8,58.7 268.6,27.2"/>
+              <polygon class="arch-shape__slab arch-shape__slab--r" style="--i: 2" points="302,89.1 819.4,25.5 819.4,35.7 302,99.3"/>
+              <polygon class="arch-shape__slab arch-shape__slab--r" style="--i: 3" points="253,217.6 969,102 969,112.2 316.1,217.6"/>
+              <rect class="arch-shape__earth" x="0" y="217.6" width="1000" height="16"/>
+              <path class="arch-shape__ground" d="M0 217.6H1000M0 233.6H1000"/>
+              <!-- Vltava: vlny tečú doprava (posun o jednu periódu, 80), orezané na šírku výkresu -->
+              <clipPath id="arch-voda"><rect x="0" y="237.6" width="1000" height="40"/></clipPath>
+              <g class="arch-shape__water" clip-path="url(#arch-voda)">
+                <path class="arch-shape__wave" d="M-80 248.6 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+                <path class="arch-shape__wave arch-shape__wave--2" d="M-80 262.6 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+              </g>
+            </svg>
+            </div>
+          </div>
+        </div>
+        <!-- 03 · materiály (15. 12. 2026): vlastné vzorky – letokruhy dreva so sukom, štiepané bloky pieskovca, rebrá liateho skla
+             (scratchpad tools/mats.py). Hover: drevo sa „ohobľuje“ (letokruhy sa prekreslia zľava, modrou), pieskovec sa rozštiepi
+             (bloky sa rozostúpia, v škárach modrá), sklom prebehne svetlo a rebrá sa zvlnia. -->
+        <div class="arch-a" id="arch-a3" role="tabpanel" aria-labelledby="arch-q3" aria-describedby="arch-t3" tabindex="0">
+          <ul class="arch-viz arch-mats">
+            <li style="--i: 0"><span class="arch-mat arch-mat--wood" aria-hidden="true"><svg class="arch-mat__svg" viewBox="0 0 184 92" preserveAspectRatio="xMidYMid slice"><path class="mat-grain" pathLength="1" style="--i: 0" d="M-4 -4.3 L0 -4 L4 -3.7 L8 -3.5 L12 -3.2 L16 -3 L20 -2.8 L24 -2.6 L28 -2.5 L32 -2.4 L36 -2.4 L40 -2.4 L44 -2.5 L48 -2.6 L52 -2.8 L56 -3 L60 -3.2 L64 -3.5 L68 -3.8 L72 -4.2 L76 -4.5 L80 -4.9 L84 -5.3 L88 -5.7 L92 -6 L96 -6.4 L100 -6.7 L104 -6.9 L108 -7.1 L112 -7.1 L116 -7.1 L120 -7 L124 -6.8 L128 -6.5 L132 -6.2 L136 -5.7 L140 -5.3 L144 -4.8 L148 -4.4 L152 -4 L156 -3.6 L160 -3.3 L164 -3 L168 -2.8 L172 -2.6 L176 -2.5 L180 -2.4 L184 -2.4 L188 -2.5"/><path class="mat-grain" pathLength="1" style="--i: 1" d="M-4 3.8 L0 4 L4 4.2 L8 4.4 L12 4.5 L16 4.6 L20 4.6 L24 4.6 L28 4.5 L32 4.4 L36 4.2 L40 4 L44 3.8 L48 3.5 L52 3.3 L56 3 L60 2.7 L64 2.4 L68 2.1 L72 1.7 L76 1.4 L80 1.1 L84 0.9 L88 0.6 L92 0.3 L96 0.1 L100 -0 L104 -0.1 L108 -0.2 L112 -0.1 L116 0.1 L120 0.3 L124 0.6 L128 1 L132 1.5 L136 2 L140 2.5 L144 2.9 L148 3.4 L152 3.7 L156 4 L160 4.2 L164 4.4 L168 4.4 L172 4.4 L176 4.3 L180 4.2 L184 4 L188 3.8"/><path class="mat-grain" pathLength="1" style="--i: 2" d="M-4 11.5 L0 11.6 L4 11.6 L8 11.6 L12 11.5 L16 11.4 L20 11.2 L24 11 L28 10.8 L32 10.5 L36 10.3 L40 10 L44 9.7 L48 9.4 L52 9.2 L56 8.9 L60 8.7 L64 8.5 L68 8.3 L72 8.1 L76 7.9 L80 7.8 L84 7.6 L88 7.5 L92 7.4 L96 7.3 L100 7.2 L104 7.2 L108 7.2 L112 7.3 L116 7.5 L120 7.7 L124 8.1 L128 8.5 L132 8.9 L136 9.4 L140 9.8 L144 10.2 L148 10.5 L152 10.7 L156 10.9 L160 11 L164 10.9 L168 10.8 L172 10.7 L176 10.5 L180 10.3 L184 10 L188 9.7"/><path class="mat-grain" pathLength="1" style="--i: 3" d="M-4 18.5 L0 18.4 L4 18.2 L8 18 L12 17.8 L16 17.5 L20 17.3 L24 17 L28 16.7 L32 16.5 L36 16.2 L40 16 L44 15.8 L48 15.6 L52 15.5 L56 15.4 L60 15.3 L64 15.2 L68 15.2 L72 15.2 L76 15.2 L80 15.1 L84 15.1 L88 15 L92 14.9 L96 14.8 L100 14.6 L104 14.5 L108 14.5 L112 14.5 L116 14.6 L120 14.7 L124 15 L128 15.3 L132 15.6 L136 16 L140 16.3 L144 16.6 L148 16.8 L152 16.9 L156 17 L160 17 L164 16.9 L168 16.8 L172 16.6 L176 16.4 L180 16.2 L184 16 L188 15.8"/><path class="mat-grain" pathLength="1" style="--i: 4" d="M-4 24.8 L0 24.5 L4 24.3 L8 24 L12 23.7 L16 23.4 L20 23.2 L24 23 L28 22.8 L32 22.6 L36 22.5 L40 22.4 L44 22.4 L48 22.4 L52 22.4 L56 22.5 L60 22.6 L64 22.7 L68 22.8 L72 22.9 L76 22.9 L80 22.9 L84 22.8 L88 22.7 L92 22.4 L96 22.1 L100 21.8 L104 21.5 L108 21.2 L112 21 L116 20.8 L120 20.8 L124 20.9 L128 21.1 L132 21.3 L136 21.6 L140 21.9 L144 22.2 L148 22.4 L152 22.6 L156 22.7 L160 22.7 L164 22.7 L168 22.6 L172 22.6 L176 22.5 L180 22.4 L184 22.4 L188 22.4"/><path class="mat-grain" pathLength="1" style="--i: 5" d="M-4 30.7 L0 30.4 L4 30.2 L8 30 L12 29.8 L16 29.6 L20 29.5 L24 29.4 L28 29.4 L32 29.4 L36 29.5 L40 29.6 L44 29.8 L48 29.9 L52 30.1 L56 30.3 L60 30.5 L64 30.7 L68 30.8 L72 30.8 L76 30.8 L80 30.6 L84 30.3 L88 29.9 L92 29.4 L96 28.8 L100 28.1 L104 27.5 L108 26.9 L112 26.4 L116 26 L120 25.8 L124 25.8 L128 25.9 L132 26.2 L136 26.5 L140 26.9 L144 27.4 L148 27.7 L152 28.1 L156 28.4 L160 28.6 L164 28.8 L168 29 L172 29.1 L176 29.2 L180 29.4 L184 29.5 L188 29.7"/><path class="mat-grain" pathLength="1" style="--i: 6" d="M-4 36.8 L0 36.6 L4 36.5 L8 36.4 L12 36.4 L16 36.4 L20 36.5 L24 36.6 L28 36.8 L32 37 L36 37.2 L40 37.4 L44 37.7 L48 38 L52 38.2 L56 38.4 L60 38.5 L64 38.6 L68 38.6 L72 38.5 L76 38.2 L80 37.7 L84 37.1 L88 36.3 L92 35.4 L96 34.4 L100 33.4 L104 32.3 L108 31.4 L112 30.7 L116 30.1 L120 29.9 L124 29.8 L128 30.1 L132 30.5 L136 31.1 L140 31.8 L144 32.5 L148 33.3 L152 33.9 L156 34.6 L160 35.1 L164 35.6 L168 36 L172 36.4 L176 36.7 L180 37 L184 37.3 L188 37.6"/><path class="mat-grain" pathLength="1" style="--i: 7" d="M-4 43.4 L0 43.4 L4 43.5 L8 43.6 L12 43.8 L16 44 L20 44.2 L24 44.5 L28 44.7 L32 45 L36 45.3 L40 45.5 L44 45.8 L48 46 L52 46.1 L56 46.2 L60 46.2 L64 46 L68 45.8 L72 45.4 L76 44.8 L80 44 L84 43 L88 41.8 L92 40.5 L96 39 L100 37.6 L104 36.2 L108 35.1 L112 34.1 L116 33.5 L120 33.3 L124 33.4 L128 33.9 L132 34.7 L136 35.8 L140 36.9 L144 38.1 L148 39.3 L152 40.4 L156 41.3 L160 42.2 L164 43 L168 43.6 L172 44.2 L176 44.6 L180 45.1 L184 45.4 L188 45.7"/><path class="mat-grain" pathLength="1" style="--i: 8" d="M-4 50.8 L0 51 L4 51.2 L8 51.5 L12 51.7 L16 52 L20 52.3 L24 52.6 L28 52.8 L32 53 L36 53.2 L40 53.4 L44 53.5 L48 53.7 L52 53.7 L56 53.8 L60 53.9 L64 54 L68 54.1 L72 54.4 L76 54.7 L80 55.3 L84 55.9 L88 56.7 L92 57.7 L96 58.8 L100 59.8 L104 60.8 L108 61.6 L112 62.2 L116 62.5 L120 62.4 L124 62 L128 61.3 L132 60.3 L136 59.2 L140 58.1 L144 57 L148 55.9 L152 55.1 L156 54.4 L160 53.9 L164 53.6 L168 53.4 L172 53.4 L176 53.4 L180 53.4 L184 53.5 L188 53.6"/><path class="mat-grain" pathLength="1" style="--i: 9" d="M-4 58.7 L0 59 L4 59.3 L8 59.6 L12 59.8 L16 60 L20 60.2 L24 60.4 L28 60.5 L32 60.6 L36 60.6 L40 60.6 L44 60.5 L48 60.4 L52 60.3 L56 60.2 L60 60.1 L64 60 L68 60 L72 60 L76 60.2 L80 60.5 L84 61 L88 61.6 L92 62.3 L96 63.2 L100 64.1 L104 64.9 L108 65.7 L112 66.3 L116 66.7 L120 66.8 L124 66.6 L128 66.3 L132 65.7 L136 65 L140 64.3 L144 63.6 L148 62.9 L152 62.3 L156 61.9 L160 61.5 L164 61.3 L168 61.1 L172 61 L176 60.9 L180 60.8 L184 60.7 L188 60.6"/><path class="mat-grain" pathLength="1" style="--i: 10" d="M-4 66.8 L0 67.1 L4 67.2 L8 67.4 L12 67.5 L16 67.6 L20 67.6 L24 67.6 L28 67.5 L32 67.4 L36 67.2 L40 67 L44 66.8 L48 66.6 L52 66.3 L56 66.1 L60 65.9 L64 65.8 L68 65.7 L72 65.8 L76 65.9 L80 66.2 L84 66.6 L88 67.2 L92 67.9 L96 68.7 L100 69.5 L104 70.4 L108 71.1 L112 71.7 L116 72.2 L120 72.4 L124 72.5 L128 72.3 L132 72 L136 71.6 L140 71.1 L144 70.5 L148 70 L152 69.5 L156 69.1 L160 68.7 L164 68.4 L168 68.1 L172 67.9 L176 67.6 L180 67.4 L184 67.1 L188 66.9"/><path class="mat-grain" pathLength="1" style="--i: 11" d="M-4 74.5 L0 74.6 L4 74.6 L8 74.6 L12 74.5 L16 74.4 L20 74.2 L24 74 L28 73.8 L32 73.5 L36 73.3 L40 73 L44 72.7 L48 72.5 L52 72.2 L56 72.1 L60 71.9 L64 71.9 L68 71.9 L72 72 L76 72.3 L80 72.6 L84 73.1 L88 73.7 L92 74.5 L96 75.2 L100 76 L104 76.8 L108 77.6 L112 78.2 L116 78.6 L120 78.9 L124 79 L128 78.9 L132 78.6 L136 78.2 L140 77.8 L144 77.2 L148 76.7 L152 76.2 L156 75.7 L160 75.3 L164 74.8 L168 74.4 L172 74.1 L176 73.7 L180 73.4 L184 73.1 L188 72.8"/><path class="mat-grain" pathLength="1" style="--i: 12" d="M-4 81.5 L0 81.4 L4 81.2 L8 81 L12 80.8 L16 80.5 L20 80.2 L24 80 L28 79.7 L32 79.4 L36 79.2 L40 79 L44 78.8 L48 78.6 L52 78.5 L56 78.5 L60 78.5 L64 78.6 L68 78.8 L72 79.1 L76 79.4 L80 79.9 L84 80.5 L88 81.1 L92 81.8 L96 82.5 L100 83.2 L104 83.9 L108 84.5 L112 85 L116 85.3 L120 85.5 L124 85.5 L128 85.3 L132 84.9 L136 84.5 L140 84 L144 83.4 L148 82.8 L152 82.3 L156 81.7 L160 81.2 L164 80.7 L168 80.3 L172 79.9 L176 79.6 L180 79.3 L184 79 L188 78.8"/><path class="mat-grain" pathLength="1" style="--i: 13" d="M-4 87.8 L0 87.5 L4 87.2 L8 87 L12 86.7 L16 86.4 L20 86.2 L24 85.9 L28 85.8 L32 85.6 L36 85.5 L40 85.4 L44 85.4 L48 85.4 L52 85.5 L56 85.7 L60 85.9 L64 86.1 L68 86.5 L72 86.8 L76 87.2 L80 87.7 L84 88.2 L88 88.8 L92 89.4 L96 89.9 L100 90.5 L104 91 L108 91.3 L112 91.6 L116 91.7 L120 91.7 L124 91.5 L128 91.2 L132 90.8 L136 90.3 L140 89.7 L144 89.1 L148 88.5 L152 87.9 L156 87.4 L160 87 L164 86.6 L168 86.2 L172 85.9 L176 85.7 L180 85.6 L184 85.5 L188 85.4"/><path class="mat-grain" pathLength="1" style="--i: 14" d="M-4 93.7 L0 93.4 L4 93.2 L8 92.9 L12 92.7 L16 92.6 L20 92.5 L24 92.4 L28 92.4 L32 92.4 L36 92.5 L40 92.6 L44 92.8 L48 93 L52 93.3 L56 93.5 L60 93.8 L64 94.1 L68 94.5 L72 94.8 L76 95.2 L80 95.6 L84 96 L88 96.3 L92 96.7 L96 97 L100 97.3 L104 97.5 L108 97.7 L112 97.7 L116 97.6 L120 97.4 L124 97.1 L128 96.7 L132 96.2 L136 95.7 L140 95.2 L144 94.6 L148 94.1 L152 93.7 L156 93.3 L160 93 L164 92.8 L168 92.6 L172 92.5 L176 92.5 L180 92.5 L184 92.6 L188 92.8"/><g class="mat-knot"><ellipse cx="118" cy="50" rx="3" ry="1.6"/><ellipse cx="118" cy="50" rx="6.2" ry="3.3"/><ellipse cx="118" cy="50" rx="9.4" ry="5"/></g></svg></span><b>Dřevo ze Šumavy</b><small>hlavní sál</small></li>
+            <li style="--i: 1"><span class="arch-mat arch-mat--glass" aria-hidden="true"><svg class="arch-mat__svg" viewBox="0 0 184 92" preserveAspectRatio="xMidYMid slice"><path class="mat-rib" style="--i: 0" d="M1.4 -4 L2 0 L2.6 4 L3.1 8 L3.4 12 L3.4 16 L3.1 20 L2.6 24 L2 28 L1.4 32 L0.9 36 L0.6 40 L0.6 44 L0.9 48 L1.3 52 L1.9 56 L2.5 60 L3 64 L3.3 68 L3.4 72 L3.2 76 L2.7 80 L2.1 84 L1.5 88 L1 92 L0.7 96"/><path class="mat-rib" style="--i: 1" d="M9.6 -4 L10.1 0 L10.4 4 L10.4 8 L10.1 12 L9.6 16 L9 20 L8.4 24 L7.9 28 L7.6 32 L7.6 36 L7.9 40 L8.3 44 L8.9 48 L9.5 52 L10 56 L10.3 60 L10.4 64 L10.2 68 L9.7 72 L9.1 76 L8.5 80 L8 84 L7.7 88 L7.6 92 L7.8 96"/><path class="mat-rib" style="--i: 2" d="M17.4 -4 L17.4 0 L17.1 4 L16.6 8 L16 12 L15.4 16 L14.9 20 L14.6 24 L14.6 28 L14.9 32 L15.3 36 L15.9 40 L16.6 44 L17.1 48 L17.3 52 L17.4 56 L17.1 60 L16.7 64 L16.1 68 L15.5 72 L15 76 L14.7 80 L14.6 84 L14.8 88 L15.3 92 L15.9 96"/><path class="mat-rib" style="--i: 3" d="M24.1 -4 L23.6 0 L23 4 L22.4 8 L21.9 12 L21.6 16 L21.6 20 L21.9 24 L22.4 28 L23 32 L23.6 36 L24.1 40 L24.4 44 L24.4 48 L24.1 52 L23.7 56 L23.1 60 L22.5 64 L22 68 L21.7 72 L21.6 76 L21.8 80 L22.3 84 L22.9 88 L23.5 92 L24 96"/><path class="mat-rib" style="--i: 4" d="M30 -4 L29.4 0 L28.9 4 L28.6 8 L28.6 12 L28.9 16 L29.4 20 L30 24 L30.6 28 L31.1 32 L31.4 36 L31.4 40 L31.1 44 L30.7 48 L30.1 52 L29.5 56 L29 60 L28.7 64 L28.6 68 L28.8 72 L29.3 76 L29.9 80 L30.5 84 L31 88 L31.3 92 L31.4 96"/><path class="mat-rib" style="--i: 5" d="M35.9 -4 L35.6 0 L35.6 4 L35.9 8 L36.4 12 L37 16 L37.6 20 L38.1 24 L38.4 28 L38.4 32 L38.1 36 L37.6 40 L37.1 44 L36.4 48 L35.9 52 L35.7 56 L35.6 60 L35.9 64 L36.3 68 L36.9 72 L37.5 76 L38 80 L38.3 84 L38.4 88 L38.2 92 L37.7 96"/><path class="mat-rib" style="--i: 6" d="M42.6 -4 L42.9 0 L43.4 4 L44 8 L44.6 12 L45.1 16 L45.4 20 L45.4 24 L45.1 28 L44.6 32 L44 36 L43.4 40 L42.9 44 L42.6 48 L42.6 52 L42.9 56 L43.3 60 L43.9 64 L44.5 68 L45 72 L45.3 76 L45.4 80 L45.2 84 L44.7 88 L44.1 92 L43.5 96"/><path class="mat-rib" style="--i: 7" d="M50.4 -4 L51 0 L51.6 4 L52.1 8 L52.4 12 L52.4 16 L52.1 20 L51.6 24 L51 28 L50.4 32 L49.9 36 L49.6 40 L49.6 44 L49.9 48 L50.3 52 L50.9 56 L51.5 60 L52 64 L52.3 68 L52.4 72 L52.1 76 L51.7 80 L51.1 84 L50.5 88 L50 92 L49.7 96"/><path class="mat-rib" style="--i: 8" d="M58.6 -4 L59.1 0 L59.4 4 L59.4 8 L59.1 12 L58.6 16 L58 20 L57.4 24 L56.9 28 L56.6 32 L56.6 36 L56.9 40 L57.4 44 L58 48 L58.6 52 L59.1 56 L59.3 60 L59.4 64 L59.1 68 L58.7 72 L58.1 76 L57.5 80 L57 84 L56.7 88 L56.6 92 L56.8 96"/><path class="mat-rib" style="--i: 9" d="M66.4 -4 L66.4 0 L66.1 4 L65.6 8 L65 12 L64.4 16 L63.9 20 L63.6 24 L63.6 28 L63.9 32 L64.4 36 L65 40 L65.6 44 L66.1 48 L66.4 52 L66.4 56 L66.1 60 L65.7 64 L65.1 68 L64.5 72 L64 76 L63.7 80 L63.6 84 L63.8 88 L64.3 92 L64.9 96"/><path class="mat-rib" style="--i: 10" d="M73.1 -4 L72.6 0 L72 4 L71.4 8 L70.9 12 L70.6 16 L70.6 20 L70.9 24 L71.4 28 L72 32 L72.6 36 L73.1 40 L73.4 44 L73.4 48 L73.1 52 L72.7 56 L72.1 60 L71.5 64 L71 68 L70.7 72 L70.6 76 L70.9 80 L71.3 84 L71.9 88 L72.5 92 L73 96"/><path class="mat-rib" style="--i: 11" d="M79 -4 L78.4 0 L77.9 4 L77.6 8 L77.6 12 L77.9 16 L78.4 20 L79 24 L79.6 28 L80.1 32 L80.4 36 L80.4 40 L80.1 44 L79.6 48 L79 52 L78.4 56 L77.9 60 L77.6 64 L77.6 68 L77.9 72 L78.3 76 L78.9 80 L79.5 84 L80 88 L80.3 92 L80.4 96"/><path class="mat-rib" style="--i: 12" d="M84.9 -4 L84.6 0 L84.6 4 L84.9 8 L85.4 12 L86 16 L86.6 20 L87.1 24 L87.4 28 L87.4 32 L87.1 36 L86.6 40 L86 44 L85.4 48 L84.9 52 L84.6 56 L84.6 60 L84.9 64 L85.3 68 L85.9 72 L86.5 76 L87 80 L87.3 84 L87.4 88 L87.2 92 L86.7 96"/><path class="mat-rib" style="--i: 13" d="M91.6 -4 L91.9 0 L92.4 4 L93 8 L93.6 12 L94.1 16 L94.4 20 L94.4 24 L94.1 28 L93.6 32 L93 36 L92.4 40 L91.9 44 L91.6 48 L91.6 52 L91.9 56 L92.3 60 L92.9 64 L93.6 68 L94.1 72 L94.3 76 L94.4 80 L94.1 84 L93.7 88 L93.1 92 L92.5 96"/><path class="mat-rib" style="--i: 14" d="M99.4 -4 L100 0 L100.6 4 L101.1 8 L101.4 12 L101.4 16 L101.1 20 L100.6 24 L100 28 L99.4 32 L98.9 36 L98.6 40 L98.6 44 L98.9 48 L99.4 52 L100 56 L100.6 60 L101.1 64 L101.4 68 L101.4 72 L101.1 76 L100.7 80 L100.1 84 L99.5 88 L99 92 L98.7 96"/><path class="mat-rib" style="--i: 15" d="M107.7 -4 L108.1 0 L108.4 4 L108.4 8 L108.1 12 L107.6 16 L107 20 L106.4 24 L105.9 28 L105.6 32 L105.6 36 L105.9 40 L106.4 44 L107 48 L107.6 52 L108.1 56 L108.4 60 L108.4 64 L108.1 68 L107.7 72 L107.1 76 L106.5 80 L106 84 L105.7 88 L105.6 92 L105.8 96"/><path class="mat-rib" style="--i: 16" d="M115.4 -4 L115.4 0 L115.1 4 L114.6 8 L114 12 L113.4 16 L112.9 20 L112.6 24 L112.6 28 L112.9 32 L113.4 36 L114 40 L114.6 44 L115.1 48 L115.4 52 L115.4 56 L115.1 60 L114.6 64 L114 68 L113.4 72 L112.9 76 L112.7 80 L112.6 84 L112.9 88 L113.3 92 L113.9 96"/><path class="mat-rib" style="--i: 17" d="M122.1 -4 L121.6 0 L120.9 4 L120.4 8 L119.9 12 L119.6 16 L119.6 20 L119.9 24 L120.4 28 L121 32 L121.6 36 L122.1 40 L122.4 44 L122.4 48 L122.1 52 L121.6 56 L121 60 L120.4 64 L119.9 68 L119.6 72 L119.6 76 L119.9 80 L120.3 84 L120.9 88 L121.5 92 L122 96"/><path class="mat-rib" style="--i: 18" d="M127.9 -4 L127.3 0 L126.9 4 L126.6 8 L126.6 12 L126.9 16 L127.4 20 L128 24 L128.6 28 L129.1 32 L129.4 36 L129.4 40 L129.1 44 L128.6 48 L128 52 L127.4 56 L126.9 60 L126.6 64 L126.6 68 L126.9 72 L127.3 76 L127.9 80 L128.5 84 L129 88 L129.3 92 L129.4 96"/><path class="mat-rib" style="--i: 19" d="M133.9 -4 L133.6 0 L133.6 4 L133.9 8 L134.4 12 L135 16 L135.6 20 L136.1 24 L136.4 28 L136.4 32 L136.1 36 L135.6 40 L135 44 L134.4 48 L133.9 52 L133.6 56 L133.6 60 L133.9 64 L134.4 68 L135 72 L135.6 76 L136.1 80 L136.3 84 L136.4 88 L136.1 92 L135.7 96"/><path class="mat-rib" style="--i: 20" d="M140.7 -4 L140.9 0 L141.4 4 L142.1 8 L142.7 12 L143.1 16 L143.4 20 L143.4 24 L143.1 28 L142.6 32 L142 36 L141.4 40 L140.9 44 L140.6 48 L140.6 52 L140.9 56 L141.4 60 L142 64 L142.6 68 L143.1 72 L143.4 76 L143.4 80 L143.1 84 L142.7 88 L142.1 92 L141.5 96"/><path class="mat-rib" style="--i: 21" d="M148.5 -4 L149.1 0 L149.7 4 L150.1 8 L150.4 12 L150.4 16 L150.1 20 L149.6 24 L149 28 L148.4 32 L147.9 36 L147.6 40 L147.6 44 L147.9 48 L148.4 52 L149 56 L149.6 60 L150.1 64 L150.4 68 L150.4 72 L150.1 76 L149.7 80 L149.1 84 L148.5 88 L148 92 L147.7 96"/><path class="mat-rib" style="--i: 22" d="M156.7 -4 L157.1 0 L157.4 4 L157.3 8 L157.1 12 L156.6 16 L156 20 L155.4 24 L154.9 28 L154.6 32 L154.6 36 L154.9 40 L155.4 44 L156 48 L156.6 52 L157.1 56 L157.4 60 L157.4 64 L157.1 68 L156.6 72 L156 76 L155.4 80 L154.9 84 L154.6 88 L154.6 92 L154.9 96"/><path class="mat-rib" style="--i: 23" d="M164.4 -4 L164.3 0 L164 4 L163.5 8 L162.9 12 L162.3 16 L161.9 20 L161.6 24 L161.6 28 L161.9 32 L162.4 36 L163 40 L163.6 44 L164.1 48 L164.4 52 L164.4 56 L164.1 60 L163.6 64 L163 68 L162.4 72 L161.9 76 L161.6 80 L161.6 84 L161.9 88 L162.3 92 L162.9 96"/><path class="mat-rib" style="--i: 24" d="M171 -4 L170.5 0 L169.9 4 L169.3 8 L168.9 12 L168.6 16 L168.6 20 L168.9 24 L169.4 28 L170 32 L170.6 36 L171.1 40 L171.4 44 L171.4 48 L171.1 52 L170.6 56 L170 60 L169.4 64 L168.9 68 L168.6 72 L168.6 76 L168.9 80 L169.4 84 L169.9 88 L170.6 92 L171.1 96"/><path class="mat-rib" style="--i: 25" d="M176.9 -4 L176.3 0 L175.9 4 L175.6 8 L175.7 12 L175.9 16 L176.4 20 L177 24 L177.6 28 L178.1 32 L178.4 36 L178.4 40 L178.1 44 L177.6 48 L177 52 L176.4 56 L175.9 60 L175.6 64 L175.6 68 L175.9 72 L176.4 76 L177 80 L177.6 84 L178.1 88 L178.4 92 L178.4 96"/><path class="mat-rib" style="--i: 26" d="M182.8 -4 L182.6 0 L182.7 4 L183 8 L183.5 12 L184.1 16 L184.7 20 L185.1 24 L185.4 28 L185.4 32 L185.1 36 L184.6 40 L184 44 L183.4 48 L182.9 52 L182.6 56 L182.6 60 L182.9 64 L183.4 68 L184 72 L184.6 76 L185.1 80 L185.4 84 L185.4 88 L185.1 92 L184.7 96"/><polygon class="mat-light" points="-60,-10 -30,-10 -70,102 -100,102"/></svg></span><b>Lité sklo</b><small>foyer</small></li>
+            <li style="--i: 2"><span class="arch-mat arch-mat--stone" aria-hidden="true"><svg class="arch-mat__svg" viewBox="0 0 184 92" preserveAspectRatio="xMidYMid slice"><rect class="mat-joint" x="-10" y="-10" width="204" height="112"/><g class="mat-block" style="--dx: -4px; --dy: -2.6px; --rot: -0.1deg; --i: 0"><polygon points="-6,-6 27.8,-6 23.6,30.8 -6,28.8"/></g><g class="mat-block" style="--dx: -2.5px; --dy: -2.6px; --rot: 1deg; --i: 1"><polygon points="27.8,-6 55.7,-6 53.9,29.7 23.6,30.8"/></g><g class="mat-block" style="--dx: -1px; --dy: -2.7px; --rot: -2.1deg; --i: 2"><polygon points="55.7,-6 94.4,-6 85.1,24.9 53.9,29.7"/></g><g class="mat-block" style="--dx: 0.6px; --dy: -2.6px; --rot: -0.6deg; --i: 3"><polygon points="94.4,-6 115.8,-6 121.5,35.2 85.1,24.9"/></g><g class="mat-block" style="--dx: 2.1px; --dy: -2.5px; --rot: 3deg; --i: 4"><polygon points="115.8,-6 153.9,-6 147.3,26.8 121.5,35.2"/></g><g class="mat-block" style="--dx: 3.8px; --dy: -2.6px; --rot: 1.6deg; --i: 5"><polygon points="153.9,-6 190,-6 190,32.5 147.3,26.8"/></g><g class="mat-block" style="--dx: -4px; --dy: 0.1px; --rot: 2.9deg; --i: 6"><polygon points="-6,28.8 23.6,30.8 31.9,59.9 -6,67.6"/></g><g class="mat-block" style="--dx: -2.3px; --dy: -0.2px; --rot: 1.8deg; --i: 7"><polygon points="23.6,30.8 53.9,29.7 69,55 31.9,59.9"/></g><g class="mat-block" style="--dx: -0.8px; --dy: -0.3px; --rot: 2.6deg; --i: 8"><polygon points="53.9,29.7 85.1,24.9 97.7,58.4 69,55"/></g><g class="mat-block" style="--dx: 0.7px; --dy: -0.2px; --rot: -2.9deg; --i: 9"><polygon points="85.1,24.9 121.5,35.2 117,56 97.7,58.4"/></g><g class="mat-block" style="--dx: 2.1px; --dy: -0px; --rot: -0.3deg; --i: 10"><polygon points="121.5,35.2 147.3,26.8 150.3,65.8 117,56"/></g><g class="mat-block" style="--dx: 3.8px; --dy: -0px; --rot: 1deg; --i: 11"><polygon points="147.3,26.8 190,32.5 190,56.9 150.3,65.8"/></g><g class="mat-block" style="--dx: -3.9px; --dy: 2.7px; --rot: -2.9deg; --i: 12"><polygon points="-6,67.6 31.9,59.9 32,98 -6,98"/></g><g class="mat-block" style="--dx: -2.1px; --dy: 2.4px; --rot: 2.5deg; --i: 13"><polygon points="31.9,59.9 69,55 63.6,98 32,98"/></g><g class="mat-block" style="--dx: -0.6px; --dy: 2.4px; --rot: -1.6deg; --i: 14"><polygon points="69,55 97.7,58.4 90,98 63.6,98"/></g><g class="mat-block" style="--dx: 0.7px; --dy: 2.4px; --rot: -0.4deg; --i: 15"><polygon points="97.7,58.4 117,56 123.4,98 90,98"/></g><g class="mat-block" style="--dx: 2.1px; --dy: 2.5px; --rot: 1deg; --i: 16"><polygon points="117,56 150.3,65.8 146.3,98 123.4,98"/></g><g class="mat-block" style="--dx: 3.8px; --dy: 2.6px; --rot: -1.4deg; --i: 17"><polygon points="150.3,65.8 190,56.9 190,98 146.3,98"/></g></svg></span><b>Štípaný pískovec</b><small>komorní sál</small></li>
+          </ul>
+        </div>
+        <!-- 04 · střecha: schody stúpajú zľava doprava, postupne sa zalievajú modrou; pri myši vyrastú okolo kurzora -->
+        <div class="arch-a" id="arch-a4" role="tabpanel" aria-labelledby="arch-q4" aria-describedby="arch-t4" tabindex="0">
+          <div class="arch-viz arch-viz--walk" aria-hidden="true">
+            <span class="arch-walk__steps"><i style="--i: 0"></i><i style="--i: 1"></i><i style="--i: 2"></i><i style="--i: 3"></i><i style="--i: 4"></i><i style="--i: 5"></i><i style="--i: 6"></i><i style="--i: 7"></i></span>
+          </div>
+        </div>
+      </div>
+      <div class="arch-more" data-no-reveal>
+        <a class="link" href="pribeh.html#architektura"><span>Více o architektuře</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Hudba (10. 12. 2026, prerobené 15. 12. 2026): bez nadpisov, dominujú čísla a pôdorys hlavného sálu. Scéna sa prichytí a počas
+     scrollu sa sála zapĺňa (js/uvod-sal.js), číslo ide so sedadlami po 1 800; po pauze ďalší scroll zvýši číslo na 6 500, popisok sa vymení
+     na „návštěvníků současně“ a celé okno sa zaplní ďalšími miestami. Všetky miesta sú v jednej mriežke na plátne .hall__canvas cez celý panel,
+     sála (vejár terás okolo pódia) je jej výrez, .hall__box len drží miesto. Na mieste pódia je odkaz Více o sálech, pod schémou popisok o akustike. 6 500 v päte len na mobile
+     a s reduced-motion (tam druhá fáza nie je). -->
+<section class="scene scene--hall scene--bleed" id="hudba" data-scene aria-labelledby="hudba-title" style="--len: 4.4">
+  <div class="panel">
+    <canvas class="hall__canvas" aria-hidden="true"></canvas>
+    <div class="wrap hallscene" data-at=".08">
+      <h2 class="sr" id="hudba-title">Hudba světové kvality</h2>
+      <p class="hallscene__main"><span class="hallscene__num num" data-hall-count aria-hidden="true">1&nbsp;800</span> <span class="hallscene__label" aria-hidden="true"><span class="hallscene__lab is-on" data-hall-label="1"><span>míst v hlavním sále</span></span><span class="hallscene__lab" data-hall-label="2"><span>návštěvníků současně</span></span></span><span class="sr">1 800 míst v hlavním sále, 6 500 návštěvníků současně.</span></p>
+      <div class="hall" data-hall>
+        <div class="hall__box" aria-hidden="true"></div>
+        <a class="link hall__stage" href="pribeh.html#saly"><span>Více o sálech</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+      </div>
+      <div class="hallscene__foot">
+        <p class="hallscene__side hallscene__side--l">Akustiku navrhuje přední japonská společnost Nagata Acoustics.</p>
+        <p class="hallscene__side hallscene__side--r" aria-hidden="true"><span class="hallscene__num num" data-count>6&nbsp;500</span> <span class="hallscene__label">návštěvníků současně</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Dům pro všechny: len písmo. Perex je vysádzaný veľkým písmom po riadkoch, druhá veta na páske. -->
+<section class="scene scene--type" id="dum" data-scene aria-labelledby="dum-title">
+  <div class="wrap type-grid">
+    <div class="daily__text">
+      <p class="mark strip head-mark grow" data-no-reveal>Dům pro všechny</p>
+      <h2 id="dum-title">Od rána do večera</h2>
+      <a class="link" href="pribeh.html#dum-pro-vsechny"><span>Více o domě pro všechny</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </div>
+    <p class="daily__list" data-no-reveal data-at=".35" data-daily><span style="--k: 0" data-ph="0"><span>Hudební knihovna,</span></span> <span style="--k: 1" data-ph="1"><span>zkušebny,</span></span> <span style="--k: 2" data-ph="2"><span>terasy</span></span> <span style="--k: 3" data-ph="3"><span>a&nbsp;kavárny.</span></span></p>
+    <!-- fotka k riadku na hover (10. 12. 2026), ide za kurzorom (js/papir.js); knihovna zatiaľ foyer, vlastná vizualizácia chýba -->
+    <div class="daily__ph" aria-hidden="true"><img src="fotky/os/interiery_01.jpg" alt="" loading="lazy" decoding="async"><img src="fotky/os/saly_skolni.jpg" alt="" loading="lazy" decoding="async"><img src="fotky/os/exteriery_05.jpg" alt="" loading="lazy" decoding="async"><img src="fotky/os/verejny_prostor_03.jpg" alt="" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<!-- 7 · Jak být u toho: čierny panel, kam idú dary, podpora verejnosti, výzva. Od 10. 12. 2026 sa čierny panel odkryje diagonálnymi
+     stĺpcami z načítacej obrazovky podľa scrollu (data-wipe, js/uvod-sceny.js); predtým to mala Architektura. -->
+<section class="scene scene--panel" id="spolu" data-scene data-wipe aria-labelledby="spolu-title">
+  <!-- 3.0 (10. 12. 2026): vľavo len nadpis (páska „Jak být u toho“ a veta o daroch odstránené), vpravo rýchly dar v jazyku formulára na Podpořte (frekvencia, sumy, veľké číslo
+       súčtu, .cta → podporte.html s predvolenou voľbou, js/stranky.js číta ?frekvence=&castka=) a odkaz na Partnerství. Texty z podkladu. -->
+  <div class="panel">
+    <div class="wrap together">
+      <div class="together__head">
+        <h2 id="spolu-title">Velké kulturní stavby vznikají díky lidem, kteří v&nbsp;ně věří</h2>
+      </div>
+      <div class="together__act">
+        <!-- rýchly dar (16. 12. 2026): voľby ako formulár na Podpořte (.gift__*, css/papir.css), „Jiná“ sa píše priamo do čipu;
+             výzva otvorí podporte.html?frekvence=…&castka=…(&jina=…)#dar s predvyplnenou voľbou ([data-donate][data-go] v js/papir.js) -->
+        <form class="gift__form give" action="podporte.html" data-donate data-go novalidate>
+          <fieldset class="gift__set">
+            <legend>Frekvence</legend>
+            <div class="gift__chips">
+              <label class="gift__chip"><input type="radio" name="frekvence" value="jednorazove" checked><span>Jednorázově</span></label>
+              <label class="gift__chip"><input type="radio" name="frekvence" value="mesicne"><span>Měsíčně</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gift__set">
+            <legend>Částka</legend>
+            <div class="gift__chips gift__chips--sum">
+              <label class="gift__chip"><input type="radio" name="castka" value="500"><span>500&nbsp;Kč</span></label>
+              <label class="gift__chip"><input type="radio" name="castka" value="1000" checked><span>1&nbsp;000&nbsp;Kč</span></label>
+              <label class="gift__chip"><input type="radio" name="castka" value="5000"><span>5&nbsp;000&nbsp;Kč</span></label>
+              <label class="gift__chip gift__chip--other"><input type="radio" name="castka" value="jina"><span>Jiná</span></label>
+              <span class="gift__chip gift__type" hidden><label class="sr" for="q-jina">Jiná částka v&nbsp;Kč</label><input id="q-jina" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="Částka"><span aria-hidden="true">Kč</span></span>
+            </div>
+          </fieldset>
+          <div class="gift__sum">
+            <button class="cta" type="submit"><span>Podpořit darem</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+          </div>
+          <p class="msg" role="status"></p>
+        </form>
+        <div class="quick__partner">
+          <p class="quick__for">Pro firmy a&nbsp;mecenáše</p>
+          <a class="cta" href="partnerstvi.html"><span>Možnosti partnerství</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Časté otázky (15. 12. 2026, prerobené v ten istý deň): pás s otázkami z otazky.html, ktoré sa samy striedajú (6 s, pri myši
+     a fokuse stojí, po jednom kole zastane na prvej); otázka a odpoveď vyjdú maskou zdola, štvorčeky ukazujú poradie a čas (aktuálny
+     sa plní modrou). Jediný preklik: výzva „Všech 14 otázek“. Bez JS všetky otázky pod sebou. css/papir.css a js/papir.js, [data-faqband].
+     Odpovede doslovne z otazky.html – pri zmene tam upraviť aj tu (index, Příběh, Podpořte). -->
+<section class="section faq-band" aria-label="Časté otázky" data-faqband>
+  <div class="wrap faq-band__in">
+    <ol class="faq-band__list">
+      <li class="faq-band__item" aria-current="true">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Je dar daňově uznatelný?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ano. Dar nadačnímu fondu si můžete odečíst ze základu daně. Potvrzení o&nbsp;daru vám pošleme e-mailem.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Na co budou dary využity?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Dary v&nbsp;této fázi směřují přímo na výstavbu Vltavské filharmonie a&nbsp;vyjadřují podporu samotné myšlence jejího vzniku.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Proč přispívat soukromě, když jde o&nbsp;veřejný projekt placený z&nbsp;daní?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Daň je povinnost, dar je osobní rozhodnutí. Svým darem se lidé a&nbsp;firmy hlásí k&nbsp;myšlenkám a&nbsp;hodnotám, které Vltavská filharmonie představuje, a&nbsp;potvrzují její společenskou potřebnost.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Získají dárci vliv na program nebo chod filharmonie?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ne. Dar není vstupenkou k&nbsp;rozhodování o&nbsp;programu, personálním obsazení ani provozu budoucí instituce. Podmínky partnerství budou transparentní a&nbsp;smluvně vymezené.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Mohu darovat anonymně?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ano. Jména dárců zveřejňujeme jen s&nbsp;jejich souhlasem.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Bude filharmonie díky darům kvalitnější?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Vltavská filharmonie je od začátku projektována ve špičkovém technickém, stavebním, architektonickém i&nbsp;akustickém standardu. Nejde o&nbsp;lepší budovu, ale o&nbsp;silnější projekt.</span></span></p>
+      </li>
+    </ol>
+    <div class="faq-band__foot">
+      <a class="cta" href="otazky.html"><span>Časté otázky</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </div>
+    <span class="faq-band__bar" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="section nl-sec" id="newsletter" aria-labelledby="nl-title">
+  <div class="wrap nl">
+    <div>
+      <h2 id="nl-title">Zůstaňte s námi v kontaktu</h2>
+      <p>Novinky ze stavby a magazínu, zhruba jednou měsíčně.</p>
+    </div>
+    <form data-demo novalidate>
+      <div class="row">
+        <label class="sr" for="nl-email">E-mail</label>
+        <input class="input" id="nl-email" type="email" placeholder="váš@email.cz" autocomplete="email" required>
+        <button class="cta" type="submit"><span>Odebírat</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+      </div>
+      <p class="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-cols">
+      <div><h3>Nadační fond VF</h3><ul><li><a href="pribeh.html#fond">Kdo za tím stojí</a></li><li><a href="pribeh.html#transparentnost">Transparentnost</a></li><li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li></ul></div>
+      <div><h3>Web</h3><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="podporte.html">Podpořte</a></li></ul></div>
+      <div><h3>Pro</h3><ul><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="galerie.html#media">Pro média</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="otazky.html">Časté otázky</a></li></ul></div>
+      <div><h3>Ekosystém</h3><ul><li><a href="https://www.vltavskafilharmonie.cz">vltavskafilharmonie.cz</a></li><li><a href="vydrzte.html">vydrzte.cz</a></li><li><a href="#">Sociální sítě</a></li></ul></div>
+    </div>
+    <div class="ftr-legal"><span>© Nadační fond Vltavské filharmonie, 2026</span><span>U Radnice 10/2, 110 00 Praha 1</span><a href="mailto:office@nadacnifondvf.cz">office@nadacnifondvf.cz</a><span>Informace odpovídají stavu projektu k říjnu 2026.</span></div>
+    <p class="ftr-word" aria-hidden="true">Stavíme spolu</p>
+  </div>
+</footer>
+
+
+<script src="js/papir.js?v=31p"></script>
+<script src="js/papir-odhalenie.js?v=30i"></script>
+<script src="js/uvod-sceny.js?v=30q"></script>
+<script src="js/uvod-sal.js?v=31i"></script>
+<script src="js/uvod-arch.js?v=31b"></script>
+</body>
+</html>

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podpořte – Rozhodnutí jedné generace. Možnosti pro mnoho dalších</title>
+<meta name="description" content="Podpořte výstavbu Vltavské filharmonie libovolným darem, partnerstvím nebo vlastním schodem na terasách. Dary jdou přímo na stavbu.">
+<meta name="theme-color" content="#ebebeb">
+<link rel="icon" href="img/logo-vfh-modra.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Rinter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/papir.css?v=33h">
+<link rel="stylesheet" href="css/stranky.css?v=30k">
+<link rel="stylesheet" href="css/podporte.css?v=30s">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="hdr">
+  <a class="brand" href="index.html" aria-label="Vltava Philharmonic Hall Prague – úvod"><img src="img/logo-vfh-modra.png" alt="Vltava Philharmonic Hall Prague" width="120" height="70"></a>
+  <nav class="nav" aria-label="Hlavní menu"><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  <!-- na Podpořte (16. 12. 2026): namiesto „Podpořte“ návrat – šípka doľava, späť na predošlú stránku webu (js/podporte.js, [data-back]), inak úvod -->
+  <a class="link hdr__cta hdr__cta--back" href="index.html" data-back><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg> <span>Vrátit zpět</span></a>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+
+<main id="obsah">
+
+<!-- Podpořte 3.0 (8. 12. 2026, 2. kolo 15. 12. 2026, PLAN-podporte-3.0.md): systém úvodu (css/papir.css + css/stranky.css + css/podporte.css), postup ako Příběh a Partnerství.
+     Texty: výber doslovných viet z podklady/NFVF-obsah-a-struktura-v3.md (4.4), dlhé odpovede v rozbaľovacích otázkach skrátené.
+     Rytmus (15. 12. 2026): dar (čierny panel s formulárom) → písmo → prichytený čierny pás (tri dôvody, potom 80 % a 85 %)
+     → citát → tri spôsoby → Schody do nebe (výber schodu) → kam jdou peníze → pás s preklikom na otázky (otazky.html). -->
+
+<!-- 1 · Dar (od 15. 12. 2026 navrch stránky: po kliknutí na Podpořte je prvá možnosť podporiť; bez pásky „Podpořte“): čierny panel, voľby ako čipy bez obrysu, suma sa už neopakuje súhrnom (js/stranky.js [data-donate]), odoslanie → dekujeme.html -->
+<section class="scene--panel pd-gift" id="dar" aria-labelledby="dar-title">
+  <div class="panel">
+    <div class="wrap gift">
+      <div class="gift__head">
+        <h1 id="dar-title">Každý dar je kámen ve stavbě</h1>
+        <p class="perex">Dar jde na transparentní účet fondu a&nbsp;v&nbsp;této fázi směřuje přímo na výstavbu Vltavské filharmonie. Na požádání pošleme potvrzení pro daňové účely.</p>
+      </div>
+      <form class="gift__form" data-donate action="dekujeme.html" novalidate>
+        <fieldset class="gift__set">
+          <legend>Frekvence</legend>
+          <div class="gift__chips">
+            <label class="gift__chip"><input type="radio" name="frekvence" value="jednorazove" checked><span>Jednorázově</span></label>
+            <label class="gift__chip"><input type="radio" name="frekvence" value="mesicne"><span>Měsíčně</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="gift__set">
+          <legend>Částka</legend>
+          <div class="gift__chips gift__chips--sum">
+            <label class="gift__chip"><input type="radio" name="castka" value="500"><span>500&nbsp;Kč</span></label>
+            <label class="gift__chip"><input type="radio" name="castka" value="1000" checked><span>1&nbsp;000&nbsp;Kč</span></label>
+            <label class="gift__chip"><input type="radio" name="castka" value="5000"><span>5&nbsp;000&nbsp;Kč</span></label>
+            <label class="gift__chip gift__chip--other"><input type="radio" name="castka" value="jina"><span>Jiná</span></label>
+            <!-- Jiná (15. 12. 2026): po výbere sa čip „Jiná“ vymení za čip s poľom, suma sa píše priamo doň (js/stranky.js) -->
+            <span class="gift__chip gift__type" hidden><label class="sr" for="d-jina">Jiná částka v&nbsp;Kč</label><input id="d-jina" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="Částka"><span aria-hidden="true">Kč</span></span>
+          </div>
+        </fieldset>
+        <div class="gift__fields">
+          <label class="sr" for="d-jmeno">Jméno a příjmení</label>
+          <input class="capsule__field" id="d-jmeno" type="text" placeholder="Jméno a příjmení" autocomplete="name" required>
+          <label class="sr" for="d-mail">E-mail</label>
+          <input class="capsule__field" id="d-mail" type="email" placeholder="E-mail" autocomplete="email" required>
+        </div>
+        <div class="gift__checks">
+          <label class="capsule__check"><input type="checkbox" name="potvrzeni"> <span>Chci potvrzení o&nbsp;daru</span></label>
+          <label class="capsule__check"><input type="checkbox" name="novinky"> <span>Odebírat novinky</span></label>
+        </div>
+        <div class="gift__sum">
+          <button class="cta" type="submit"><span>Pokračovat k platbě</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+        </div>
+        <p class="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Úvod písmom (od 15. 12. 2026 pod darom, nadpis h2) -->
+<section class="p-head pd-head" id="proc" aria-labelledby="pd-title">
+  <div class="wrap p-head__top">
+    <h2 class="pd-head__title" id="pd-title"><span>Rozhodnutí jedné generace.</span> <span>Možnosti pro mnoho dalších</span></h2>
+  </div>
+  <div class="wrap p-head__foot">
+    <p class="perex pd-head__q">Co z&nbsp;toho, co dnes vytváříme, bude mít význam i&nbsp;za sto let?</p>
+    <div class="pd-actions">
+      <a class="link" href="#vyber"><span>Vyberte si, jak chcete být u&nbsp;toho</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · Proč (15. 12. 2026, dve obrazovky, obsah na stred): čierny pás, prichytený. Najprv tri dôvody vedľa seba (jedna výška okna),
+     potom celá obrazovka pre podporu verejnosti, kde číslo rastie so scrollom (js/podporte.js, [data-why]: .is-on / .is-past,
+     maska zdola). Bez ovládača krokov. Bez JS, s reduced motion a na mobile je všetko pod sebou (bez .is-live). -->
+<section class="scene scene--bleed pd-why" data-why data-no-reveal aria-label="Proč podporovat" style="--len: 7.1">
+  <div class="panel pd-why__panel">
+    <!-- štvorčeky v mierke sály na úvode: biela filharmónia a modrá Vltava podľa percent (js/podporte.js, [data-grid]) -->
+    <canvas class="pd-why__grid" data-grid aria-hidden="true"></canvas>
+    <ol class="wrap pd-why__steps">
+      <!-- Dôvody (16. 12. 2026): jeden po druhom podľa scrollu, bez čísel, poradie Společné dílo → Přímo na stavbu → Daň je povinnost…
+           Text „Společné dílo“ zmenený na žiadosť (predtým „Hlavní město Praha je hlavním investorem…“), vety z perexu podkladu. -->
+      <li class="pd-why__step pd-why__step--reason">
+        <h2 class="pd-why__name"><span class="pd-why__m" style="--d: 0s"><span>Společné dílo</span></span></h2>
+        <p class="pd-why__text"><span class="pd-why__m" style="--d: .1s"><span>Vltavská filharmonie vznikne jako společné dílo veřejných a&nbsp;soukromých podporovatelů. Dárci stojí u&nbsp;zrodu instituce, která bude sloužit po generace.</span></span></p>
+      </li>
+      <li class="pd-why__step pd-why__step--reason">
+        <h2 class="pd-why__name"><span class="pd-why__m" style="--d: 0s"><span>Přímo na stavbu</span></span></h2>
+        <p class="pd-why__text"><span class="pd-why__m" style="--d: .1s"><span>Dary směřují přímo na výstavbu budovy, od začátku navržené ve špičkovém standardu. Nejsou záplatou ani příplatkem za kvalitu, ale výrazem důvěry.</span></span></p>
+      </li>
+      <li class="pd-why__step pd-why__step--reason">
+        <h2 class="pd-why__big"><span class="pd-why__m" style="--d: 0s"><span>Daň je povinnost,</span></span><span class="pd-why__m" style="--d: .12s"><span>dar je volba.</span></span></h2>
+      </li>
+      <!-- Podpora verejnosti (15. 12. 2026): nad číslom „Výstavbu podporuje“. Naživo (.is-live) je na obrazovke jedno číslo:
+           scrollom narastie z 0 na 80 %, keď dosiahne 80, vyrastie páska „obyvatel ČR“, chvíľu stojí, ďalším scrollom
+           narastie na 85 % a páska sa vymení na „Pražanů“. Text je hore, zdroj úplne dole. Pod textom štvorčeky v mierke sály
+           na úvode: do 80 % sa zafarbí modrou Vltava s vlnami, od 80 do 85 % na nej vyrastie biela filharmónia (vektor
+           z „Proč takový tvar?“, stĺpy a dosky biele, sklo modré, previsy 2 × 2, zem od stredu von; voda sa potom hýbe) (js/podporte.js, [data-meter], [data-grid]). Bez .is-live (bez JS, mobil, reduced motion) obe čísla pod sebou. -->
+      <li class="pd-why__step pd-why__step--support">
+        <p class="pd-why__say"><span class="pd-why__m" style="--d: 0s"><span>Výstavbu podporuje</span></span></p>
+        <ul class="pd-why__nums">
+          <li><span class="pd-why__num num">80&nbsp;%</span><span class="strip">obyvatel ČR</span></li>
+          <li><span class="pd-why__num num">85&nbsp;%</span><span class="strip">Pražanů</span></li>
+        </ul>
+        <div class="pd-why__meter" data-meter aria-hidden="true">
+          <p class="pd-why__big-n"><span class="pd-why__m" style="--d: .08s"><span><span class="pd-why__num num"><span data-meter-n>0</span>&nbsp;%</span></span></span></p>
+          <p class="pd-why__who"><span class="strip" data-who="0">obyvatel ČR</span><span class="strip" data-who="1">Pražanů</span></p>
+        </div>
+        <p class="note"><span class="pd-why__m" style="--d: .2s"><span>ResSOLUTION, leden 2026</span></span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4 · Citát: na papieri, menší (predtým v čiernom páse s 80 % a 85 %) -->
+<section class="section pd-voice pd-over" aria-label="Citát">
+  <figure class="wrap quote pd-quote">
+    <blockquote><p>„Filharmonie není jen investicí do hudby, ale do identity a&nbsp;budoucnosti Prahy i&nbsp;celé země. Zanechá dědictví, na které budou hrdé generace po nás.“</p></blockquote>
+    <figcaption>Robert Hanč, ředitel festivalu Pražské jaro</figcaption>
+  </figure>
+</section>
+
+<!-- 5 · Spôsoby: riadky so štítkom, názvom a akciou (Schody do nebe odstránené 16. 12. 2026, majú vlastnú sekciu nižšie) -->
+<section class="section pd-ways" id="vyber" aria-labelledby="vyber-title">
+  <div class="wrap">
+    <h2 id="vyber-title">Vyberte si, jak chcete být u&nbsp;toho</h2>
+  </div>
+  <ul class="wrap options">
+    <li class="options__item options__item--main">
+      <p class="options__who"><span class="strip">Pro každého</span></p>
+      <h3 class="options__name">Libovolný dar</h3>
+      <p class="options__what">Jakákoli částka, jednorázově nebo pravidelně.</p>
+      <a class="link" href="#dar"><span>Podpořit darem</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </li>
+    <li class="options__item">
+      <p class="options__who"><span class="strip">Pro firmy a&nbsp;mecenáše</span></p>
+      <h3 class="options__name">Partnerství</h3>
+      <p class="options__what">Významný dar, osobní jednání s&nbsp;týmem fondu a&nbsp;jasně dohodnuté podmínky.</p>
+      <a class="link" href="partnerstvi.html"><span>Možnosti partnerství</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </li>
+  </ul>
+</section>
+
+<!-- 6 · Schody do nebe: od 16. 12. 2026 schody ako na úvode (Architektura, „Dá se vyjít na střechu?“): plné čierne, vyrastú zdola,
+     prebieha nimi modrá vlna, pri myši vyrastú okolo kurzora (--mag). Klik schod označí ako váš (modrý; popis „Váš schod 08“ odstránený 16. 12. 2026)
+     (js/podporte.js, [data-stairs]; len ukážka). -->
+<section class="section pd-stairs" id="schody" aria-labelledby="schody-title">
+  <div class="wrap type-grid pd-stairs__grid">
+    <div>
+      <p class="mark strip head-mark grow" data-no-reveal>Od 2028</p>
+      <h2 id="schody-title">Schody do nebe<span class="sr">:</span> <span class="pd-stairs__sub">váš vlastní schod na terasách Vltavské filharmonie</span></h2>
+      <p class="perex">Vyberte si konkrétní schod nebo segment terasy, připojte věnování a&nbsp;získejte certifikát. Dejte nám vědět a&nbsp;ozveme se první.</p>
+      <form class="pd-notify" data-demo data-ok="Děkujeme, ozveme se jako prvním." novalidate>
+        <label class="sr" for="sch-mail">E-mail</label>
+        <div class="row">
+          <input class="input" id="sch-mail" type="email" placeholder="váš@email.cz" autocomplete="email" required>
+          <button class="cta" type="submit"><span>Upozornit mě</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+        </div>
+        <p class="msg" role="status"></p>
+      </form>
+    </div>
+    <div class="pd-stairs__pick">
+      <div class="stairs" data-view data-stairs aria-hidden="true"><span style="--i: 0"></span><span style="--i: 1"></span><span style="--i: 2"></span><span style="--i: 3"></span><span style="--i: 4"></span><span style="--i: 5"></span><span style="--i: 6"></span><span class="is-yours" style="--i: 7"></span><span style="--i: 8"></span><span style="--i: 9"></span><span style="--i: 10"></span><span style="--i: 11"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Kam jdou peníze: jeden riadok a odkaz do Příběhu -->
+<section class="section pd-money" aria-labelledby="kam-title">
+  <div class="wrap pd-money__row">
+    <h2 id="kam-title">Kam jdou peníze</h2>
+    <p>Dary v&nbsp;této fázi směřují přímo na výstavbu budovy. Financování, odhadované náklady, výroční zprávy a&nbsp;transparentní účet najdete v&nbsp;Příběhu.</p>
+    <a class="link" href="pribeh.html#transparentnost"><span>Transparentnost</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+  </div>
+</section>
+
+<!-- 8 · Otázky: od 15. 12. 2026 na vlastnej podstránke otazky.html, tu len pás s preklikom -->
+<!-- Časté otázky (15. 12. 2026, prerobené v ten istý deň): pás s otázkami z otazky.html, ktoré sa samy striedajú (6 s, pri myši
+     a fokuse stojí, po jednom kole zastane na prvej); otázka a odpoveď vyjdú maskou zdola, štvorčeky ukazujú poradie a čas (aktuálny
+     sa plní modrou). Jediný preklik: výzva „Všech 14 otázek“. Bez JS všetky otázky pod sebou. css/papir.css a js/papir.js, [data-faqband].
+     Odpovede doslovne z otazky.html – pri zmene tam upraviť aj tu (index, Příběh, Podpořte). -->
+<section class="section faq-band" aria-label="Časté otázky" data-faqband>
+  <div class="wrap faq-band__in">
+    <ol class="faq-band__list">
+      <li class="faq-band__item" aria-current="true">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Je dar daňově uznatelný?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ano. Dar nadačnímu fondu si můžete odečíst ze základu daně. Potvrzení o&nbsp;daru vám pošleme e-mailem.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Na co budou dary využity?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Dary v&nbsp;této fázi směřují přímo na výstavbu Vltavské filharmonie a&nbsp;vyjadřují podporu samotné myšlence jejího vzniku.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Proč přispívat soukromě, když jde o&nbsp;veřejný projekt placený z&nbsp;daní?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Daň je povinnost, dar je osobní rozhodnutí. Svým darem se lidé a&nbsp;firmy hlásí k&nbsp;myšlenkám a&nbsp;hodnotám, které Vltavská filharmonie představuje, a&nbsp;potvrzují její společenskou potřebnost.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Získají dárci vliv na program nebo chod filharmonie?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ne. Dar není vstupenkou k&nbsp;rozhodování o&nbsp;programu, personálním obsazení ani provozu budoucí instituce. Podmínky partnerství budou transparentní a&nbsp;smluvně vymezené.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Mohu darovat anonymně?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ano. Jména dárců zveřejňujeme jen s&nbsp;jejich souhlasem.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Bude filharmonie díky darům kvalitnější?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Vltavská filharmonie je od začátku projektována ve špičkovém technickém, stavebním, architektonickém i&nbsp;akustickém standardu. Nejde o&nbsp;lepší budovu, ale o&nbsp;silnější projekt.</span></span></p>
+      </li>
+    </ol>
+    <div class="faq-band__foot">
+      <a class="cta" href="otazky.html"><span>Časté otázky</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </div>
+    <span class="faq-band__bar" aria-hidden="true"></span>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-cols">
+      <div><h3>Nadační fond VF</h3><ul><li><a href="pribeh.html#fond">Kdo za tím stojí</a></li><li><a href="pribeh.html#transparentnost">Transparentnost</a></li><li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li></ul></div>
+      <div><h3>Web</h3><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="podporte.html" aria-current="page">Podpořte</a></li></ul></div>
+      <div><h3>Pro</h3><ul><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="galerie.html#media">Pro média</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="otazky.html">Časté otázky</a></li></ul></div>
+      <div><h3>Ekosystém</h3><ul><li><a href="https://www.vltavskafilharmonie.cz">vltavskafilharmonie.cz</a></li><li><a href="vydrzte.html">vydrzte.cz</a></li><li><a href="#">Sociální sítě</a></li></ul></div>
+    </div>
+    <div class="ftr-legal"><span>© Nadační fond Vltavské filharmonie, 2026</span><span>U Radnice 10/2, 110 00 Praha 1</span><a href="mailto:office@nadacnifondvf.cz">office@nadacnifondvf.cz</a><span>Informace odpovídají stavu projektu k říjnu 2026.</span></div>
+    <p class="ftr-word" aria-hidden="true">Stavíme spolu</p>
+  </div>
+</footer>
+
+<script src="js/papir.js?v=31p"></script>
+<script src="js/papir-odhalenie.js?v=30i"></script>
+<script src="js/uvod-sceny.js?v=30q"></script>
+<script src="js/stranky.js?v=30h"></script>
+<script src="js/podporte.js?v=30o"></script>
+</body>
+</html>

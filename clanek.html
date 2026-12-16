@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hudba vynikne, město utichne – Magazín</title>
+<meta name="description" content="Jak se staví koncertní sál nad metrem a vedle rušné křižovatky? O akustice hlavního sálu, kterou navrhuje japonská Nagata Acoustics.">
+<meta name="theme-color" content="#ebebeb">
+<link rel="icon" href="img/logo-vfh-modra.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Rinter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/papir.css?v=33h">
+<link rel="stylesheet" href="css/stranky.css?v=30k">
+<link rel="stylesheet" href="css/magazin.css?v=30g">
+<link rel="stylesheet" href="css/clanek.css?v=30a">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="hdr">
+  <a class="brand" href="index.html" aria-label="Vltava Philharmonic Hall Prague – úvod"><img src="img/logo-vfh-modra.png" alt="Vltava Philharmonic Hall Prague" width="120" height="70"></a>
+  <nav class="nav" aria-label="Hlavní menu"><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html" aria-current="page">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  <a class="link hdr__cta" href="podporte.html"><span>Podpořte</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html" aria-current="page">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+<!-- priebeh čítania: modrá linka pod hlavičkou, rastie so scrollom textu (js/clanek.js) -->
+<div class="a-progress" aria-hidden="true"><i></i></div>
+
+<main id="obsah">
+
+<!-- Detail článku 3.0 (15. 12. 2026, PLAN-magazin-3.0.md): šablóna pre všetky články Magazínu, zatiaľ s hlavným článkom.
+     Podklad nemá text článku: telo je poskladané výhradne z doslovných viet podkladu o sáloch a akustike (Příběh 4.2 – Hudba, Sály,
+     Architektura), bez vymyslených citátov; citáty sú tie, ktoré podklad pripisuje menovaným ľuďom. Nahradiť skutočným textom. -->
+<article class="a-art" aria-labelledby="a-title">
+
+  <!-- 1 · Písmo: späť do Magazínu, kategória a dĺžka čítania, nadpis, perex -->
+  <header class="wrap a-head">
+    <a class="link a-back" href="magazin.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg> <span>Magazín</span></a>
+    <div class="a-head__main">
+      <p class="m-meta a-meta"><span class="m-meta__cat">Rozhovor</span> · 8 min</p>
+      <h1 id="a-title">Hudba vynikne, město utichne</h1>
+      <p class="perex">Jak se staví koncertní sál nad metrem a&nbsp;vedle rušné křižovatky? O&nbsp;akustice hlavního sálu, kterou navrhuje japonská Nagata Acoustics.</p>
+    </div>
+  </header>
+
+  <!-- 2 · Fotka od okraja po okraj, odkryje sa maskou zdola ([data-view]) -->
+  <figure class="a-photo" data-view>
+    <div class="a-photo__img"><img src="fotky/uvod/arch-sal-1440.jpg" srcset="fotky/uvod/arch-sal-900.jpg 900w, fotky/uvod/arch-sal-1440.jpg 1440w, fotky/uvod/arch-sal-1536.jpg 1536w" sizes="100vw" alt="Vizualizace hlavního sálu" decoding="async"></div>
+    <figcaption>Hlavní sál · Vizualizace © BIG</figcaption>
+  </figure>
+
+  <!-- 3 · Text v úzkom stĺpci (vpravo v mriežke 5 : 7) -->
+  <div class="wrap a-body" data-article>
+    <div class="a-text">
+      <p class="a-lead">Akustiku hlavního sálu navrhuje japonská Nagata Acoustics. Konstrukce chrání sály před hlukem křižovatky i&nbsp;metra pod budovou a&nbsp;umožní souběžný provoz sálů.</p>
+
+      <h2>Hudba světové kvality potřebuje světové zázemí</h2>
+      <p>Česká hudba patří k&nbsp;tomu nejcennějšímu, co jsme světu dali. Aby mohla zaznít v&nbsp;celé své síle a&nbsp;kráse, potřebuje zázemí, které současné pražské sály nemohou poskytnout.</p>
+      <p>Vltavská filharmonie nabídne podmínky 21. století: vynikající akustiku, velkorysá pódia, zázemí pro rozsáhlé produkce, větší kapacitu a&nbsp;variabilitu hledišť. Posluchači tu zažijí hudbu v&nbsp;kvalitě, za kterou dnes cestují do špičkových zahraničních sálů.</p>
+
+      <figure class="quote a-quote">
+        <blockquote><p>„Stejně jako každý hudebník touží po prvotřídním hudebním nástroji, tak i&nbsp;orchestr touží rozehrát své nástroje v&nbsp;koncertním sálu, dosahujícím kvalit Stradivariho nástrojů.“</p></blockquote>
+        <figcaption>Tomáš Netopil, dirigent</figcaption>
+      </figure>
+
+      <h2>Pro hudbu ve všech podobách</h2>
+      <p>Každá hudba potřebuje svůj prostor. Pět sálů různých velikostí a&nbsp;uspořádání pro koncerty, každodenní zkoušky i&nbsp;vzdělávání.</p>
+      <dl class="a-halls">
+        <div><dt>Hlavní sál</dt><dd>1&nbsp;800 míst</dd></div>
+        <div><dt>Komorní sál</dt><dd>550 míst</dd></div>
+        <div><dt>Multifunkční sál</dt><dd>500 míst k&nbsp;sezení, až 1&nbsp;200 k&nbsp;stání</dd></div>
+        <div><dt>Školní sál</dt><dd>200 míst</dd></div>
+        <div><dt>Zkušebna orchestrů</dt><dd>Pódium stejných rozměrů a&nbsp;konstrukce jako v&nbsp;hlavním sále</dd></div>
+      </dl>
+
+      <h2>Prostor se přizpůsobí hudbě i&nbsp;publiku</h2>
+      <p>Měnitelná jeviště i&nbsp;hlediště, terasy kolem orchestru v&nbsp;hlavním sále a&nbsp;variabilní multifunkční sál přiblíží publikum interpretům.</p>
+      <p>Česká krajina a&nbsp;řemeslo se propíšou i&nbsp;do interiérů: hlavní sál obloží dřevo ze Šumavy, komorní sál štípaný český pískovec a&nbsp;foyer jantarově zbarvené lité sklo.</p>
+
+      <h2>Z&nbsp;Prahy do celého světa. Živě!</h2>
+      <p>Koncerty z&nbsp;hlavního sálu se díky jeho vybavení dostanou k&nbsp;posluchačům, ať už jsou kdekoliv.</p>
+      <p>Profesionální studio umožní zaznamenávat koncerty až ve třech sálech současně.</p>
+
+      <figure class="quote a-quote">
+        <blockquote><p>„Až budeme mít nový sál, tak se tady opravdu dveře netrhnou a&nbsp;budou jezdit všichni a&nbsp;s&nbsp;programy, které nebudou mít žádná omezení.“</p></blockquote>
+        <figcaption>Jakub Hrůša, dirigent</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- 4 · Koniec: späť do Magazínu -->
+  <footer class="wrap a-end">
+    <a class="link" href="magazin.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg> <span>Zpět do Magazínu</span></a>
+  </footer>
+</article>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-cols">
+      <div><h3>Nadační fond VF</h3><ul><li><a href="pribeh.html#fond">Kdo za tím stojí</a></li><li><a href="pribeh.html#transparentnost">Transparentnost</a></li><li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li></ul></div>
+      <div><h3>Web</h3><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="podporte.html">Podpořte</a></li></ul></div>
+      <div><h3>Pro</h3><ul><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="galerie.html#media">Pro média</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="otazky.html">Časté otázky</a></li></ul></div>
+      <div><h3>Ekosystém</h3><ul><li><a href="https://www.vltavskafilharmonie.cz">vltavskafilharmonie.cz</a></li><li><a href="vydrzte.html">vydrzte.cz</a></li><li><a href="#">Sociální sítě</a></li></ul></div>
+    </div>
+    <div class="ftr-legal"><span>© Nadační fond Vltavské filharmonie, 2026</span><span>U Radnice 10/2, 110 00 Praha 1</span><a href="mailto:office@nadacnifondvf.cz">office@nadacnifondvf.cz</a><span>Informace odpovídají stavu projektu k říjnu 2026.</span></div>
+    <p class="ftr-word" aria-hidden="true">Stavíme spolu</p>
+  </div>
+</footer>
+
+<script src="js/papir.js?v=31p"></script>
+<script src="js/papir-odhalenie.js?v=30i"></script>
+<script src="js/uvod-sceny.js?v=30q"></script>
+<script src="js/clanek.js?v=30a"></script>
+</body>
+</html>

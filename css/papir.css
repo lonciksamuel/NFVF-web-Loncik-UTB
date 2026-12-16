@@ -1,0 +1,1303 @@
+/* ==========================================================================
+   NFVF – Papír (verzia 25. 11. 2026)
+   Celá stránka v jazyku hero z Figmy („Navrh“):
+   · papier #ebebeb, čierny atrament, jedna modrá VF
+   · Rinter pre všetky nadpisy a čísla, Archivo pre text a ovládače
+   · PÁSKA: čierny pás s modrým textom (pomenovania – fond, sekcie, odpočet),
+     vždy pritlačená k pravej hrane (--edge)
+   · PAPIER CEZ FOTKU: papierové panely zarezané do fotiek (hero, dôvody, schránka)
+   · ČIERNY PÁS: menu, formulár, panel „Jak být u toho“, pätička
+   · hranaté rohy; zaoblené je iba modré tlačidlo
+   · hover = páska: text sa podčiarkne čiernym pásom a zmodrie
+   ========================================================================== */
+
+/* Rinter (Igor Maršićević / Thunder Type) – komerčné písmo z Macu, podmnožina latinka + čeština. Pred spustením overiť webovú licenciu. */
+@font-face {
+  font-family: "Rinter";
+  src: url("../fonts/Rinter-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* farby */
+  --paper: #ebebeb;          /* podklad */
+  --black: #111111;          /* pásy, panely, pätička */
+  --ink: #111111;            /* text na papieri */
+  --ink-2: #5d5d58;          /* vedľajší text (5.9:1 na papieri) */
+  --line: rgba(17, 17, 17, .55);
+  --hair: rgba(17, 17, 17, .14);
+  --on-black: #ecebe4;
+  --on-black-2: #a9a9a1;     /* 8.4:1 na čiernej */
+  --blue: #00b2ff;           /* VF: tlačidlo, páska, aktuálne (10. 12. 2026, predtým #0096ff) */
+  --planned: var(--planned-line);   /* plánované roky majú farbu plánovanej časti osi */
+  --planned-line: #c3c3be;   /* plánovaná časť linky (číta aj JS) */
+  --err: #b3261e;
+  /* páska: farba pásu a textu (v čiernych plochách sa obráti na modrý pás s čiernym textom) */
+  --strip-bg: var(--black);
+  --strip-fg: var(--blue);
+
+  /* aliasy pre časti prenesené z hero */
+  --bg: var(--paper);
+  --paper-ink: var(--ink);
+  --paper-ink-2: var(--ink-2);
+  --paper-hover: #d9d9d9;
+
+  /* písma */
+  --font-r: "Rinter", "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-t: "Archivo", "Helvetica Neue", Arial, sans-serif;
+
+  /* veľkosti */
+  --fs-r: clamp(2.5rem, .4rem + 5.6vw, 5.375rem);   /* 86 px pri 1440: hero, úvod cesty */
+  --fs-h2: clamp(2.25rem, 1.1rem + 3.2vw, 4rem);
+  --fs-h3: clamp(1.4rem, 1.15rem + .7vw, 1.875rem);
+  --fs-mark: clamp(1.5rem, 1rem + 1.25vw, 2.375rem);
+  --fs-perex: clamp(1.13rem, 1.05rem + .35vw, 1.32rem);
+  --fs-body: 1.0625rem;
+  --fs-small: .9375rem;
+  --fs-note: .8125rem;
+
+  /* priestor */
+  --gutter: clamp(16px, 4vw, 56px);
+  --edge: clamp(12px, 1.2vw, 18px);    /* pravá hrana pások, menu a panelov */
+  --sec: clamp(88px, 6rem + 4vw, 176px);
+  --hdr: 72px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+
+  /* tlačidlo (z návrhu: 44–46 px, polomer 14) */
+  --btn-radius: 14px;
+}
+
+/* Čierne plochy: premenné sa obrátia, všetko vnútri sa prispôsobí samo */
+.panel, .ftr, .menu {
+  --ink: var(--on-black);
+  --ink-2: var(--on-black-2);
+  --line: rgba(236, 235, 228, .5);
+  --hair: rgba(236, 235, 228, .16);
+  --strip-bg: var(--blue);
+  --strip-fg: var(--black);
+  background: var(--black); color: var(--ink);
+}
+
+/* ---------- Základ ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; scroll-behavior: smooth; scroll-padding-top: calc(var(--hdr) + 16px); scrollbar-color: var(--black) var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--fs-body)/1.6 var(--font-t); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; caret-color: var(--blue); }
+::selection { background: var(--black); color: var(--blue); }
+img, video, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--font-r); font-weight: 400; margin: 0; line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.08; letter-spacing: -.01em; }
+p { margin: 0 0 1em; max-width: 68ch; text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+.perex { font-size: var(--fs-perex); line-height: 1.5; max-width: 48ch; }
+.note { font-size: var(--fs-note); color: var(--ink-2); line-height: 1.5; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--black); color: var(--blue); padding: 10px 16px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; padding-inline: var(--gutter); }
+.section { padding-block: var(--sec); }
+
+/* Páska: čierny pás s modrým textom, pritlačený k pravej hrane */
+.strip {
+  display: inline-block; width: fit-content; margin: 0; padding: .05em .14em .07em;
+  background: var(--strip-bg); color: var(--strip-fg);
+  font-family: var(--font-r); font-weight: 400; line-height: 1.05; letter-spacing: -.01em;
+}
+.flush-r { margin-right: calc(var(--edge) - var(--gutter)); }
+
+/* ---------- Tlačidlá a odkazy ----------
+   Modré tlačidlo z návrhu (jediný zaoblený prvok). Hover = páska: čierny pás, modrý text
+   (v čiernych plochách modrý pás s čiernym textom). Sekundárne je obrysové. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 13px 23px; border: 0; border-radius: var(--btn-radius);
+  background: var(--blue); color: #fff;
+  font: 500 15px/1.33 var(--font-t); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .2s cubic-bezier(.23, 1, .32, 1), color .2s cubic-bezier(.23, 1, .32, 1), box-shadow .2s, scale .16s cubic-bezier(.23, 1, .32, 1);
+}
+@supports (corner-shape: squircle) { .btn { border-radius: 22px; corner-shape: squircle; } }
+.btn svg { width: 18px; height: 18px; flex: none; transition: transform .5s var(--ease); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn:is(:hover, :focus-visible) { background: var(--strip-bg); color: var(--strip-fg); box-shadow: none; }
+.btn:hover svg { transform: translateX(3px); }
+.btn:active { scale: .97; }
+
+/* Tlačidlá na webe majú dve veľkosti, vždy Archivo: veľké 32 px (.cta) a malé 18 px (.link).
+   Textový odkaz: tenká linka, pri hoveri sa z nej zdola rozvinie páska */
+.link { display: inline-flex; align-items: center; gap: 12px; font: 500 18px/1.33 var(--font-t); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.link span, .art h3 span, .ftr li a {
+  padding: .08em .18em; margin-inline: -.18em;
+  background: linear-gradient(var(--strip-bg), var(--strip-bg)) 0 100% / 100% 1px no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .45s var(--ease), color .2s;
+}
+.link span { background-image: linear-gradient(var(--ink), var(--ink)); }
+.link svg { width: 20px; height: 20px; flex: none; transition: transform .5s var(--ease); }
+.link:is(:hover, :focus-visible) span { background-image: linear-gradient(var(--strip-bg), var(--strip-bg)); background-size: 100% 100%; color: var(--strip-fg); }
+.link:hover svg { transform: translateX(3px); }
+
+/* Veľká výzva (štýl F z tlačidla-papir.html): Archivo 32 px, linka pod textom, pri hoveri z linky vyrastie pás.
+   Na papieri modrý pás s čiernym textom; inde sa farby nastavia cez --cta-fill / --cta-on / --cta-line. */
+.cta {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: .12em .14em .16em; border: 0; color: var(--ink); cursor: pointer;
+  font: 500 32px/1.05 var(--font-t); letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
+  background:
+    linear-gradient(var(--cta-fill, var(--blue)), var(--cta-fill, var(--blue))) 0 100% / 100% 0 no-repeat,
+    linear-gradient(var(--cta-line, var(--ink)), var(--cta-line, var(--ink))) 0 100% / 100% 1px no-repeat;
+  transition: background-size .5s var(--ease), color .2s, scale .16s cubic-bezier(.23, 1, .32, 1);
+}
+.cta svg { width: .7em; height: .7em; flex: none; transition: transform .5s var(--ease); }
+.cta.cta:is(:hover, :focus-visible) { background-size: 100% 100%, 100% 1px; color: var(--cta-on, var(--black)); }   /* .cta.cta: silnejšie ako „.row .cta { color }“ a pod., inak text pri hoveri ostal v farbe pásu (16. 12. 2026) */
+.cta:hover svg { transform: translateX(3px); }
+.cta:active { scale: .98; }
+@media (prefers-reduced-motion: reduce) { .cta, .cta svg { transition: none; } }
+
+/* ---------- Hlavička (papier, menu v čiernom páse) ---------- */
+.hdr {
+  position: sticky; top: 0; z-index: 50; height: var(--hdr);
+  display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); padding: 0 var(--edge) 0 clamp(16px, 2.7vw, 40px);
+  background: var(--paper); color: var(--ink);
+}
+/* po dlhšom scrolle dole sa schová (js/papir.js), pri scrolle hore sa vráti */
+.hdr { transition: transform .45s var(--ease); }
+.hdr.is-hidden { transform: translateY(-100%); }
+/* Prichytené scény siahajú vždy po vrch okna (--pin = 0); hlavička, keď sa pri scrolle hore vráti, je len vrstva navrchu
+   a nič pod ňou sa neposúva ani nemení výšku (15. 12. 2026; predtým --pin = výška viditeľnej hlavičky a scény sa posúvali). */
+:root { --pin: 0px; }
+@media (prefers-reduced-motion: reduce) { .hdr { transition: none; } }
+.hdr .brand { align-self: center; }   /* logo zvislo na stred s čiernym pásom menu */
+.hdr .brand img { display: block; height: 55px; width: auto; }
+.nav { margin-left: auto; }
+.hdr__cta { flex: none; }   /* Podpořte napravo od menu, malá veľkosť tlačidla (Archivo 18 px) */
+/* modrý blok vo výške pásu menu; pri hoveri z neho zdola vyrastie čierny pás (rovnaký pohyb ako .link) a text zmodrie.
+   Farba a pás sú oddelené (background-color + jediná vrstva obrázka), aby sa background-size plynulo animovala. */
+.hdr .hdr__cta {
+  height: 35px; padding: 0 14px 0 16px; gap: 10px; color: var(--black);
+  background-color: var(--blue);
+  background-image: linear-gradient(var(--black), var(--black));
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0%;
+  transition: background-size .45s var(--ease), color .2s;
+}
+.hdr .hdr__cta:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--blue); }
+.hdr .hdr__cta span, .hdr .hdr__cta:is(:hover, :focus-visible) span { padding: 0; margin: 0; background: none; color: inherit; }
+.nav ul { display: flex; list-style: none; margin: 0; padding: 0 1px; background: var(--black); }
+/* položky menu: pri hoveri z nich zdola vyrastie svetlý pás (rovnaký pohyb ako Podpořte a .link) */
+.nav a, .menu-btn {
+  display: block; padding: 10px 16px; color: var(--on-black); font: 500 14px/15px var(--font-t); text-decoration: none;
+  background-color: transparent;
+  background-image: linear-gradient(var(--paper-hover), var(--paper-hover));
+  background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0%;
+  box-shadow: inset 0 0 0 5px var(--black); transition: background-size .45s var(--ease), color .2s;
+}
+.nav a:is(:hover, :focus-visible), .nav a[aria-current="page"], .menu-btn:is(:hover, :focus-visible), .menu-btn[aria-expanded="true"] { background-size: 100% 100%; color: var(--black); }
+.nav a:focus-visible { outline-offset: 2px; }
+.menu-btn { display: none; align-items: center; gap: 10px; border: 0; background-color: var(--black); cursor: pointer; }
+.menu-btn i { width: 16px; height: 7px; border-block: 1.5px solid currentColor; }
+.menu { position: fixed; inset: var(--hdr) var(--edge) auto; z-index: 49; max-height: calc(100svh - var(--hdr) - var(--edge)); overflow: auto; padding: 8px 20px 24px; }
+.menu[hidden] { display: none; }
+.menu ul { list-style: none; margin: 0; padding: 0; }
+.menu a { display: block; padding: 12px 0; border-bottom: 1px solid var(--hair); font-family: var(--font-r); font-size: 2rem; line-height: 1.1; letter-spacing: -.01em; text-decoration: none; }
+.menu a:is(:hover, :focus-visible) { color: var(--blue); }
+@media (max-width: 900px) {
+  :root { --hdr: 64px; }
+  .nav { display: none; }
+  .menu-btn { display: inline-flex; margin-left: auto; }
+  .hdr .brand img { height: 46px; }
+}
+
+/* ---------- Hero ----------
+   Papier s nadpisom, fond v čiernych pásoch prekrýva hornú hranu nočnej vizualizácie,
+   pod nadpisom fakty, dole čierny pás darcov s výzvou. */
+.hero {
+  display: flex; flex-direction: column; min-height: calc(100svh - var(--hdr));
+  background: var(--paper); color: var(--paper-ink); color-scheme: light;
+  --fs-r: max(2.5rem, .4rem + 5.6vw);   /* 16. 12. 2026: nadpis aj páska rastú so šírkou okna aj nad 1440 px (inak strop 86 px) */
+  --fund-fs: var(--fs-r);
+}
+.hero-head { position: relative; z-index: 2; padding: clamp(28px, 7vh, 64px) var(--edge) 0 var(--gutter); }
+.hero h1, .fund { font-family: var(--font-r); font-weight: 400; font-size: var(--fs-r); line-height: 1; }
+.fund { font-size: var(--fund-fs); }
+.hero h1 { max-width: 12em; letter-spacing: -.02em; color: var(--black); }
+.hero h1 span { display: block; }
+.fund {
+  margin: .12em 0 0; text-align: right; color: var(--blue);   /* pod nadpisom (od 10. 12. 2026 dlhší riadok „Vltavské filharmonie“, páska ho nesmie prekryť) */
+}
+.fund span {
+  background: var(--paper-ink); padding: .02em .05em .05em; line-height: 1.07;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.hero-media { position: relative; z-index: 1; flex: 1; margin-top: calc(var(--fund-fs) * -.56); /* druhý riadok fondu sedí napoly na videu */ min-height: 340px; display: flex; flex-direction: column; justify-content: flex-end; }
+.hero-media > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+
+/* Pás darcov v hero (10. 12. 2026): kompaktná čierna páska na spodku fotky, pritlačená k hranám (--edge).
+   Vľavo pulz a najnovší darca (meno modrou, suma sivou), za ním plynú predošlí (menší, tlmení), vpravo modrý blok výzvy. */
+.hero-bar {
+  --ink: var(--on-black); --ink-2: var(--on-black-2); --hair: rgba(236, 235, 228, .16);
+  --strip-bg: var(--blue); --strip-fg: var(--black);
+  position: relative; display: flex; align-items: stretch; height: clamp(50px, 2.6rem + .7vw, 60px);
+  margin: 0 var(--edge) var(--edge); background: var(--black); color: var(--ink);
+}
+.donors { flex: 1; min-width: 0; display: flex; align-items: center; gap: clamp(10px, 1.1vw, 16px); padding-left: clamp(14px, 1.4vw, 22px); overflow: hidden; }
+
+/* pulz: hranatá modrá bodka, z ktorej sa šíri rámik; s novým darom krátko blikne */
+.donors__pulse { position: relative; flex: none; width: 8px; height: 8px; background: var(--blue); }
+.donors__pulse::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--blue); animation: donor-pulse 2.2s cubic-bezier(.2, .7, .3, 1) infinite; }
+.donors.is-new .donors__pulse { animation: donor-pop .7s var(--ease); }
+@keyframes donor-pulse { from { opacity: .9; scale: 1; } 70%, to { opacity: 0; scale: 3.4; } }
+@keyframes donor-pop { 30% { scale: 1.8; background: var(--on-black); } }
+
+/* najnovší darca: meno modrou, za ním suma. Nové meno dostane pásku ako tlačidlo pri hoveri:
+   modrý pás vyrastie zdola, meno sčernie, chvíľu stojí, pás sa stiahne a meno ostane modré. */
+.donors__now { flex: none; display: flex; align-items: baseline; gap: .5em; margin: 0; font-family: var(--font-r); line-height: 1; white-space: nowrap; }
+.donors__now b {
+  margin-left: -.14em; padding: .06em .14em .08em; font-weight: 400; font-size: clamp(1.25rem, 1rem + .6vw, 1.625rem); color: var(--blue);
+  background: linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 0 no-repeat;
+}
+.donors__now span { font-size: clamp(.9375rem, .85rem + .25vw, 1.0625rem); color: var(--ink-2); }
+.donors__now.in b { animation: donor-strip 3s both; }
+@keyframes donor-strip {
+  0% { background-size: 100% 0; color: var(--blue); animation-timing-function: var(--ease); }
+  17%, 75% { background-size: 100% 100%; color: var(--black); animation-timing-function: var(--ease); }
+  92%, 100% { background-size: 100% 0; color: var(--blue); }
+}
+
+/* predošlí darcovia: menší a tlmení, bez oddeľovača, od seba ich delí široká medzera */
+.donors__run {
+  flex: 1; min-width: 0; overflow: hidden; align-self: stretch; border-left: 1px solid var(--hair);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 32px, #000 calc(100% - 32px), transparent);
+}
+.donors__list { display: flex; align-items: center; height: 100%; width: max-content; margin: 0; padding: 0 0 0 20px; list-style: none; will-change: transform; }
+.donors__list li {
+  display: flex; align-items: baseline; gap: .45em; padding-right: 2.4em;
+  font-family: var(--font-r); font-size: clamp(.9375rem, .85rem + .25vw, 1.0625rem); line-height: 1; white-space: nowrap; color: var(--ink-2);
+}
+.donors__list li span + span { font-size: .82em; color: rgba(236, 235, 228, .42); }
+
+/* výzva: modrý blok na celú výšku pásu (v čiernej ploche obrátená páska), pri hoveri ho zdola zaleje papier */
+.hero-bar .cta {
+  flex: none; align-self: stretch; gap: 14px; min-width: clamp(140px, 11vw, 184px); padding: 0 clamp(14px, 1.3vw, 20px);
+  font-size: clamp(19px, .9rem + .4vw, 23px); color: var(--black);
+  background: linear-gradient(var(--paper), var(--paper)) 0 100% / 100% 0 no-repeat, var(--blue);
+}
+.hero-bar .cta:is(:hover, :focus-visible) { background-size: 100% 100%, auto; color: var(--black); }
+.hero-bar .cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .donors__pulse::after { animation: none; opacity: 0; }
+  .donors.is-new .donors__pulse { animation: none; }
+}
+
+@media (max-width: 900px) {
+  .hero { min-height: 0; }
+  .hero-head { padding-top: 28px; }
+  .hero h1 { margin-bottom: 0; }
+  .hero { --fund-fs: min(var(--fs-r), 8.4vw); }
+  .fund { margin: 0; }
+  .hero-media { flex: none; min-height: 0; }
+  .hero-media > :is(img, video) { position: relative; inset: auto; display: block; height: auto; aspect-ratio: 5 / 4; }
+  .hero-bar { flex-wrap: wrap; height: auto; margin: 0; }
+  .donors { flex-basis: 100%; flex-wrap: wrap; gap: 6px 12px; padding: 14px var(--gutter) 0; }
+  .donors__run { flex-basis: calc(100% + var(--gutter) * 2); margin-inline: calc(var(--gutter) * -1); height: 40px; border-left: 0; }
+  .donors__list { padding-left: var(--gutter); }
+  .hero-bar .cta { flex-basis: 100%; height: 52px; }
+}
+
+/* ---------- Cesta (vrátená z Papíra 2.0 na pôvodné miesto za hero, 8. 12. 2026) ---------- */
+/* ---------- Cesta: úvod (nadpis ako v hero, odpočet na páske pri pravej hrane) ---------- */
+/* Hero stojí, odpočet ho zdola prekryje: hero je prichytený pod hlavičkou v rámci .hero-stack, sekcia s odpočtom
+   má papier a leží nad ním. Na konci obalu je hero celý zakrytý a obe odídu spolu. Bez pohybu (reduced motion) bežne pod sebou. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stack .hero { position: sticky; top: var(--hdr); z-index: 0; }
+  .hero-stack .timeline-intro { position: relative; z-index: 1; background: var(--paper); }
+}
+.timeline-intro { min-height: 100svh; display: grid; align-content: center; padding-block: clamp(64px, 10vh, 120px); }
+.timeline-intro__text { display: grid; justify-items: center; gap: clamp(36px, 6vh, 64px); text-align: center; }   /* nadpis, odpočet a odkaz pod sebou na stred */
+.timeline-intro h2 { font-size: var(--fs-r); max-width: 14em; color: var(--black); margin-inline: auto; }
+.timeline-intro h2 span { display: block; }
+/* Odpočet v hodinách (10. 12. 2026): jeden riadok – vľavo hore „Zbývá přibližně“ na pravý prapor (pásky pod sebou),
+   v strede obrovské číslo hodín (valčekové počítadlo, js/papir.js), vpravo hore „hodin“ na ľavý prapor.
+   Bočné nápisy začínajú na výške vrchu číslic (--cap: odsadenie vrchu číslice v riadku valčeka, v em čísla). */
+.hours {
+  --hn: clamp(5.5rem, 1rem + 17vw, 17rem);   /* veľkosť čísla */
+  --cap: .14;   /* zmerané v Rinteri: vrch číslice je .15em pod hornou hranou bunky */
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: clamp(12px, 1.6vw, 28px);
+  align-items: start; width: 100%;
+}
+.hours__tag, .hours__unit { margin: calc(var(--hn) * var(--cap)) 0 0; font: 400 var(--fs-mark)/1.05 var(--font-r); }
+.hours__tag { justify-self: end; display: grid; justify-items: end; text-align: right; }
+.hours__unit { justify-self: start; display: grid; justify-items: start; text-align: left; }
+.hours__num { display: flex; margin: 0; color: var(--black); font: 400 var(--hn)/1 var(--font-r); letter-spacing: -.03em; }
+/* bunky valčekov majú plnú výšku 1,3em (bez záporného okraja z .odo), aby sa vrch číslic neorezal; pás orezáva bunka */
+.hours__num .odo { margin-block: 0; flex: none; width: var(--w); }
+.hours.is-done .hours__num { color: var(--blue); }   /* po dobehu čísla modré (15. 12. 2026) */
+.hours__num .odo__reel { transform: translateY(calc((20 + var(--d)) * -1.3em)); }   /* pás 0–9 trikrát: dlhší dobeh, viac otáčok */
+.hours__gap { display: block; width: .2em; }   /* medzera tisícov: Rinter potrebuje voľnejšiu */
+@media (max-width: 600px) {
+  /* mobil: nápis nad číslom vľavo, „hodin“ pod ním vpravo */
+  .hours { --hn: 22vw; grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .hours__tag { justify-self: start; justify-items: start; text-align: left; margin: 0; grid-auto-flow: column; column-gap: .25em; }
+  .hours__num { justify-self: center; }
+  .hours__unit { justify-self: end; margin: calc(var(--hn) * -.2) 0 0; }   /* pod bunkou valčeka je prázdny pás */
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* číslo dobehne, keď je blok v okne (.is-on, js/papir.js; časy valčekov číta aj JS); ďalšie zmeny (raz za hodinu) sa pretočia kratšie */
+  .js .hours:not(.is-on) .odo__reel { transform: none; }
+  /* číslo je skryté, kým blok nevojde do okna (nadpis nad ním sa odhalí skôr), potom sa zjaví a roztočí */
+  .js .hours__num { transition: opacity .5s var(--ease); }
+  .js .hours:not(.is-on) .hours__num { opacity: 0; }
+  .js .hours .odo__reel { transition: transform 3.4s cubic-bezier(.45, 0, .2, 1) calc(.15s + var(--k) * 220ms); }
+  .js .hours.is-ticked .odo__reel { transition-duration: .9s; transition-delay: 0s; }
+  /* počas točenia bunky na šírku najširšej číslice (inak orezávali číslice zboku), po dobehu sa stiahnu na svoju; číslo zmodrie */
+  .js .hours:not(.is-done) .odo { width: var(--wmax, var(--w)); }
+  .js .hours .odo { transition: width .5s var(--ease); }
+  .js .hours .hours__num { transition: opacity .5s var(--ease), color .6s var(--ease); }
+  /* bočné pásky: rovnaký pohyb ako .grow (linka → pás → text), na chvíľu (.is-labels, js/papir.js), potom opačne zmiznú:
+     text zhasne, pás klesne do linky, linka sa stiahne k číslu. --gd = poradie pásky. */
+  .js .hours .strip {
+    position: relative; color: transparent;
+    background: linear-gradient(var(--strip-bg), var(--strip-bg)) 0 100% / 100% 0 no-repeat;
+    transition: color .2s var(--gd, 0s), background-size .5s cubic-bezier(.65, 0, .35, 1) calc(var(--gd, 0s) + .15s);
+  }
+  .js .hours .strip::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--strip-bg);
+    transform: scaleX(0); transform-origin: left; transition: transform .42s var(--ease) calc(var(--gd, 0s) + .6s);
+  }
+  .js .hours__tag .strip::after { transform-origin: right; }   /* ľavé pásky rastú od čísla */
+  .js .hours__tag .strip + .strip { --gd: .12s; }
+  .js .hours.is-labels .strip {
+    background-size: 100% 100%; color: var(--strip-fg);
+    transition: background-size .5s cubic-bezier(.65, 0, .35, 1) calc(var(--gd, 0s) + .3s), color .25s calc(var(--gd, 0s) + .62s);
+  }
+  .js .hours.is-labels .strip::after { transform: none; transition-delay: var(--gd, 0s); }
+}
+
+/* nadpis vyjde zdola, keď je sekcia v strede okna, a odíde nahor (stav dopĺňa JS) */
+.js .timeline-intro [data-intro-text] > * { transition: opacity 2.6s var(--ease), transform 2.6s var(--ease); }
+.js .timeline-intro [data-intro-text] > * + * { transition-delay: .35s; }
+.js .timeline-intro [data-intro-text] > * + * + * { transition-delay: .7s; }
+.js .timeline-intro [data-intro-text][data-state="after"] > * { opacity: 0; transform: translateY(-48px); }
+@media (max-width: 760px) { .timeline-intro { min-height: 0; padding-block: var(--sec) 64px; } }
+/* Preklik „Celý příběh“ pod odpočtom: príde maskou zdola spolu s páskami (až po dobehu čísla), pri odchode zo sekcie zmizne s nimi */
+.timeline-intro__more { margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .timeline-intro__more .link { clip-path: inset(calc(100% + .3em) -.15em -.3em -.15em); transition: clip-path .7s cubic-bezier(.65, 0, .35, 1) .3s; }
+  .js .hours.is-labels ~ .timeline-intro__more .link { clip-path: inset(-.3em -.15em -.3em -.15em); transition-delay: .45s; }
+}
+
+/* ---------- Cesta: os s bodmi ---------- */
+.timeline-pin { padding-bottom: clamp(32px, 5vw, 72px); }
+.phases { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0 var(--gutter); }
+.phases li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 30px 16px 0 0; font-size: 15px; color: var(--ink-2); }
+.phases li::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; margin-top: -1.5px; background: var(--ink); opacity: .22; transform-origin: left; }
+.phases li.is-current::after { opacity: 1; background: var(--blue); }
+.phases li::before { content: ""; position: absolute; z-index: 1; top: -9px; left: 0; width: 18px; height: 18px; border-radius: 0; border: 3px solid var(--planned-line); background: var(--planned-line); }   /* štvorec vo farbe linky */
+.phases li.is-current::before { border-color: var(--blue); background: var(--blue); }
+.phases__year { font-family: var(--font-r); letter-spacing: -.02em; font-size: clamp(2.1rem, 3.6vw, 3.25rem); line-height: 1; color: var(--ink); }
+.phases li.is-current { color: var(--ink); font-weight: 500; }
+.phases li.is-current .phases__year { color: var(--blue); }
+.phases__title { color: var(--ink); font-family: var(--font-r); letter-spacing: -.01em; line-height: 1.1; }
+.phases__note { font-size: 13px; color: var(--ink-2); }
+.phases__text { margin: 4px 0 0; max-width: 34ch; font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--ink-2); }
+.phases__more { align-self: flex-start; margin-top: 2px; font-weight: 500; }
+.phases li.is-current .phases__note { color: var(--ink); }
+.phases__photos { display: none; }
+
+/* Odhalenie pri scrolle: linka sa nakreslí, body sa odkryjú ostrým zotretím zľava, texty sa odhalia zdola cez masku (js/papir-odhalenie.js) */
+.js .phases[data-reveal] li::after { transform: scaleX(0); transition: transform .7s ease-out; }
+.js .phases[data-reveal] li::before { clip-path: inset(0 100% 0 0); transition: clip-path .35s var(--ease); }
+.js .phases[data-reveal].is-visible li::after { transform: scaleX(1); }
+.js .phases[data-reveal].is-visible li::before { clip-path: inset(0); }
+.phases li:nth-child(2)::after, .phases li:nth-child(2)::before { transition-delay: .08s; }
+.phases li:nth-child(3)::after, .phases li:nth-child(3)::before { transition-delay: .16s; }
+.phases li:nth-child(4)::after, .phases li:nth-child(4)::before { transition-delay: .24s; }
+.phases li:nth-child(5)::after, .phases li:nth-child(5)::before { transition-delay: .32s; }
+
+/* Šírka fotky v docku ako registrovaná dĺžka: getComputedStyle ju potom vráti v px (nie ako text „calc(…)“),
+   JS z nej počíta polohy fotiek pod kurzorom. Bez registrácie dock použil náhradných 57 px a zväčšenie uskočilo vedľa kurzora. */
+@keyframes phases-load {   /* zvislo (15. 12. 2026): pás vyrastie zdola, odíde hore */
+  0% { background-size: 100% 0%; background-position: 0 100%; }
+  45%, 55% { background-size: 100% 100%; background-position: 0 100%; }
+  55.01% { background-position: 0 0; }
+  100% { background-size: 100% 0%; background-position: 0 0; }
+}
+@property --photo-w { syntax: "<length>"; inherits: true; initial-value: 57px; }
+
+/* Prichytená rovná os (15. 12. 2026, predtým schody): len desktop s JS a bez reduced-motion. Výšku sekcie dopĺňa JS, rám je sticky
+   na výšku okna, každý rok má celú šírku okna (--step), scroll posúva os doľava; modrá linka so štvorčekmi zo sály (--sq),
+   prejdená časť čiernymi štvorčekmi (SVG .phases__line, js/papir.js). */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  .js .timeline-pin { padding-block: 0; box-sizing: content-box; }
+  .js .timeline-pin__frame { position: sticky; top: 0; height: 100vh; display: grid; align-content: center; padding-block: 130px 32px; overflow: hidden; }
+  .js .timeline-pin .phases {
+    --step: 100vw;   /* rok = šírka okna (JS ho spresní na šírku rámu) */
+    position: relative; grid-template-columns: repeat(5, var(--step)); align-items: start; width: max-content; will-change: transform;
+  }
+  /* odstup roka od linky; rok začína na bode (bod stojí na obrazovke v X0, js/papir.js) */
+  .js .timeline-pin .phases li { gap: 10px; padding: 44px 64px 0 0; font-size: 26px; }
+  /* li::after (linka statickej osi) tu nie je potrebný; dosiahnutie roka ukáže páska cez rok */
+  .js .timeline-pin .phases li::after { display: none; }
+  /* dosiahnutý rok: čierny rámik s modrým rokom sa zotrie zľava a ostane */
+  .js .timeline-pin .phases__year { padding: .05em .06em .03em; margin-left: -.06em; background: linear-gradient(var(--black), var(--black)) 0 0 / 0% 100% no-repeat; transition: background-size .8s cubic-bezier(.65, 0, .35, 1) .15s, color .2s .15s; }
+  /* 15. 12. 2026: čierne pozadie roka už neostáva – prebehne ako načítanie (zdola vyrastie, hore odíde), rok ostane modrý */
+  .js .timeline-pin .phases li.is-reached:not(.is-planned) .phases__year { color: var(--blue); animation: phases-load 1.3s cubic-bezier(.65, 0, .35, 1) .15s both; }
+  /* sivé (plánované) roky: bez animácie, bod aj rok sa len objavia */
+  .js .phases li.is-planned::before { transition: none; }
+  .js .timeline-pin .phases li::before { width: 22px; height: 22px; top: -11px; border-width: 4px; }
+  .js .timeline-pin .phases__year { align-self: flex-start; font-size: min(12vw, 19vh); line-height: .9; }
+  .js .timeline-pin .phases__note { font-size: 19px; }
+  .js .timeline-pin .phases__text { margin-top: 6px; font-size: 17px; }
+  .phases__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .phases__line path { fill: none; stroke-width: var(--sq, 7px); stroke-linecap: butt; }
+  .phases__line .track { display: none; }   /* 16. 12. 2026: bez čiernej linky pod štvorčekmi (predtým --line, štvorčeky na čiernom páse) */
+  .phases__line .sq { stroke: var(--blue); }   /* prejdená časť: modré štvorčeky po 2028 (kým sú fotky) */
+  .phases__line .sq--plan { stroke: var(--black); }   /* od 2028 čierne (predtým biele) */
+  .js .phases[data-reveal] .phases__line { opacity: 0; transition: opacity .6s; }
+  .js .phases[data-reveal].is-visible .phases__line { opacity: 1; }
+  .js .timeline-pin .phases[data-reveal].is-visible li:not(.is-reached)::before { clip-path: inset(0 100% 0 0); }
+  .js .timeline-pin .phases[data-reveal] li::before { transition-delay: 0s; }
+  /* Fotky z procesu ako dock: rad fotiek nad linkou cez šírku obrazovky roka (od 15. 12. 2026 väčšie), zväčšenie okolo kurzora počíta JS */
+  .js .timeline-pin .phases[data-reveal] .phases__photos {
+    --photo-w: calc(var(--step) * .8 / 11.45);   /* rad 20 fotiek (1 + 19 × 0,55 šírky) zaberie 80 % okna */
+    --overlap: calc(var(--photo-w) * -.45);
+    display: flex; align-items: flex-end; gap: 0;
+    position: absolute; top: auto; left: 0; bottom: calc(100% + 28px);
+    width: max-content; height: auto; pointer-events: none; opacity: 1; transform: none;
+  }
+  .js .timeline-pin .phases__photo {
+    position: relative; flex: none; padding: 0; border: 0; margin: 0;
+    width: var(--photo-w); height: calc(var(--photo-w) / var(--a, 1.5));   /* rozmery v rozložení sa nemenia, zväčšenie je len transform */
+    background: #d4d4d0 center / cover no-repeat;
+    cursor: zoom-in; clip-path: inset(100% 0 0 0);   /* odkrytie zdola nahor, od linky (15. 12. 2026, predtým zľava) */ transform-origin: 50% 100%; transform: scale(calc(var(--grow, 1) * var(--mag, 1)));
+    transition: clip-path .5s var(--ease), transform .2s var(--ease);
+  }
+  .js .timeline-pin .phases__photo + .phases__photo { margin-left: var(--overlap); }
+  .js .timeline-pin .phases__photo.is-shown { clip-path: inset(0); pointer-events: auto; transition-delay: var(--d, calc(var(--i, 0) * 35ms)), 0s; }   /* odkrývajú sa zľava, keď k nim dorastie linka (--d z js/papir.js) */
+  .js .timeline-pin .phases__photo { z-index: var(--z, auto); }   /* čím väčšia fotka, tým vyššie (pyramída okolo kurzora) */
+  .js .timeline-pin .phases__photo:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+  .js .timeline-pin .phases[data-reveal].is-visible li:not(.is-reached) > :not(.phases__photos) { visibility: hidden; }
+  .js .timeline-pin .phases[data-reveal] li > .phases__photos { clip-path: none; }
+  .js .timeline-pin .phases li::before { border-color: var(--blue); }
+  .js .timeline-pin .phases li:not(.is-current)::before { background: var(--blue); }
+  /* plánované kroky: rok a bod v tlmenej farbe linky, pri dosiahnutí bliknú na svetlo */
+  /* 15. 12. 2026: os len modrá a čierna, bez sivej – plánované roky a linka od 2028 sú čierne, texty atramentom;
+     štvorčeky na rohoch schodov (li::before) odstránené */
+  .js .timeline-pin .phases li.is-planned .phases__year { color: var(--ink); }
+  .js .timeline-pin .phases li::before { display: none; }
+  .js .timeline-pin .phases li, .js .timeline-pin .phases :is(.phases__text, .phases__note) { color: var(--ink); }
+}
+/* Mobil: zvislá os vľavo */
+@media (max-width: 760px) {
+  .phases { grid-template-columns: 1fr; }
+  .phases li { padding: 0 0 28px 44px; }
+  .phases li::after { top: 0; bottom: 0; left: 0; right: auto; width: 3px; height: auto; margin: 0 0 0 7.5px; transform-origin: top; }
+  .phases li::before { left: 0; top: 4px; }
+  .phases li.is-current::after { background: var(--blue); }
+  .js .phases[data-reveal] li::after { transform: scaleY(0); }
+  .js .phases[data-reveal].is-visible li::after { transform: scaleY(1); }
+  .phases li:last-child { padding-bottom: 0; }
+  .phases li:last-child::after { bottom: auto; height: 20px; }
+}
+
+/* Prehliadač fotky z osi (zväčší sa z miniatúry) */
+.photo-viewer { position: fixed; inset: 0; z-index: 100; background: rgba(17, 17, 17, 0); cursor: zoom-out; transition: background-color .45s var(--ease); }
+.photo-viewer.is-open { background: rgba(17, 17, 17, .94); }
+.photo-viewer img { position: fixed; transform-origin: 0 0; transition: transform .45s var(--ease); }
+.photo-viewer__caption { position: fixed; left: 0; right: 0; bottom: 24px; margin: 0; text-align: center; color: var(--on-black); font-size: 15px; opacity: 0; transition: opacity .3s var(--ease) .15s; }
+.photo-viewer.is-open .photo-viewer__caption { opacity: 1; }
+.photo-viewer__caption { max-width: none; padding-inline: 200px; }   /* miesto vpravo pre tlačidlo Celá galerie */
+/* tlačidlo na celú galériu: malé tlačidlo (.link 18 px) v pravom dolnom rohu, v tmavej ploche svetlé, hover = modrý pás */
+.photo-viewer__more { position: fixed; right: max(20px, calc(var(--gutter) - var(--edge))); bottom: 20px; --strip-bg: var(--blue); --strip-fg: var(--black); color: var(--on-black); cursor: pointer; opacity: 0; transition: opacity .3s var(--ease) .15s; }
+.photo-viewer__more:not(:hover, :focus-visible) span { background-image: linear-gradient(var(--on-black), var(--on-black)); }
+.photo-viewer__more:focus-visible { outline-color: var(--blue); }
+.photo-viewer.is-open .photo-viewer__more { opacity: 1; }
+html.has-viewer { overflow: hidden; }
+
+/* ==========================================================================
+   Úvod 3.0 – scény (8. 12. 2026, fáza 1, úprava 2)
+   Rytmus: hero (fotka) → Cesta (os so schodmi, vyššie) → Město (písmo) → Architektura (fotka)
+   → Hudba (čierny panel, písmo) → Dům pro všechny (písmo) → Jak být u toho (čierny panel).
+   Fotka dominuje len v hero a v Architektúre, ostatné scény stoja na písme.
+   Mobil a reduced-motion: nič sa neprichytáva, scény idú pod sebou.
+   ========================================================================== */
+.mark { font-size: var(--fs-mark); }
+.head-mark { display: block; margin-bottom: clamp(20px, 2vw, 32px); }
+
+/* popisok vizualizácie v rohu fotky */
+.credit {
+  position: absolute; z-index: 2; top: 0; right: 0; padding: 6px 9px;
+  background: var(--black); color: var(--on-black); font: 500 11px/1 var(--font-t); letter-spacing: .01em;
+}
+
+.scene { --scene-h: calc(100svh - var(--hdr)); position: relative; }
+
+/* ---------- Fotka s papierovým panelom (Architektura) ---------- */
+.scene--photo { height: calc(var(--len, 1) * var(--scene-h)); }
+.scene__frame { position: sticky; top: var(--pin); height: calc(100svh - var(--pin)); padding: 0 var(--edge) var(--edge); }
+.scene__media { position: relative; height: 100%; overflow: hidden; background: #3a4146; }
+.scene__media > :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene__card {
+  position: absolute; z-index: 2; left: var(--edge); bottom: var(--edge);
+  width: min(640px, calc(100% - var(--edge) * 2));
+  padding: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) clamp(4px, .6vw, 10px) calc(var(--gutter) - var(--edge));
+  background: var(--paper);
+}
+.scene__card--r { left: auto; right: var(--edge); padding-left: clamp(24px, 3vw, 44px); padding-right: calc(var(--gutter) - var(--edge)); }   /* budova je vľavo */
+.scene__card h2 { margin-bottom: 18px; }
+/* Od okraja po okraj (Architektura): fotka bez odsadenia, papierový panel zarezaný priamo do pravého dolného rohu okna */
+.scene--bleed .scene__frame { padding: 0; }
+.scene--bleed .scene__card--r { right: 0; bottom: 0; padding-right: var(--gutter); padding-bottom: max(56px, 8vh); }   /* odkaz nad hranicou odhalenia (92 % okna), scéna je prichytená */
+.scene__card .perex { margin-bottom: 26px; color: var(--ink-2); }
+
+/* ---------- Architektura (10. 12. 2026): otázky laika, body na budove, odpoveď s vizualizáciou ----------
+   Desktop: rám je mriežka, fotka cez celú plochu, vpravo hore otázky na páskach, vpravo dole papierový panel
+   (nadpis, odpoveď, odkaz) – .arch-card má display: contents, jeho časti ležia priamo v mriežke a spolu tvoria jeden panel.
+   Polohy bodov a kríža (--px, --py, --ax, --ay) a striedanie otázok so scrollom: js/uvod-arch.js. */
+.arch .scene__frame { display: grid; grid-template-columns: minmax(0, 1fr) min(700px, 48vw); grid-template-rows: auto minmax(0, 1fr) auto auto auto; }
+.arch .scene__media { grid-area: 1 / 1 / -1 / -1; }
+.arch-card { display: contents; }
+/* Jeden panel vpravo dole (od 10. 12. 2026 bez nadpisov): otázky (pásky), pod nimi odpoveď s vizualizáciou, dole odkaz.
+   15. 12. 2026: panel širší a vzdušnejší (väčšie otázky, viac miesta medzi časťami), priebeh pri odkaze odstránený. */
+.arch-head, .arch-qs, .arch-panels, .arch-more { grid-column: 2; position: relative; z-index: 2; background: var(--paper); padding-inline: clamp(32px, 3.8vw, 60px) var(--gutter); }
+.arch-head { grid-row: 3; padding-top: clamp(24px, 3vw, 40px); }
+.arch-head h2 { margin: 0; font-size: clamp(2rem, 1rem + 2.1vw, 3.25rem); }
+.arch-panels { grid-row: 4; display: grid; margin: 0; padding-top: clamp(48px, 7vh, 76px); padding-bottom: 4px; overflow: hidden; }   /* 15. 12.: otázky ďalej od vizualizácií */
+.arch-more { grid-row: 5; display: flex; align-items: center; gap: 24px; padding-top: clamp(24px, 3.4vh, 36px); padding-bottom: max(48px, 7vh); }
+
+/* otázky: páska pri pravej hrane fotky; hover aj vybraná = páska sa zaleje modrou */
+.arch-qs { grid-row: 3; display: grid; justify-items: start; gap: 12px; padding-top: clamp(36px, 4.6vh, 56px); }
+.arch-q {
+  position: relative; display: inline-flex; align-items: baseline; gap: .45em; margin: 0; padding: .1em .28em .13em; border: 0; border-radius: 0; cursor: pointer;
+  font: 400 clamp(1.375rem, .85rem + 1.15vw, 2.125rem)/1.05 var(--font-r); letter-spacing: -.01em; color: var(--blue); text-align: left;
+  background: linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 0 no-repeat, var(--black);
+  transition: background-size .45s var(--ease), color .25s;
+}
+.arch-q__n { font: 600 .48em/1 var(--font-t); letter-spacing: .06em; transform: translateY(-.55em); }
+.arch-q:is(:hover, .is-hint, [aria-selected="true"]) { background-size: 100% 100%, auto; color: var(--black); }
+.arch-q:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+
+/* fotka ku každej otázke: ležia na sebe, vymenia sa pod stĺpcami prechodu (js/uvod-arch.js) */
+.arch-photo { opacity: 0; }
+.arch-photo.is-active { opacity: 1; }
+/* „Proč takový tvar?“ (15. 12. 2026, vizualizácia spoza Vltavy namiesto natiahnutej): budova je v strede fotky, panel by ju zakryl –
+   fotka je zväčšená a posunutá doľava, vrchol strechy je vľavo od panela */
+.arch-photo--most { transform-origin: 0 75%; transform: scale(1.3) translateX(-20%); }
+@media (max-width: 760px) { .arch-photo--most { transform: none; } }
+
+/* body na budove a zameriavací kríž (len keď sú v HTML) */
+.arch-aim, .arch-pins { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.arch-aim span { position: absolute; left: 0; top: 0; background: rgba(0, 178, 255, .8); transition: transform .9s var(--ease); }
+.arch-aim__x { width: 1px; height: 100%; transform: translateX(var(--ax, -10px)); }
+.arch-aim__y { width: 100%; height: 1px; transform: translateY(var(--ay, -10px)); }
+.arch-pin { position: absolute; left: 0; top: 0; display: flex; align-items: center; transform: translate(calc(var(--px, -99px) - 50%), calc(var(--py, -99px) - 50%)); pointer-events: auto; cursor: pointer; }
+.arch-pin b { position: relative; display: grid; place-items: center; width: 34px; height: 34px; padding-top: 2px; background: var(--black); color: var(--blue); font: 400 1rem/1 var(--font-r); letter-spacing: .04em; transition: background-color .25s, color .25s; }
+.arch-pin em {
+  position: absolute; left: calc(100% + 6px); padding: .1em .26em .12em; background: var(--black); color: var(--blue); white-space: nowrap;
+  font: 400 1.25rem/1.05 var(--font-r); font-style: normal; letter-spacing: -.01em;
+  clip-path: inset(0 100% 0 0); transition: clip-path .45s var(--ease);
+}
+.arch-pin:is(:hover, .is-hint) em { clip-path: inset(0); }
+.arch-pin:is(:hover, .is-hint, .is-active) b { background: var(--blue); color: var(--black); }
+.arch-pin.is-active b::after { content: ""; position: absolute; inset: -1px; border: 2px solid var(--blue); }
+
+/* odpovede: všetky v jednej bunke mriežky (panel má výšku najvyššej), viditeľná len vybraná; bez JS idú pod sebou */
+.arch-a { display: grid; gap: clamp(18px, 2.6vh, 26px); align-content: start; outline: 0; }
+.js .arch-a { grid-area: 1 / 1; visibility: hidden; }
+.js .arch-a.is-active { visibility: visible; }
+.arch-a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.arch-a__text { margin: 0; max-width: 42ch; font-size: var(--fs-body); line-height: 1.45; color: var(--ink); }
+.arch-viz { position: relative; height: clamp(110px, 15.5vh, 150px); margin: 0; padding: 0; list-style: none; }
+
+/* 01 · logo BIG (15. 12. 2026, predtým rok 2022): atrament, výška vizualizácie */
+.arch-viz--logo { display: flex; align-items: flex-end; }
+.arch-logo { display: block; height: 100%; width: auto; max-width: 100%; color: var(--blue); fill: currentColor; overflow: visible; }   /* modré (15. 12. 2026) */
+.arch-logo rect { transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* rok ako počítadlo (valčeky číslic, js) – od 15. 12. 2026 v Architektúre nepoužitý, ostáva pre prípadný návrat */
+.arch-viz--year { display: flex; align-items: flex-end; gap: 18px; }
+.arch-year { display: flex; font: 400 clamp(4.5rem, 2rem + 4.4vw, 7.25rem)/1 var(--font-r); letter-spacing: 0; color: var(--blue); }
+.odo { display: block; height: 1.3em; margin-block: -.15em; overflow: hidden; }   /* vysoké bunky: horná časť ďalšej číslice nepresvitne */
+.odo__reel { display: block; transform: translateY(calc((10 + var(--d)) * -1.3em)); }
+.odo__reel > span { display: block; height: 1.3em; line-height: 1.3em; }
+.arch-viz__cap { padding-bottom: .5em; font: 500 var(--fs-note)/1.35 var(--font-t); color: var(--ink-2); }
+
+/* 15. 12. 2026: obrys filharmónie spredu (podľa nočnej vizualizácie), viewBox 1000 × 300 – hrúbky čiar sú v jeho jednotkách */
+.arch-viz--shape svg { width: 100%; height: 100%; overflow: visible; }
+.arch-viz--shape path { fill: none; stroke-linecap: square; stroke-linejoin: miter; }
+.arch-shape__mass { fill: var(--paper); }
+.arch-shape__glass { fill: var(--blue); }   /* presklené jadro plnou modrou (od 15. 12. 2026, predtým slabá modrá) */
+.arch-shape__earth { fill: var(--ink); }   /* zem pod filharmóniou */
+.arch-viz--shape .arch-shape__floor { stroke: var(--ink); stroke-width: 1.4; opacity: .45; }   /* stropy poschodí v skle */
+.arch-viz--shape .arch-shape__horn { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }   /* konce dosiek: zakrivený podhľad od hrotu do stĺpa (svetlý ako na kresbe) */
+.arch-viz--shape .arch-shape__arcs { stroke: var(--ink); stroke-width: 1.1; opacity: .4; }   /* oblúky skla pod doskami */
+.arch-shape__city { stroke: var(--line); stroke-width: 2.4; stroke-dasharray: 5 11; }
+.arch-shape__fins { stroke: var(--ink); stroke-width: 1.6; opacity: .5; }
+.arch-shape__roof { stroke: var(--ink); stroke-width: 4; }
+.arch-shape__slab { fill: var(--ink); }   /* dosky striech ako klin: hrubšie na jednom konci, ako na vizualizácii */
+.arch-shape__ground { stroke: var(--ink); stroke-width: 1.8; }
+.arch-shape__river { stroke: var(--blue); stroke-width: 3.2; }
+.arch-shape__tag { position: absolute; left: var(--x); top: var(--y); padding: .06em .2em .08em; background: var(--black); color: var(--blue); font: 400 1rem/1 var(--font-r); }
+/* úvod (15. 12.): vlny Vltavy; popisky bez čiar, každý vo vnútri spodného rohu časti, ktorú pomenúva (--r = pravý roh) */
+.arch-fig .arch-shape__wave { fill: none; stroke: var(--blue); stroke-width: 3.2; }
+.arch-fig .arch-shape__wave--2 { opacity: .55; }
+.arch:not(.arch--b) .arch-shape__tag { transform: translate(5px, calc(-100% - 5px)); white-space: nowrap; }
+.arch:not(.arch--b) .arch-shape__tag--r { transform: translate(calc(-100% - 5px), calc(-100% - 5px)); }
+/* vektor cez celú šírku panela (ako schody); výška podľa pomeru výkresu */
+.arch:not(.arch--b) .arch-viz--shape { display: block; height: auto; container-type: normal; }
+.arch:not(.arch--b) .arch-viz--shape .arch-fig { width: 100%; }
+.arch:not(.arch--b) .arch-shape__tag--b::before { top: auto; bottom: 100%; }
+.arch:not(.arch--b) .arch-shape__tag--b::after { top: auto; bottom: calc(100% + var(--lead)); transform: translate(-50%, 50%); }
+
+/* 03 · materiály ako legenda šrafovania na výkrese */
+/* 15. 12.: zoznam má výšku vizualizácie, vzorka sa natiahne, popisy sedia dole – pod textom nezostáva prázdne miesto */
+.arch-mats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.arch-mats li { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 2px; }
+.arch-mat { display: block; min-height: 40px; margin-bottom: 8px; border: 1.5px solid var(--ink); }
+.arch-mat--wood { background: repeating-linear-gradient(177deg, var(--ink) 0 1px, transparent 1px 6px), repeating-linear-gradient(183deg, rgba(17, 17, 17, .45) 0 1px, transparent 1px 11px); }
+.arch-mat--stone { background: radial-gradient(circle, var(--ink) 0 .9px, transparent 1.4px) 0 0 / 7px 7px, radial-gradient(circle, var(--ink) 0 .7px, transparent 1.2px) 3px 4px / 11px 9px; }
+.arch-mat--glass { background: repeating-linear-gradient(45deg, var(--blue) 0 1.5px, transparent 1.5px 9px); }
+.arch-mats b { font: 400 1.125rem/1.05 var(--font-r); letter-spacing: -.01em; }
+.arch-mats small { font: 500 var(--fs-note)/1.3 var(--font-t); color: var(--ink-2); }
+/* 15. 12. 2026: vlastné vektory vzoriek (index.html); staré šrafovanie ostáva pre variant B.
+   Poradie drevo – sklo – pieskovec. Drevo a pieskovec: čierne dlaždice so svetlou kresbou, pri hoveri biele s čiernou
+   kresbou a modrým akcentom. Sklo: papier s modrými rebrami (pôvodná podoba). */
+.arch-mat:has(.arch-mat__svg) { position: relative; overflow: hidden; background: var(--paper); transition: background-color .35s; }
+.arch-mat--wood:has(.arch-mat__svg), .arch-mat--stone:has(.arch-mat__svg) { background: var(--ink); }
+.arch-mat--wood:has(.arch-mat__svg) { --mat-fade: .9s; --mat-curve: cubic-bezier(.45, 0, .55, 1); transition: background-color var(--mat-fade) var(--mat-curve); }   /* drevo sa zosvetlí aj stmavne pomaly a rovnomerne (--ease by skočila: väčšina zmeny v prvej desatine času) */
+.arch-mat--wood .mat-grain, .arch-mat--wood .mat-knot ellipse { transition: stroke .9s cubic-bezier(.45, 0, .55, 1); }
+.arch-mat__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.arch-mat__svg * { vector-effect: non-scaling-stroke; }
+.mat-grain, .mat-knot ellipse { fill: none; stroke: var(--paper); stroke-width: 1.1; transition: stroke .35s; }
+.mat-joint { fill: var(--ink); transition: fill .35s; }
+.mat-block polygon { fill: var(--ink); stroke: var(--paper); stroke-width: 1.1; stroke-linejoin: round; transition: fill .35s, stroke .35s; }
+.mat-block { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .45s var(--ease); }
+.mat-rib { fill: none; stroke: var(--blue); stroke-width: 1.5; }
+.mat-light { fill: var(--paper); opacity: .85; }
+@media (hover: hover) {
+  .arch-mats li:hover :is(.arch-mat--wood, .arch-mat--stone):has(.arch-mat__svg) { background: var(--paper); }
+  .arch-mats li:hover .mat-grain { stroke: var(--ink); }
+  .arch-mats li:hover .mat-knot ellipse { stroke: var(--blue); }
+  .arch-mats li:hover .mat-joint { fill: var(--blue); }
+  .arch-mats li:hover .mat-block polygon { fill: var(--paper); stroke: var(--ink); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .arch-mats li { cursor: default; }
+  /* drevo: cez letokruhy prejde hobeľ zhora nadol – každý jemne zoslabne (opacita), chvíľu je modrý a vráti sa */
+  .arch-mats li:hover .mat-grain { animation: mat-plane 1.1s var(--ease) calc(var(--i) * 45ms) backwards; }   /* bez výplne na konci: pri odchode myši farba prejde plynulo */
+  /* pieskovec: bloky sa rozostúpia od stredu a pootočia, v škárach je modrá */
+  .arch-mats li:hover .mat-block { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(.9); transition-delay: calc(var(--i) * 18ms); }
+  /* sklo: prebehne svetlo, rebrá sa za ním zvlnia */
+  .arch-mats li:hover .mat-light { animation: mat-light 1.3s cubic-bezier(.65, 0, .35, 1) both; }
+  .arch-mats li:hover .mat-rib { animation: mat-ripple .7s ease-in-out calc(var(--i) * 28ms) both; }
+}
+@keyframes mat-plane { 0% { opacity: 1; } 40% { opacity: .3; stroke: var(--blue); } 100% { opacity: 1; stroke: var(--ink); } }
+@keyframes mat-light { from { transform: translateX(0); } to { transform: translateX(330px); } }   /* svetlo prejde sklom zľava doprava */
+@keyframes mat-ripple { 0%, 100% { transform: none; } 35% { transform: translateX(2.2px); } 70% { transform: translateX(-1.4px); } }
+
+/* 04 · schody stúpajú zľava doprava; každý sa zaleje modrou ako tlačidlo pri hoveri, 2 s ostane, potom sa stiahne.
+   15. 12. 2026: plné čierne (bez obrysu); pri myši vyrastú schody okolo kurzora ako fotky v docku osi (--mag, js/uvod-arch.js),
+   preto najvyšší schod siaha len po 82 % výšky (zväčšený sa ešte vojde). */
+.arch-walk__steps { position: absolute; inset: 0; display: flex; align-items: flex-end; }
+.arch-walk__steps i { position: relative; flex: 1; height: calc((var(--i) + 1) / 8 * 82%); background: var(--ink); transform-origin: 50% 100%; transform: scaleY(var(--mag, 1)); transition: transform .3s var(--ease); }
+.arch-walk__steps i::before { content: ""; position: absolute; inset: 0; background: var(--blue); transform: scaleY(0); transform-origin: bottom; }
+
+/* 05 · rez: sál, konštrukcia, metro; vlny hluku sa stratia v konštrukcii */
+.arch-quiet__hall { position: absolute; left: 0; right: 28%; top: 0; height: 44%; display: grid; place-items: center start; padding-left: 12px; border: 1.5px solid var(--ink); font: 400 1.25rem/1 var(--font-r); background: repeating-linear-gradient(177deg, rgba(17, 17, 17, .28) 0 1px, transparent 1px 7px), var(--paper); }
+.arch-quiet__gap { position: absolute; left: 0; right: 28%; top: 44%; height: 26%; display: grid; place-items: center end; padding-right: 10px; border-bottom: 1.5px dashed var(--line); font: 500 var(--fs-note)/1 var(--font-t); color: var(--ink-2); }
+.arch-quiet__metro { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; overflow: hidden; background: var(--black); }
+.arch-quiet__metro span { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--blue); font: 400 1rem/1 var(--font-r); }
+.arch-quiet__metro i { position: absolute; left: 0; top: 30%; width: 30%; height: 40%; background: var(--blue); transform: translateX(-110%); }
+.arch-quiet__waves { position: absolute; left: 36%; bottom: 22%; width: 0; height: 0; }
+.arch-quiet__waves i { --wv: 80px; position: absolute; left: calc(var(--wv) / -2); bottom: calc(var(--wv) / -4); width: var(--wv); height: calc(var(--wv) / 2); border: 1.5px solid var(--blue); border-bottom: 0; border-radius: var(--wv) var(--wv) 0 0; opacity: 0; }
+
+/* prechod medzi odpoveďami: modré diagonálne stĺpce z loadera prebehnú cez panel (js, Web Animations) */
+.arch-sweep { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.arch-sweep__col { --y0: calc((6 - var(--i)) / 6 * 100%); --y1: calc((5 - var(--i)) / 6 * 100%); position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 100% / 6 - 1px); width: calc(100% / 6 + 2px); overflow: hidden; }
+.arch-sweep__part { position: absolute; inset: 0; }
+.arch-sweep__part--top { clip-path: polygon(0 0, 100% 0, 100% calc(var(--y1) + 1px), 0 calc(var(--y0) + 1px)); }
+.arch-sweep__part--bottom { clip-path: polygon(0 var(--y0), 100% var(--y1), 100% 100%, 0 100%); }
+.arch-sweep__part i { position: absolute; inset: 0; background: var(--blue); transform: translateX(-102%); }
+.arch-sweep__part--top i { transform: translateX(102%); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* po odkrytí fotky: otázky vyrastú od pravej hrany, body naskočia jeden po druhom, kríž sa nakreslí */
+  .js .arch .arch-q { clip-path: inset(0 100% 0 0); transition: clip-path .6s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * 70ms), background-size .45s var(--ease), color .25s; }
+  .js .arch.is-open .arch-q { clip-path: inset(0 -100px 0 -100px); }
+  .js .arch .arch-pin b { transform: scale(0); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) calc(.25s + var(--i) * 90ms), background-color .25s, color .25s; }
+  .js .arch.is-open .arch-pin b { transform: none; }
+  .js .arch .arch-aim__x { clip-path: inset(0 0 100% 0); transition: transform .9s var(--ease), clip-path .9s var(--ease) .2s; }
+  .js .arch .arch-aim__y { clip-path: inset(0 100% 0 0); transition: transform .9s var(--ease), clip-path .9s var(--ease) .2s; }
+  .js .arch.is-open .arch-aim span { clip-path: inset(0); }
+  .arch-pin.is-active b::after { animation: arch-ping 1.8s cubic-bezier(.2, .7, .3, 1) infinite; }
+
+  /* vizualizácie hrajú, keď je scéna odkrytá a odpoveď práve vybraná (.is-play) */
+  .js .arch-a .odo__reel { transform: none; transition: transform 1.3s cubic-bezier(.65, 0, .35, 1) calc(.1s + var(--k) * 90ms); }
+  .js .arch.is-open .arch-a.is-play .odo__reel { transform: translateY(calc((10 + var(--d)) * -1.3em)); }
+  .js .arch-a .arch-viz__cap, .js .arch-a .arch-shape__tag { opacity: 0; transition: opacity .5s calc(.7s + var(--i, 0) * .15s); }
+  .js .arch.is-open .arch-a.is-play :is(.arch-viz__cap, .arch-shape__tag) { opacity: 1; }
+  .js .arch-a :is(.arch-shape__roof, .arch-shape__river) { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.65, 0, .35, 1) .15s; }
+  .js .arch-a .arch-shape__river { transition-delay: .5s; }
+  .js .arch.is-open .arch-a.is-play :is(.arch-shape__roof, .arch-shape__river) { stroke-dashoffset: 0; }
+  .js .arch-a .arch-shape__city { opacity: 0; transition: opacity .6s; }
+  .js .arch.is-open .arch-a.is-play .arch-shape__city { opacity: 1; }
+  /* obrys filharmónie: strechy sa nakreslia jedna po druhej, stĺpy vyrastú zdola, potom Vltava a pásky */
+  .js .arch-a .arch-shape__roof { transition-delay: calc(.1s + var(--i, 0) * .22s); }
+  .js .arch-a .arch-shape__river { transition-delay: calc(.7s + var(--i, 0) * .15s); }
+  .js .arch-a .arch-shape__slab { clip-path: inset(0 100% 0 0); transition: clip-path 1s cubic-bezier(.65, 0, .35, 1) calc(.25s + var(--i, 0) * .22s); }
+  .js .arch-a .arch-shape__slab--r { clip-path: inset(0 0 0 100%); }
+  .js .arch-a .arch-shape__horn { clip-path: inset(0 0 100% 0); transition: clip-path .8s cubic-bezier(.65, 0, .35, 1) calc(.6s + var(--i, 0) * .1s); }
+  .js .arch.is-open .arch-a.is-play .arch-shape__horn { clip-path: inset(0); }
+  .js .arch-a .arch-shape__arcs { opacity: 0; transition: opacity .8s 1.2s; }
+  .js .arch.is-open .arch-a.is-play .arch-shape__arcs { opacity: .4; }
+  .js .arch.is-open .arch-a.is-play .arch-shape__slab { clip-path: inset(0); }
+  .js .arch-a .arch-shape__fins { clip-path: inset(100% 0 0 0); transition: clip-path .9s cubic-bezier(.65, 0, .35, 1) calc(.5s + var(--i, 0) * .2s); }
+  .js .arch.is-open .arch-a.is-play .arch-shape__fins { clip-path: inset(0); }
+  .js .arch:not(.arch--b) .arch-a .arch-shape__tag { transition-delay: calc(1.3s + var(--i, 0) * .15s); }
+  .js .arch-a .arch-shape__glass { opacity: 0; transition: opacity .8s calc(.9s + var(--i, 0) * .15s); }
+  .js .arch.is-open .arch-a.is-play .arch-shape__glass { opacity: 1; }
+  .js .arch-a .arch-shape__water { opacity: 0; transition: opacity .8s .8s; }
+  .js .arch.is-open .arch-a.is-play .arch-shape__water { opacity: 1; }
+  .arch-shape__wave { animation: arch-flow 3.2s linear infinite; }
+  .arch-shape__wave--2 { animation-duration: 5s; }
+  .js .arch-a:not(.is-play) .arch-shape__wave { animation-play-state: paused; }
+  .js .arch-a .arch-mat { clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%); transition: clip-path .8s cubic-bezier(.65, 0, .35, 1) calc(.1s + var(--i) * .14s), background-color var(--mat-fade, .35s) var(--mat-curve, var(--ease)); }   /* prechod pozadia pri hoveri musí byť aj tu, inak ho toto pravidlo prebije */
+  .js .arch.is-open .arch-a.is-play .arch-mat { clip-path: polygon(0 -60%, 160% -60%, 100% 100%, 0 100%); }
+  .js .arch-a .arch-walk__steps i { clip-path: inset(100% 0 0 0); transition: clip-path .5s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * 60ms), transform .3s var(--ease); }
+  .js .arch.is-open .arch-a.is-play .arch-walk__steps i { clip-path: inset(0); }
+  /* logo BIG: bloky písmen vyrastú zdola jeden po druhom, potom sa zľava odkryje podpis */
+  .js .arch-a .arch-logo rect { transform: scaleY(0); transition: transform .55s cubic-bezier(.65, 0, .35, 1) calc(.1s + var(--i) * 55ms); }
+  .js .arch.is-open .arch-a.is-play .arch-logo rect { transform: none; }
+  .js .arch-a .arch-logo__cap { clip-path: inset(0 100% 0 0); transition: clip-path .8s cubic-bezier(.65, 0, .35, 1) .85s; }
+  .js .arch.is-open .arch-a.is-play .arch-logo__cap { clip-path: inset(0); }
+  /* vlna modrej: 0,5 s nábeh, 2 s plný, 0,5 s späť; schody idú po 0,32 s, takže sa prekrývajú */
+  .js .arch.is-open .arch-a.is-play .arch-walk__steps i::before { animation: arch-fill 4.4s cubic-bezier(.65, 0, .35, 1) calc(.7s + var(--i) * .32s) infinite; }
+  .js .arch.is-open .arch-a.is-play .arch-quiet__metro i { animation: arch-train 2.6s cubic-bezier(.45, 0, .55, 1) infinite; }
+  .js .arch.is-open .arch-a.is-play .arch-quiet__waves i { animation: arch-wave 2.6s ease-out infinite; }
+  .arch-quiet__waves i:nth-child(2) { animation-delay: .35s !important; }
+  .arch-quiet__waves i:nth-child(3) { animation-delay: .7s !important; }
+}
+@keyframes arch-ping { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes arch-train { 0% { transform: translateX(-110%); } 100% { transform: translateX(440%); } }
+@keyframes arch-wave { 0% { transform: translateY(0) scale(.4); opacity: 0; } 15% { opacity: 1; } 70% { opacity: 0; } 100% { transform: translateY(calc(var(--wv) * -.42)) scale(1.15); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-aim span { transition: none; }
+}
+@media (max-width: 760px) {
+  .arch .scene__frame { display: block; }
+  .arch-card { display: block; position: relative; z-index: 2; margin: -56px var(--edge) 0; padding: 24px calc(var(--gutter) - var(--edge)) 8px; background: var(--paper); }
+  .arch-head, .arch-panels, .arch-more { padding-inline: 0; background: none; }
+  .arch-head { padding-top: 0; }
+  .arch-qs { padding: 0; margin: 0 0 4px; background: none; }
+  .arch-q { font-size: 1.25rem; text-align: left; }
+  .arch-pin b { width: 28px; height: 28px; font-size: .875rem; }
+  .arch-pin em { display: none; }
+  .arch-more { padding-bottom: 0; }
+}
+
+/* ---------- Architektura, variant B (10. 12. 2026, index-b.html): bez veľkej fotky ----------
+   Papier na výšku okna, prichytený. Vľavo štítok, nadpis, otázky ako menu a odkaz, vpravo javisko odpovede:
+   hore veta a fotka k téme, pod nimi vizualizácia. .is-open píše js/uvod-arch.js, keď scéna vojde do okna. */
+.arch--b { height: calc(var(--len, 1) * var(--scene-h)); }
+.arch-b__frame {
+  position: sticky; top: var(--pin); height: calc(100svh - var(--pin));
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 96px);
+  padding: clamp(28px, 5vh, 64px) var(--gutter) clamp(28px, 5vh, 56px);
+}
+.arch-b__side { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; }
+.arch--b :is(.arch-head, .arch-panels, .arch-more) { grid-column: auto; grid-row: auto; padding: 0; background: none; z-index: auto; }
+.arch--b .arch-head h2 { font-size: var(--fs-h2); }
+.arch--b .arch-qs { grid-area: auto; padding: 0; background: none; z-index: auto; align-self: center; justify-self: start; justify-items: start; gap: 8px; margin: 28px 0; }
+.arch--b .arch-q { font-size: clamp(1.5rem, .8rem + 1.6vw, 2.5rem); text-align: left; }
+/* odpoveď pod vybranou otázkou: rozbalí sa, pri výbere inej sa zbalí a rozbalí nová */
+.arch-q__ans { margin: 4px 0 14px; max-width: 30ch; font-family: var(--font-r); font-size: clamp(1.125rem, .75rem + .7vw, 1.5rem); line-height: 1.14; letter-spacing: -.01em; color: var(--ink); }
+.js .arch-q__ans {
+  max-height: 0; margin-block: 0; overflow: hidden; opacity: 0; transform: translateY(.5em);
+  transition: max-height .45s var(--ease), margin .45s var(--ease), opacity .25s, transform .45s var(--ease);
+}
+.js .arch.is-open .arch-q[aria-selected="true"] + .arch-q__ans {
+  max-height: 6em; margin-block: 6px 16px; opacity: 1; transform: none;
+  transition: max-height .55s var(--ease), margin .55s var(--ease), opacity .4s .15s, transform .55s var(--ease) .1s;
+}
+/* Úvod (15. 12. 2026): odpoveď pod otázkou ako menu – text v Archive, zarovnaný s textom otázky; výška podľa textu (jednoriadková
+   odpoveď nemá pod sebou prázdny riadok). Medzery medzi otázkami nesie otázka (zbalená odpoveď nemá žiadnu). */
+.arch:not(.arch--b) .arch-qs { row-gap: 0; }
+.arch:not(.arch--b) .arch-q:not(:first-child) { margin-top: 12px; }
+.arch:not(.arch--b) .arch-q__ans { max-width: 40ch; margin: 10px 0 6px; padding-left: 9px; font: 400 var(--fs-body)/1.45 var(--font-t); letter-spacing: 0; }
+.js .arch:not(.arch--b) .arch-q__ans { min-height: 0; margin-block: 0; transition: max-height .45s var(--ease), min-height .45s var(--ease), margin .45s var(--ease), opacity .25s, transform .45s var(--ease); }
+.js .arch:not(.arch--b).is-open .arch-q[aria-selected="true"] + .arch-q__ans {
+  margin-block: 10px 6px;
+  transition: max-height .55s var(--ease), min-height .55s var(--ease), margin .55s var(--ease), opacity .4s .15s, transform .55s var(--ease) .1s;
+}
+.arch--b .arch-more { padding-top: 0; }
+
+/* javisko: fotka k téme cez celú šírku, pod ňou vizualizácia. Pomer riadkov má každá téma vlastný (--r1 / --r2).
+   Vizualizácie sú kontajnery (container-type: size) a mierajú sa podľa svojej plochy. */
+.arch--b .arch-panels { position: relative; min-height: 0; }
+.arch--b .arch-a {
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, var(--r1, 1fr)) minmax(0, var(--r2, 1fr));
+  grid-template-areas: "photo" "viz"; row-gap: clamp(20px, 3.4vh, 40px); min-height: 0;
+}
+.arch--b #arch-a1 { --r1: 3fr; --r2: 2fr; }
+.arch--b #arch-a2 { --r1: 3fr; --r2: 2fr; }
+.arch--b #arch-a3 { --r1: 1fr; --r2: clamp(84px, 13vh, 118px); }   /* malé vzorky, fotka skoro celá plocha */
+.arch--b #arch-a4 { --r1: 3fr; --r2: 2fr; }
+.arch--b .arch-a__photo { grid-area: photo; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; margin: 0; }
+.arch--b .arch-a__photo img { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; }
+.arch-a__photo img { display: block; width: 100%; height: auto; aspect-ratio: 520 / 292; object-fit: cover; background: #d4d4d0; }
+.arch-a__photo figcaption { margin-top: 6px; font: 500 var(--fs-note)/1.3 var(--font-t); color: var(--ink-2); }
+.arch--b .arch-viz { grid-area: viz; height: auto; min-height: 0; container-type: size; }
+/* kresba s pevným pomerom (--ar): čo najväčšia, čo sa do plochy zmestí, dole vľavo */
+.arch-fig { position: relative; width: min(100cqw, 100cqh * var(--ar)); aspect-ratio: var(--ar); }
+.arch-fig svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* 01 · rok: valčeky majú šírku svojej číslice (js), výška = plocha */
+.arch--b .arch-viz--year { display: flex; align-items: flex-end; }
+.arch--b .arch-year { font-size: min(36cqw, 100cqh); letter-spacing: 0; }
+.arch-year .odo { text-align: center; }
+
+/* 02 · pohľad na budovu: strecha ako krajina, rebrá fasády, mesto za ňou, Vltava pred ňou */
+.arch--b .arch-viz--shape { display: flex; align-items: flex-end; }
+.arch-viz--shape path { fill: none; }
+.arch--b .arch-shape__city { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 5; }
+.arch--b .arch-shape__mass { fill: var(--paper); stroke: none; }
+.arch--b .arch-shape__fins { stroke: var(--ink); stroke-width: .7; opacity: .45; }
+.arch--b .arch-shape__under { stroke: var(--ink); stroke-width: 1; }
+.arch--b .arch-shape__roof { stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: miter; }
+.arch--b .arch-shape__ground { stroke: var(--ink); stroke-width: 1; }
+.arch--b .arch-shape__river { stroke: var(--blue); stroke-width: 1.6; }
+.arch--b .arch-shape__tag { font-size: clamp(.9375rem, 5.5cqh, 1.5rem); transform: translate(-50%, -50%); }
+
+/* 03 · materiály: malé vzorky, šrafy ako na výkrese (SVG vzory) */
+.arch--b .arch-mats { height: auto; grid-template-columns: repeat(3, minmax(0, 180px)); grid-template-rows: minmax(0, 1fr); gap: clamp(12px, 3cqw, 32px); }
+.arch--b .arch-mats li { grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0; }
+.arch--b .arch-mat { height: auto; min-height: 0; margin-bottom: 8px; border-width: 1px; }
+.arch--b .arch-mats b { font-size: clamp(.9375rem, 2.4cqw, 1.25rem); }
+.arch--b .arch-mats small { font-size: var(--fs-note); }
+.arch--b .arch-mat--wood { background: #ebebeb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='84'%3E%3Cg fill='none' stroke='%23111' stroke-width='.8'%3E%3Cpath d='M0 3.5 L4 3.7 L8 3.9 L12 4.0 L16 4.2 L20 4.3 L24 4.5 L28 4.6 L32 4.6 L36 4.7 L40 4.7 L44 4.7 L48 4.6 L52 4.6 L56 4.5 L60 4.3 L64 4.2 L68 4.0 L72 3.8 L76 3.6 L80 3.4 L84 3.2 L88 3.0 L92 2.8 L96 2.6 L100 2.5 L104 2.4 L108 2.3 L112 2.2 L116 2.2 L120 2.2 L124 2.3 L128 2.3 L132 2.4 L136 2.5 L140 2.6 L144 2.8 L148 3.0 L152 3.1 L156 3.3 L160 3.5 M0 11.4 L4 11.5 L8 11.6 L12 11.7 L16 11.7 L20 11.7 L24 11.7 L28 11.6 L32 11.5 L36 11.4 L40 11.2 L44 11.1 L48 10.9 L52 10.7 L56 10.5 L60 10.3 L64 10.1 L68 9.9 L72 9.6 L76 9.3 L80 8.9 L84 8.5 L88 8.1 L92 7.8 L96 7.6 L100 7.5 L104 7.6 L108 7.9 L112 8.2 L116 8.7 L120 9.1 L124 9.5 L128 9.8 L132 10.1 L136 10.4 L140 10.6 L144 10.8 L148 11.0 L152 11.2 L156 11.3 L160 11.4 M0 18.7 L4 18.6 L8 18.5 L12 18.4 L16 18.3 L20 18.1 L24 18.0 L28 17.8 L32 17.6 L36 17.4 L40 17.2 L44 17.0 L48 16.9 L52 16.7 L56 16.5 L60 16.4 L64 16.2 L68 15.9 L72 15.5 L76 14.9 L80 14.1 L84 13.2 L88 12.3 L92 11.5 L96 10.9 L100 10.8 L104 11.3 L108 12.1 L112 13.2 L116 14.4 L120 15.6 L124 16.5 L128 17.3 L132 17.8 L136 18.2 L140 18.4 L144 18.6 L148 18.6 L152 18.7 L156 18.7 L160 18.7 M0 25.0 L4 24.8 L8 24.7 L12 24.5 L16 24.3 L20 24.1 L24 23.9 L28 23.8 L32 23.6 L36 23.5 L40 23.4 L44 23.4 L48 23.3 L52 23.3 L56 23.4 L60 23.5 L64 23.7 L68 24.0 L72 24.5 L76 25.2 L80 26.2 L84 27.3 L88 28.5 L92 29.7 L96 30.5 L100 30.9 L104 30.9 L108 30.4 L112 29.6 L116 28.7 L120 27.8 L124 27.1 L128 26.5 L132 26.2 L136 25.9 L140 25.7 L144 25.6 L148 25.5 L152 25.3 L156 25.2 L160 25.0 M0 31.0 L4 30.8 L8 30.7 L12 30.5 L16 30.4 L20 30.4 L24 30.3 L28 30.3 L32 30.3 L36 30.4 L40 30.4 L44 30.5 L48 30.6 L52 30.8 L56 31.0 L60 31.1 L64 31.4 L68 31.6 L72 31.9 L76 32.3 L80 32.7 L84 33.1 L88 33.6 L92 34.0 L96 34.3 L100 34.4 L104 34.4 L108 34.2 L112 33.9 L116 33.6 L120 33.2 L124 32.9 L128 32.6 L132 32.4 L136 32.1 L140 31.9 L144 31.7 L148 31.5 L152 31.3 L156 31.1 L160 31.0 M0 37.3 L4 37.3 L8 37.3 L12 37.3 L16 37.4 L20 37.5 L24 37.6 L28 37.7 L32 37.9 L36 38.1 L40 38.2 L44 38.4 L48 38.6 L52 38.8 L56 39.0 L60 39.2 L64 39.3 L68 39.4 L72 39.6 L76 39.7 L80 39.7 L84 39.8 L88 39.8 L92 39.8 L96 39.8 L100 39.7 L104 39.5 L108 39.4 L112 39.2 L116 39.0 L120 38.8 L124 38.6 L128 38.4 L132 38.2 L136 38.0 L140 37.9 L144 37.7 L148 37.6 L152 37.5 L156 37.4 L160 37.3 M0 44.6 L4 44.7 L8 44.8 L12 45.0 L16 45.1 L20 45.3 L24 45.4 L28 45.6 L32 45.8 L36 45.9 L40 46.1 L44 46.3 L48 46.4 L52 46.5 L56 46.6 L60 46.7 L64 46.7 L68 46.7 L72 46.6 L76 46.5 L80 46.4 L84 46.3 L88 46.1 L92 46.0 L96 45.8 L100 45.6 L104 45.4 L108 45.2 L112 45.1 L116 44.9 L120 44.7 L124 44.6 L128 44.5 L132 44.4 L136 44.3 L140 44.3 L144 44.3 L148 44.3 L152 44.4 L156 44.5 L160 44.6 M0 52.4 L4 52.5 L8 52.6 L12 52.5 L16 52.4 L20 52.3 L24 52.1 L28 51.9 L32 51.9 L36 51.9 L40 52.1 L44 52.3 L48 52.5 L52 52.8 L56 52.9 L60 53.0 L64 53.0 L68 52.9 L72 52.8 L76 52.6 L80 52.5 L84 52.3 L88 52.1 L92 51.9 L96 51.8 L100 51.6 L104 51.5 L108 51.4 L112 51.4 L116 51.3 L120 51.3 L124 51.3 L128 51.4 L132 51.4 L136 51.5 L140 51.7 L144 51.8 L148 52.0 L152 52.1 L156 52.3 L160 52.4 M0 60.1 L4 59.9 L8 59.5 L12 58.9 L16 58.0 L20 57.0 L24 56.0 L28 55.1 L32 54.5 L36 54.4 L40 54.7 L44 55.4 L48 56.2 L52 57.0 L56 57.7 L60 58.2 L64 58.5 L68 58.6 L72 58.7 L76 58.6 L80 58.5 L84 58.4 L88 58.4 L92 58.3 L96 58.3 L100 58.3 L104 58.3 L108 58.4 L112 58.5 L116 58.6 L120 58.8 L124 58.9 L128 59.1 L132 59.3 L136 59.5 L140 59.7 L144 59.8 L148 60.0 L152 60.1 L156 60.2 L160 60.1 M0 68.0 L4 68.2 L8 68.6 L12 69.2 L16 69.9 L20 70.8 L24 71.6 L28 72.3 L32 72.5 L36 72.4 L40 71.7 L44 70.7 L48 69.5 L52 68.4 L56 67.4 L60 66.6 L64 66.0 L68 65.7 L72 65.5 L76 65.4 L80 65.4 L84 65.4 L88 65.5 L92 65.6 L96 65.7 L100 65.9 L104 66.1 L108 66.2 L112 66.4 L116 66.6 L120 66.8 L124 67.0 L128 67.1 L132 67.3 L136 67.4 L140 67.5 L144 67.6 L148 67.7 L152 67.8 L156 67.9 L160 68.0 M0 74.1 L4 74.0 L8 74.0 L12 74.0 L16 74.1 L20 74.2 L24 74.3 L28 74.4 L32 74.4 L36 74.3 L40 74.0 L44 73.7 L48 73.4 L52 73.1 L56 72.9 L60 72.7 L64 72.6 L68 72.7 L72 72.7 L76 72.9 L80 73.0 L84 73.2 L88 73.4 L92 73.6 L96 73.7 L100 73.9 L104 74.1 L108 74.2 L112 74.4 L116 74.5 L120 74.6 L124 74.7 L128 74.7 L132 74.7 L136 74.7 L140 74.6 L144 74.5 L148 74.4 L152 74.3 L156 74.2 L160 74.1 M0 80.0 L4 79.8 L8 79.7 L12 79.6 L16 79.5 L20 79.5 L24 79.4 L28 79.4 L32 79.5 L36 79.5 L40 79.6 L44 79.7 L48 79.8 L52 79.9 L56 80.0 L60 80.2 L64 80.3 L68 80.5 L72 80.7 L76 80.9 L80 81.0 L84 81.2 L88 81.4 L92 81.5 L96 81.6 L100 81.6 L104 81.7 L108 81.7 L112 81.7 L116 81.6 L120 81.6 L124 81.5 L128 81.3 L132 81.2 L136 81.0 L140 80.9 L144 80.7 L148 80.5 L152 80.3 L156 80.1 L160 80.0'/%3E%3Cellipse cx='100' cy='21' rx='9' ry='3.4'/%3E%3Cellipse cx='100' cy='21' rx='3.5' ry='1.2'/%3E%3Cellipse cx='34' cy='63' rx='9' ry='3.4'/%3E%3Cellipse cx='34' cy='63' rx='3.5' ry='1.2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 160px 84px; }   /* letokruhy so sukmi, generované (vlny + odklon okolo sukov) */
+.arch--b .arch-mat--stone { background: #ebebeb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='48'%3E%3Cg fill='none' stroke='%23111' stroke-width='.9'%3E%3Cpath d='M0 16L10 15 22 17 35 15.5 50 16.6 66 15 80 16.8 95 15.3 108 16.9 120 16M0 32L12 31 24 33.2 38 31.4 52 32.8 64 31 79 33 93 31.2 106 32.7 120 32M0 .6L14 -.4 27 1.2 41 -.2 55 1 70 -.3 84 1.1 99 -.2 112 1 120 .6M40 0.6V16M95 15.3V32M15 31V48M70 31V48M60 0V16'/%3E%3C/g%3E%3Cg fill='%23111'%3E%3Ccircle cx='8' cy='7' r='.8'/%3E%3Ccircle cx='27' cy='10' r='.6'/%3E%3Ccircle cx='50' cy='6' r='.7'/%3E%3Ccircle cx='76' cy='9' r='.8'/%3E%3Ccircle cx='104' cy='5' r='.6'/%3E%3Ccircle cx='20' cy='23' r='.7'/%3E%3Ccircle cx='46' cy='26' r='.8'/%3E%3Ccircle cx='68' cy='22' r='.6'/%3E%3Ccircle cx='86' cy='27' r='.7'/%3E%3Ccircle cx='112' cy='23' r='.8'/%3E%3Ccircle cx='5' cy='41' r='.6'/%3E%3Ccircle cx='34' cy='38' r='.8'/%3E%3Ccircle cx='57' cy='43' r='.7'/%3E%3Ccircle cx='88' cy='39' r='.6'/%3E%3Ccircle cx='110' cy='42' r='.8'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 120px 48px; }
+.arch--b .arch-mat--glass { background: #ebebeb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cg stroke='%2300b2ff' stroke-width='1.1'%3E%3Cpath d='M6 22L18 10M10 26L22 14M14 30L26 18M26 42L38 30M-14 42L-2 30M26 2L38 -10'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 40px 40px; }
+
+/* 04 · schody: každý schod sa zaleje modrou ako tlačidlo pri hoveri, 2 s ostane, potom sa stiahne; vlny sa prelínajú */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .arch--b .arch-q { clip-path: inset(0 100% 0 0); }   /* menu vyrastie zľava */
+  .js .arch--b.is-open .arch-q { clip-path: inset(0 -100px 0 -100px); }
+  .js .arch--b .arch-a .arch-a__photo { opacity: 0; transition: opacity .5s; }
+  .js .arch--b .arch-a.is-play .arch-a__photo { opacity: 1; }
+  /* 02 · spodná hrana strechy sa kreslí s ňou, rebrá vyrastú po nej */
+  .js .arch--b .arch-a .arch-shape__under { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s cubic-bezier(.65, 0, .35, 1) .3s; }
+  .js .arch--b .arch-a .arch-shape__fins { opacity: 0; transition: opacity .8s .9s; }
+  .js .arch--b.is-open .arch-a.is-play .arch-shape__under { stroke-dashoffset: 0; }
+  .js .arch--b.is-open .arch-a.is-play .arch-shape__fins { opacity: .45; }
+  /* 04 · vlna modrej: 0,5 s nábeh, 2 s plný, 0,5 s späť; schody idú po 0,32 s, takže sa prekrývajú */
+}
+@keyframes arch-fill { 0% { transform: scaleY(0); } 11% { transform: scaleY(1); } 57% { transform: scaleY(1); transform-origin: top; } 68%, 100% { transform: scaleY(0); transform-origin: top; } }
+@media (prefers-reduced-motion: reduce) {
+  .arch--b { height: auto; }
+  .arch-b__frame { position: relative; top: auto; }
+  .arch-walk__steps i:last-child::before { transform: none; }
+}
+@media (max-width: 760px) {
+  .arch--b { height: auto; }
+  .arch-b__frame { position: relative; top: auto; height: auto; display: flex; flex-direction: column; padding: var(--sec) var(--gutter); }
+  .arch-b__side { display: contents; }   /* poradie: nadpis, otázky, odpoveď, odkaz */
+  .arch--b .arch-panels { order: 3; }
+  .arch--b .arch-more { order: 4; }
+  .arch--b .arch-qs { align-self: flex-start; margin: 24px 0 32px; }
+  .arch--b .arch-q { font-size: 1.375rem; }
+  .arch--b .arch-a { grid-template-rows: auto 200px; }
+  .arch--b .arch-a__photo img { height: auto; aspect-ratio: 520 / 292; }
+  .arch--b #arch-a3 { grid-template-rows: auto 110px; }
+  .arch--b .arch-more { margin-top: 24px; }
+}
+
+/* ---------- Typografická scéna na papieri (Dům pro všechny; Město odstránené 10. 12. 2026) ----------
+   Text vľavo, veľké písmo vpravo; páska pri pravej hrane stránky. */
+.scene--type { min-height: var(--scene-h); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding-block: clamp(64px, 10vh, 128px); }
+.type-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 112px); align-items: end; }
+.type-grid h2 { max-width: 11ch; margin-bottom: 24px; }
+
+
+/* Dům pro všechny: prvá veta perexu vo veľkom písme, riadok po riadku oddelený linkami; druhá veta na páske */
+.daily__list { margin: 0; border-bottom: 1px solid var(--line); font-family: var(--font-r); font-size: clamp(2.5rem, .8rem + 4.8vw, 5.75rem); line-height: 1; letter-spacing: -.025em; color: var(--black); }
+.daily__list > span { display: block; padding: .14em 0 .06em; border-top: 1px solid var(--line); }
+.daily__free { grid-column: 2; justify-self: end; margin: 0 calc(var(--edge) - var(--gutter)) 0 0; font-size: var(--fs-mark); }
+
+/* ---------- Čierne panely na výšku okna (Hudba, Jak být u toho) ---------- */
+.scene--panel { padding-block: var(--edge); }
+.panel { margin-inline: var(--edge); padding-block: clamp(56px, 6vw, 104px); }
+.panel .wrap { padding-inline: calc(var(--gutter) - var(--edge)); }
+.panel h2 { color: var(--on-black); }
+.panel .perex { color: var(--ink); }
+.scene--panel .panel { min-height: calc(var(--scene-h) - var(--edge) * 2); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }   /* minmax: obsah s max-content šírkou inak roztiahne stĺpec */
+/* Od okraja po okraj (Hudba): čierny pás cez celú šírku a výšku okna, nadväzuje priamo na fotku Architektúry */
+.scene--panel.scene--bleed { padding-block: 0; }
+.scene--bleed .panel { margin-inline: 0; }
+.scene--bleed .panel .wrap { padding-inline: var(--gutter); }
+.scene--panel.scene--bleed .panel { min-height: var(--scene-h); }
+
+/* Hudba: text vľavo, tri veľké čísla vpravo */
+
+
+/* Jak být u toho: nadpis vľavo, text s výzvou vpravo (ukážka darov je od 10. 12. 2026 v hero) */
+/* Hudba (10. 12. 2026): bez nadpisov, na stred, prichytená. Sekcia je --len × výška okna, panel stojí (sticky) a sála sa počas
+   scrollu pomaly zapĺňa (js/uvod-sal.js). Hore veľké 1 800, pod ním schéma sálu cez celú šírku; na mieste pódia odkaz
+   Více o sálech vo vzhľade .link (polohu pódia píše JS do --sx/--sy/--sw/--sh), v dolných rohoch (fan sedadiel ich nechá voľné) popisok a 6 500. */
+.scene--hall { height: calc(var(--len, 4.4) * var(--scene-h)); background: var(--black); }
+.scene--hall .panel { position: sticky; top: var(--pin); height: calc(100svh - var(--pin)); display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding-block: clamp(40px, 9vh, 104px); }
+.hallscene { display: grid; justify-items: center; gap: clamp(8px, 2vh, 24px); text-align: center; }
+.hallscene__num { font-family: var(--font-r); font-weight: 400; line-height: .88; letter-spacing: -.03em; color: var(--blue); }
+.hallscene__label { font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); }
+.hallscene__main { display: grid; justify-items: center; gap: 8px; margin: 0; }
+.hallscene__main .hallscene__num { font-size: clamp(4.5rem, 1rem + 8vw, 9.5rem); margin-bottom: -.2em; }   /* popisok tesne pod číslicami (riadok čísla má pod nimi voľno) */
+.scene--hall .hallscene__main .hallscene__num { transition: color .5s var(--ease); }
+.is-crowd .hallscene__main .hallscene__num { color: #ecebe4; }   /* 2. fáza naopak ako 1.: biele číslo aj miesta, modré čelo vlny (js/uvod-sal.js) */
+/* 15. 12. 2026: pôdorys podľa vizualizácie (hranaté terasy), na stred okna; pod ním päta s popiskom o akustike.
+   Druhá fáza (.is-two, desktop s pohybom): číslo dorastie na 6 500, popisok sa vymení a plátno .hall__canvas cez celý panel (jedna mriežka so sálou)
+   sa zaplní ďalšími miestami. 6 500 v päte je potom zbytočné (je v hlavnom čísle). */
+.hall { position: relative; width: min(100%, 1320px, (100svh - var(--hdr) - 420px) * 2.6); }   /* výška schémy = okno − hlavička − 420 px (číslo, päta, medzery) */
+.hall__box { display: block; width: 100%; aspect-ratio: 2.6 / 1; }
+.hall__stage { position: absolute; left: calc(var(--sx, 45%) + var(--sw, 10%) / 2); top: calc(var(--sy, 30%) + var(--sh, 10%) / 2); transform: translate(-50%, -50%); white-space: nowrap; }   /* bežný .link (ako „Více o architektuře“), v strede pódia */
+.hall__stage svg { position: absolute; left: calc(100% + 12px); top: calc(50% - 10px); }   /* šípka mimo toku: na stred pódia ide text, nie text so šípkou */
+.hall__canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scene--hall .hallscene { position: relative; z-index: 1; }
+.hallscene__foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; width: min(100%, 1320px, (100svh - var(--hdr) - 420px) * 2.6); }
+.hallscene__side { display: grid; gap: 6px; margin: 0; text-align: left; justify-items: start; }
+.hallscene__side--l { max-width: 32ch; font-size: var(--fs-small); line-height: 1.45; color: var(--ink-2); }
+.hallscene__side--r { text-align: right; justify-items: end; }
+.hallscene__side .hallscene__num { font-size: clamp(2.25rem, 1rem + 2.8vw, 4rem); }
+.is-two .hallscene__foot { justify-content: center; }
+.is-two .hallscene__side--l { text-align: center; }
+.is-two .hallscene__side--r { display: none; }
+/* popisok hlavného čísla: dva na jednom mieste, vymenia sa maskou (odchádzajúci hore, prichádzajúci zdola) */
+.hallscene__main .hallscene__label { display: grid; }
+.hallscene__lab { grid-area: 1 / 1; overflow: hidden; padding-bottom: .12em; }
+.hallscene__lab > span { display: block; transform: translateY(110%); transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
+.hallscene__lab.is-on > span { transform: none; transition-delay: .15s; }
+.hallscene__lab:not(.is-on):has(~ .is-on) > span, .is-on ~ .hallscene__lab:not(.is-on) > span { transform: translateY(-110%); }
+@media (prefers-reduced-motion: reduce) { .hallscene__lab > span { transition: none; } }
+@media (max-width: 760px) {
+  .hall { display: grid; width: 100%; }
+  .hall__box { aspect-ratio: 2 / 1; }
+  .hall__stage { position: static; transform: none; justify-self: center; margin-top: 12px; }
+  .hall__stage svg { position: static; }
+  .hallscene__foot { width: 100%; }
+}
+/* 15. 12. 2026: ako hero – po dobehnutí sály panel ešte stojí jednu výšku okna (--hold) a Dům pro všechny ho zdola prekryje
+   (záporný okraj, papier, vyššie z-index). Priebeh sály v js/uvod-sal.js odráta --hold, takže dobehne skôr, než sekcia príde. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene--hall { --hold: 1; height: calc((var(--len, 4.4) + var(--hold)) * var(--scene-h)); }
+  .scene--hall + .scene { margin-top: calc(-1 * var(--scene-h)); position: relative; z-index: 2; background: var(--paper); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene--hall { height: auto; }
+  .scene--hall .panel { position: relative; height: auto; min-height: var(--scene-h); }
+}
+}
+.scene--panel .panel:has(.together) { row-gap: clamp(40px, 6vh, 72px); }
+/* Jak být u toho 3.0 (10. 12. 2026): nadpis vľavo, vpravo rýchly dar a odkaz na Partnerství */
+.together { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vh, 72px) clamp(40px, 6vw, 112px); align-items: center; }
+.together:has(.together__act) { grid-template-columns: minmax(0, auto) minmax(0, max(600px, 41.7vw)); justify-content: center; align-items: center; }   /* 16. 12. 2026: celý obsah (nadpis aj dar) na stred okna, nie od ľavého okraja */   /* s rýchlym darom: nadpis vľavo, dar vpravo; dar širší (16. 12. 2026), aby čip Jiná s poľom neskočil na ďalší riadok */
+.together__head h2 { max-width: 16ch; }
+/* rýchly dar: od 16. 12. 2026 rovnaké voľby ako formulár na Podpořte (.gift__*, nižšie), bez súčtu; vľavo len nadpis (10. 12. 2026) */
+.together:has(.together__act) .together__head h2 { max-width: 14ch; font-size: clamp(2rem, 1rem + 2.4vw, 3.5rem); }
+.together__act { display: grid; gap: 28px; max-width: 600px; }
+/* ---------- Voľby daru (frekvencia, suma) ----------
+   Z Podpořte (formulár #dar), od 16. 12. 2026 zdieľané pre všetky stránky: rovnaké čipy má rýchly dar na úvode a na konci Příběhu (.give).
+   Skript: [data-donate] v js/papir.js (Jiná sa píše priamo do čipu; s [data-go] len voľba a prechod na Podpořte). */
+.gift__set { margin: 0; padding: 0; border: 0; min-width: 0; }
+.gift__set legend { margin-bottom: 12px; padding: 0; font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); }
+.gift__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gift__chip { position: relative; cursor: pointer; }
+.gift__chip[hidden] { display: none; }
+.gift__chip:not(.gift__type) > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* čip bez obrysu (15. 12. 2026): na čiernom pozadí len písmo; pri hoveri vyrastie zľava modrá linka a písmo zmodrie,
+   po kliku sa čip zaplní modrou zdola. Rinter nemá dotiahy, preto viac paddingu hore a menej dole (písmo opticky na stred). */
+.gift__chip:not(.gift__type) > span {
+  display: block; padding: .4em .62em .26em; color: var(--ink);
+  font-family: var(--font-r); font-size: clamp(1.25rem, 1rem + .6vw, 1.625rem); line-height: 1; letter-spacing: -.01em;
+  background: linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 0 no-repeat, linear-gradient(var(--blue), var(--blue)) 0 100% / 0 2px no-repeat;
+  transition: background-size .45s var(--ease), color .2s;
+}
+.gift__chip:not(.gift__type):hover > span { background-size: 100% 0, 100% 2px; color: var(--blue); }
+.gift__chip > input:checked + span, .gift__chip:not(.gift__type):hover > input:checked + span { background-size: 100% 100%, 100% 2px; color: var(--black); }
+.gift__chip > input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; }
+/* Jiná: suma sa píše priamo do čipu (pole na mieste čipu, vybraný stav) */
+.gift__type { display: flex; align-items: baseline; gap: .3em; padding: .4em .62em .26em; background: var(--blue); color: var(--black); cursor: text;
+  font-family: var(--font-r); font-size: clamp(1.25rem, 1rem + .6vw, 1.625rem); line-height: 1; letter-spacing: -.01em; }
+.gift__type input { height: auto; line-height: 1; appearance: none; border-radius: 0; field-sizing: content; min-width: 3ch; max-width: 10ch; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; caret-color: var(--black); outline: none; }
+.gift__type input::placeholder { color: rgba(17, 17, 17, .45); opacity: 1; }
+.gift__type:has(input[aria-invalid="true"]) { outline: 2px solid #ff8a80; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .gift__chip:not(.gift__type) > span, .gift__type { font-size: 1.25rem; }
+}
+/* rýchly dar (.give, úvod a Příběh): rovnaké voľby ako na Podpořte, výzva pod nimi */
+.give { display: grid; gap: 24px; margin: 0; }
+.give .gift__sum { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.give .cta { --cta-fill: var(--blue); --cta-on: var(--black); --cta-line: var(--ink); color: var(--ink); }
+.give .msg { margin: 0; color: var(--ink); }
+.give .msg:empty { display: none; }
+.give .msg.err { color: #ff8a80; font-weight: 600; }
+.together__act .cta { font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); gap: 14px; }
+.quick__partner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; padding-top: 18px; border-top: 1px solid var(--hair); }
+.quick__for { margin: 0; font: 500 .8125rem/1.3 var(--font-t); color: var(--ink-2); }
+/* veľký monitor (16. 12. 2026): nad 1440 px sa sekcia s darom (úvod, Příběh) zväčšuje so šírkou okna rovnakým pomerom –
+   každá veľkosť je max(hodnota pri 1440 px, tá istá hodnota vo vw), takže do 1440 px sa nič nemení */
+.together:has(.together__act) .together__head h2 { font-size: max(clamp(2rem, 1rem + 2.4vw, 3.5rem), 3.89vw); }
+.together__act { gap: max(28px, 1.95vw); max-width: max(600px, 41.7vw); }
+.together .give { gap: max(24px, 1.67vw); }
+.together .gift__set legend { margin-bottom: max(12px, .83vw); font-size: max(var(--fs-small), 1.04vw); }
+.together .gift__chips { gap: max(8px, .56vw); }
+.together .gift__chip:not(.gift__type) > span, .together .gift__type { font-size: max(clamp(1.25rem, 1rem + .6vw, 1.625rem), 1.7vw); }
+.together__act .cta { font-size: max(clamp(1.125rem, 1rem + .4vw, 1.375rem), 1.53vw); gap: max(14px, .97vw); }
+.together .quick__partner { padding-top: max(18px, 1.25vw); }
+.together .quick__for { font-size: max(.8125rem, .9vw); }
+
+/* ---------- Bez prichytenia: reduced-motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .scene--photo { height: auto; }
+  .scene__frame { position: relative; top: auto; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .type-grid, .together, .together:has(.together__act) { grid-template-columns: minmax(0, 1fr); }
+
+  .daily__free { grid-column: 1; }
+}
+
+/* ---------- Mobil: scény pod sebou, panel pod fotkou ---------- */
+@media (max-width: 760px) {
+  .scene--photo { height: auto; }
+  .scene__frame { position: relative; top: auto; height: auto; padding: 0; }
+  .scene__media { height: auto; aspect-ratio: 4 / 5; }
+  .scene__card, .scene__card--r { position: relative; left: auto; right: auto; bottom: auto; width: auto; margin: -56px var(--edge) 0; padding: 24px calc(var(--gutter) - var(--edge)) 8px; }
+  .scene--type { min-height: 0; padding-block: var(--sec); }
+  .daily__list { font-size: clamp(2rem, 11vw, 2.75rem); }
+  .daily__free { justify-self: start; margin: 0; font-size: 1.375rem; }
+  .scene--panel .panel { min-height: 0; }
+}
+
+/* Číslo pre masku Architektúry (prechod --w medzi 0 a 1) */
+@property --w { syntax: "<number>"; inherits: true; initial-value: 1; }
+
+/* Architektura po časovej osi (15. 12. 2026): najprv sa obsah prichytenej osi schová maskou zdola nahor (js/papir.js, HIDE),
+   až potom Architektura vyjde zdola v bežnom toku. Predtým (10. 12.) vychádzala ponad os už počas schovávania (záporný okraj). */
+
+/* ---------- Úvod 3.0 – pohyb scén (fáza 2, 8. 12. 2026) ----------
+   Premenné --in, --p, --t a triedu .is-on píše js/uvod-sceny.js. Všetko len bez prefers-reduced-motion;
+   s ním ostáva konečný stav (fotky odkryté, pásky plné, čísla hotové). */
+.daily__list > span > span { display: block; }
+
+/* Dům pro všechny: fotka k riadku na hover (10. 12. 2026). Len myš; riadok dostane pásku (čierny pás zdola, modrý text),
+   fotka ide za kurzorom (js/papir.js, position: fixed) a vymení sa maskou zdola nahor. Na dotykových zariadeniach nič. */
+.daily__ph { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .daily__ph { display: block; position: fixed; left: 0; top: 0; z-index: 30; width: clamp(240px, 21vw, 340px); aspect-ratio: 16 / 10; pointer-events: none; visibility: hidden; }
+  .daily__ph.is-on { visibility: visible; }
+  .daily__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transition: clip-path .55s cubic-bezier(.65, 0, .35, 1); }
+  .daily__ph img.is-on { clip-path: inset(0); z-index: 1; }
+  .daily__list > span[data-ph] > span {
+    width: fit-content; margin-inline: -.08em; padding-inline: .08em;
+    background: linear-gradient(var(--black), var(--black)) 0 100% / 100% 0 no-repeat;
+    transition: background-size .45s var(--ease), color .2s;
+  }
+  .daily__list > span.is-hover > span { background-size: 100% 100%; color: var(--blue); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hero: nočná vizualizácia sa po načítaní pomaly usadí (1.06 → 1) */
+  .js .hero-media { overflow: clip; }
+  .js .hero-media > img { transform: scale(1.06); transition: transform 3.2s var(--ease); }
+  .js.hero-in .hero-media > img { transform: none; }
+
+  /* Páska vyrastie z linky (jazyk tlačidiel): najprv sa nakreslí linka, z nej zdola vyrastie pás, potom sa zjaví text */
+  .js .grow:not(.is-on) { color: transparent; }
+  .js .grow {
+    position: relative;
+    background: linear-gradient(var(--strip-bg), var(--strip-bg)) 0 100% / 100% 0 no-repeat;
+    transition: background-size .5s cubic-bezier(.65, 0, .35, 1) calc(var(--gd, 0s) + .3s), color .25s calc(var(--gd, 0s) + .62s);
+  }
+  .js .grow::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--strip-bg);
+    transform: scaleX(0); transform-origin: left; transition: transform .42s var(--ease) var(--gd, 0s);
+  }
+  .js .grow--r::after { transform-origin: right; }   /* pásky pri pravej hrane rastú od nej */
+  .js .grow.is-on { background-size: 100% 100%; color: var(--strip-fg); }
+  .js .grow.is-on::after { transform: none; }
+
+  /* data-wipe="cover" (momentálne nepoužité, 10. 12. 2026 krátko Architektura): maska sa prehrá (--w 0 → 1), keď scéna pokryje okno
+     (.is-cover, js/uvod-sceny.js), za časovou osou vojde pod ňu (záporný okraj). Dĺžka 1,8 s = WIPE_MS v js/uvod-sceny.js. */
+  [data-wipe="cover"] { --w: 0; transition: --w 1.8s cubic-bezier(.45, 0, .25, 1); }
+  [data-wipe="cover"].is-cover { --w: 1; }
+  /* ostatné (fotka v Příběhu, čierny panel Jak být u toho) podľa scrollu: --w z --in */
+  [data-wipe]:not([data-wipe="cover"]) { --w: clamp(0, (var(--in, 1) - .48) / .5, 1); }
+  /* Architektura: diagonálne stĺpce z načítacej obrazovky ako maska – fotka sa podľa scrollu odkryje cez ich tvar
+     (stĺpce majú farbu papiera, takže pred odkrytím je na mieste fotky len papier), zároveň sa usadí (1.12 → 1),
+     potom vyrastú pásky materiálov (data-at). Maska kryje aj popisok © BIG (z-index nad ním). */
+  .js [data-wipe] > .panel { position: relative; }   /* Jak být u toho: stĺpce papiera ležia na čiernom paneli */
+  [data-wipe] > .panel > .wipe { inset: -2px; }   /* presah cez hranu panelu, inak by jej vyhladený okraj presvital */
+  .wipe { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; --wipe-c: var(--paper); }
+  [data-wipe].is-open .wipe { visibility: hidden; }   /* po odkrytí preč celá (js), aby na švoch nezostali vlasové linky */
+  /* stĺpce sa prekrývajú o 3 px na každú stranu a horné diely o 4 px cez uhlopriečku, diely odchádzajú o 8 px ďalej:
+     papier cez fotku a hlavne cez čierny panel by inak na švoch prepúšťal vlasové linky (10. 12. 2026 zväčšené z 1 a 1,5 px) */
+  .wipe__col {
+    --y0: calc((6 - var(--i)) / 6 * 100%); --y1: calc((5 - var(--i)) / 6 * 100%);
+    position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 100% / 6 - 3px); width: calc(100% / 6 + 6px); overflow: hidden;
+  }
+  /* --e: smoothstep z --c, rovnaký nábeh a dobeh ako cubic-bezier(.65, 0, .35, 1) načítacej obrazovky */
+  .wipe__part { position: absolute; inset: 0; --c: clamp(0, (var(--w) - var(--k) * .1) / .5, 1); --e: calc(var(--c) * var(--c) * (3 - 2 * var(--c))); }
+  .wipe__part::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 200%; background-image: var(--grad); will-change: transform; }
+  .wipe__part--top { --k: calc(5 - var(--i)); clip-path: polygon(0 0, 100% 0, 100% calc(var(--y1) + 4px), 0 calc(var(--y0) + 4px)); --grad: linear-gradient(to left, transparent 0 calc(50% - 2px), var(--wipe-c) calc(50% - 2px) 100%); }
+  .wipe__part--top::before { transform: translateX(calc(var(--e) * (-50% - 8px))); }
+  .wipe__part--bottom { --k: var(--i); clip-path: polygon(0 var(--y0), 100% var(--y1), 100% 100%, 0 100%); --grad: linear-gradient(to right, transparent 0 calc(50% - 2px), var(--wipe-c) calc(50% - 2px) 100%); }
+  .wipe__part--bottom::before { transform: translateX(calc(-50% + var(--e) * (50% + 8px))); }
+  .js [data-wipe] .scene__media > img { transform: scale(calc(1.12 - .12 * var(--w))); will-change: transform; }
+  .js [data-wipe]:not([data-wipe="cover"]) .scene__media > img { transform: scale(calc(1.12 - .12 * clamp(0, (var(--in, 1) - .48) / .52, 1))); }
+
+  /* Hudba: čísla sa ukážu, keď scéna dostane .is-on (1 800 potom ide so sedadlami, 5 a 6 500 dobehnú), popisky sa zjavia po nich */
+  .js .hallscene:not(.is-on) .hallscene__num { visibility: hidden; }
+  .js .hallscene .hallscene__label { opacity: 0; transition: opacity .6s .9s; }
+  .js .hallscene.is-on .hallscene__label { opacity: 1; }
+
+  /* Dům pro všechny: riadok po riadku – nakreslí sa linka, text sa odhalí maskou zdola */
+  .js .daily__list { border-bottom-color: transparent; position: relative; }
+  .js .daily__list::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease) .48s; }
+  .js .daily__list > span { position: relative; border-top-color: transparent; }
+  .js .daily__list > span::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease) calc(var(--k) * .12s); }
+  .js .daily__list > span > span { clip-path: inset(calc(100% + .3em) -.15em -.3em -.15em); transition: clip-path .7s cubic-bezier(.65, 0, .35, 1) calc(var(--k) * .12s + .15s), background-size .45s var(--ease), color .2s; }   /* posledné dve: páska na hover */
+  .js .daily__list.is-on::after, .js .daily__list.is-on > span::before { transform: none; }
+  .js .daily__list.is-on > span > span { clip-path: inset(-.3em -.15em -.3em -.15em); }
+}
+
+/* ---------- Newsletter: modrý panel na konci stránky (odsadený od okraja ako čierny panel), pole s linkou a veľká výzva ---------- */
+/* Časté otázky (15. 12. 2026, prerobené v ten istý deň): pás na otazky.html, samostatná sekcia ako newsletter (úvod, Příběh, Podpořte).
+   Od 16. 12. 2026 bez rámu a bez nadpisu: vľavo otázka veľkým písmom a pod ňou odpoveď (zarovnané doľava), vpravo dole výzva
+   „Časté otázky“ (na otazky.html), dole linka času. Otázky z otazky.html sa samy striedajú (js/papir.js, [data-faqband]): vyjdú maskou
+   zdola a pri ďalšej odídu hore; linka na spodku ukazuje čas (plní sa modrou, pri myši alebo fokuse stojí).
+   Jediný preklik je výzva .cta. Bez JS (.is-live chýba) otázky pod sebou. */
+.faq-band { --faq-t: 6s; }
+.faq-band__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px clamp(40px, 6vw, 112px); }
+.faq-band__list { grid-column: 1; grid-row: 1; }
+.faq-band__foot { grid-column: 2; grid-row: 1; align-self: end; }
+.faq-band__list { display: grid; gap: 40px; margin: 0; padding: 0; list-style: none; }
+.faq-band__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(16px, 1.8vw, 28px); align-content: start; }   /* odpoveď pod otázkou (16. 12. 2026, predtým vedľa) */
+.faq-band__q { margin: 0; max-width: 24ch; font-family: var(--font-r); font-size: clamp(2rem, 1rem + 3vw, 4.5rem); line-height: 1; letter-spacing: -.025em; color: var(--black); text-wrap: balance; }
+.faq-band__a { margin: 0; max-width: 60ch; font-size: var(--fs-body); line-height: 1.5; color: var(--ink-2); }
+.faq-band__m { display: block; overflow: hidden; padding: .12em .1em .08em; margin: -.12em -.1em -.08em; }
+.faq-band__m > span { display: block; }
+.faq-band__foot { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+/* čas otázky (16. 12. 2026, predtým štvorčeky poradia): tenká linka cez celú šírku na spodku pásu, za --faq-t sa celá naplní
+   modrou a pri ďalšej otázke ide znova; pri myši stojí, po kole zmizne */
+.faq-band__bar { display: none; grid-column: 1 / -1; grid-row: 2; height: 3px; margin-top: clamp(24px, 3vw, 48px); background: var(--hair); overflow: hidden; }
+.faq-band__bar::after { content: ""; display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; }
+.faq-band.is-run .faq-band__bar::after { animation: faq-fill var(--faq-t) linear both; }
+.faq-band.is-paused .faq-band__bar::after { animation-play-state: paused; }
+@keyframes faq-fill { from { transform: scaleX(0); } to { transform: none; } }
+/* striedanie: všetky otázky v jednej bunke mriežky (výška = najdlhšia, nič neskáče) */
+.faq-band.is-live .faq-band__list { gap: 0; }
+.faq-band.is-live .faq-band__item { grid-area: 1 / 1; align-self: end; }   /* 16. 12. 2026: otázka s odpoveďou pri spodku (na úrovni výzvy), voľné miesto pri kratšej odpovedi je nad ňou */
+.faq-band.is-live .faq-band__item:not([aria-current]) { pointer-events: none; }
+.faq-band.is-live .faq-band__bar { display: block; }
+.faq-band.is-live .faq-band__m > span { transform: translateY(calc(100% + .3em)); }
+.faq-band.is-live [aria-current] .faq-band__m > span { transform: none; transition: transform .8s cubic-bezier(.65, 0, .35, 1) .15s; }
+.faq-band.is-live [aria-current] .faq-band__a .faq-band__m > span { transition-delay: .3s; }
+.faq-band.is-live .is-past .faq-band__m > span { transform: translateY(calc(-100% - .3em)); transition: transform .6s cubic-bezier(.65, 0, .35, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .faq-band.is-live .faq-band__m > span { transition: none !important; }
+  .faq-band.is-live .is-past .faq-band__m > span { transform: translateY(calc(100% + .3em)); }
+}
+@media (max-width: 900px) {
+  .faq-band__in { grid-template-columns: minmax(0, 1fr); }
+  .faq-band__list, .faq-band__foot, .faq-band__bar { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 760px) {
+  .faq-band__q { font-size: clamp(1.75rem, 8vw, 2.25rem); }
+}
+
+.nl-sec { background: var(--blue); color: var(--black); margin: calc(var(--sec) * .45) var(--edge) var(--edge); padding-block: clamp(64px, 8vw, 120px); }
+.nl-sec .wrap { padding-inline: max(20px, calc(var(--gutter) - var(--edge))); }
+.nl-sec :focus-visible { outline-color: var(--black); }
+.nl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 64px; align-items: end; }
+.nl h2 { margin-bottom: 16px; color: var(--black); }
+.nl p { color: var(--black); }
+.row { display: flex; align-items: flex-end; gap: 24px; border-bottom: 1px solid var(--black); }
+.row:focus-within { outline: 2px solid var(--black); outline-offset: 6px; }
+.input { flex: 1; width: 0; min-width: 0; min-height: 52px; padding: 0 2px; background: transparent; border: 0; border-radius: 0; color: var(--black); font: 400 1.25rem var(--font-t); }
+.input::placeholder { color: rgba(17, 17, 17, .6); }
+.input:focus { outline: none; }
+.input[aria-invalid="true"] { box-shadow: inset 0 -3px 0 var(--black); }
+.row .cta { --cta-fill: var(--black); --cta-on: var(--blue); --cta-line: transparent; color: var(--black); }
+.msg { min-height: 1.5em; margin: 12px 0 0; font-size: var(--fs-small); }
+.msg.err { color: var(--err); }
+.nl-sec .msg.err { color: var(--black); font-weight: 600; }
+@media (max-width: 900px) {
+  .nl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .row { gap: 12px; }
+}
+
+/* ---------- Pätička: čierny list odsadený od okrajov, „Stavíme spolu“ ako modrý podpis pri pravej hrane ---------- */
+.ftr { margin: 0 var(--edge) var(--edge); padding-top: clamp(56px, 7vw, 104px); }
+.ftr .wrap { padding-inline: calc(var(--gutter) - var(--edge)); }
+.ftr-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.ftr h3 { margin-bottom: 16px; font: 600 var(--fs-note)/1.4 var(--font-t); color: var(--ink-2); letter-spacing: 0; }
+.ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; justify-items: start; }
+.ftr li a { overflow-wrap: anywhere; text-decoration: none; background-size: 0% 100%; background-position: 0 0; }
+.ftr li a:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--strip-fg); }
+.ftr-legal { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 56px; padding-block: 20px; border-top: 1px solid var(--hair); font-size: var(--fs-note); color: var(--ink-2); }
+.ftr-legal a { color: var(--ink); overflow-wrap: anywhere; }
+.ftr-word {
+  margin: 0; padding: clamp(24px, 4vw, 56px) 0 clamp(12px, 1.6vw, 20px); max-width: none; text-align: right;
+  font-family: var(--font-r); font-size: clamp(3rem, 1rem + 6vw, 6rem); line-height: .9; letter-spacing: -.03em; color: var(--blue); white-space: nowrap;
+}
+@media (max-width: 900px) { .ftr-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ftr-word { font-size: 13vw; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Načítacia obrazovka (prenesené z nfvf-web) ----------
+   6 stĺpcov s uhlopriečkou z ľavého dolného do pravého horného rohu; farba odteká v smere šípok.
+   Pás je 2× široký ako stĺpec a ostrá hrana je v jeho strede: počas celého --sweep prejde hrana
+   presne cez šírku stĺpca (žiadny mŕtvy čas na začiatku ani na konci). Časy číta aj JS. */
+.loader { position: fixed; inset: 0; z-index: 1000; overflow: hidden; pointer-events: none; background: var(--blue); --sweep: 1.1s; --stagger: .12s; }
+.loader.is-done { background: transparent; }
+body.is-loading { overflow: hidden; }
+.loader__col { --y0: calc((6 - var(--i)) / 6 * 100%); --y1: calc((5 - var(--i)) / 6 * 100%); position: absolute; top: 0; bottom: 0; left: calc(var(--i) * 100% / 6); width: calc(100% / 6 + 1px); overflow: hidden; }
+.loader__part { position: absolute; inset: 0; }
+.loader__part::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 200%; background-image: var(--grad); will-change: transform; transition: transform var(--sweep) cubic-bezier(.65, 0, .35, 1) var(--d); }
+.loader__part--top { --d: calc((5 - var(--i)) * var(--stagger)); clip-path: polygon(0 0, 100% 0, 100% var(--y1), 0 var(--y0)); --grad: linear-gradient(to left, transparent 0 calc(50% - 2px), var(--blue) calc(50% - 2px) 100%); }
+.loader__part--top::before { transform: translateX(0); }
+.loader__part--bottom { --d: calc(var(--i) * var(--stagger)); clip-path: polygon(0 var(--y0), 100% var(--y1), 100% 100%, 0 100%); --grad: linear-gradient(to right, transparent 0 calc(50% - 2px), var(--blue) calc(50% - 2px) 100%); }
+.loader__part--bottom::before { transform: translateX(-50%); }
+.loader.is-done .loader__part--top::before { transform: translateX(calc(-50% - 2px)); }
+.loader.is-done .loader__part--bottom::before { transform: translateX(2px); }  /* 2 px presah: na začiatku ani na konci nezostane vlasová linka */
+
+/* Nábeh hlavičky a hero po načítacej obrazovke (html.hero-in z JS): zdola nahor, bez žiary */
+@media (prefers-reduced-motion: no-preference) {
+  /* nadpis a fond sa odhalia zdola cez masku (js/papir-odhalenie.js); hlavička a pás darcov vyjdú zdola */
+  .js.has-hero:not(.hero-in) :is(.hero-bar, .hdr .brand, .hdr .nav, .hdr .menu-btn, .hdr .hdr__cta) { opacity: 0; }
+  .hero-in :is(.hero-bar, .hdr .brand, .hdr .nav, .hdr .menu-btn, .hdr .hdr__cta) { animation: hero-in-plain 1.1s var(--in-delay, 0s) backwards; }
+  .hero-in .hero-bar { --in-delay: .28s; }
+  .hero-in .hdr .brand { --in-delay: .1s; }
+  .hero-in .hdr .nav { --in-delay: .18s; }
+  .hero-in .hdr .menu-btn { --in-delay: .26s; }
+  .hero-in .hdr .hdr__cta { --in-delay: .26s; }
+}
+@keyframes hero-in-plain {
+  0% { opacity: 0; translate: 0 28px; animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+  45%, 100% { opacity: 1; translate: 0 0; }
+}
+@media (max-width: 420px) { .ftr-cols { column-gap: 20px; } .ftr li a { font-size: .9375rem; } }
+
+@keyframes arch-flow { to { transform: translateX(80px); } }   /* Vltava v obryse tvaru: posun o jednu periódu vlny */

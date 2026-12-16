@@ -1,0 +1,43 @@
+/* ==========================================================================
+   NFVF 3.0 – Časté otázky (otazky.html, 15. 12. 2026). Predtým posledná sekcia Podpořte (2. kolo), teraz vlastná podstránka,
+   nie je v menu; preklik z pása .faq-band (úvod, Příběh, Podpořte) a z pätičky.
+   Stojí na css/papir.css + css/stranky.css (.faq, pohyb); prepínač riadi js/otazky.js.
+   ========================================================================== */
+
+/* ---------- Otázky: dve skupiny s prepínačom ---------- */
+.ot-faq { padding-top: clamp(64px, 8vw, 128px); min-height: calc(100svh - var(--hdr)); }
+.ot-faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(40px, 6vw, 112px); align-items: start; }
+.ot-faq__side { position: sticky; top: calc(var(--hdr) + 32px); display: grid; justify-items: start; gap: 0; }
+.ot-faq__side h1.mark { font-size: var(--fs-mark); line-height: inherit; letter-spacing: 0; }
+.ot-faq__tabs { display: grid; justify-items: start; gap: 10px; margin-bottom: clamp(24px, 3vw, 40px); }
+.ot-faq__tabs[hidden] { display: none; }
+/* nadpisy skupín ako prepínač: aktívny čierny, druhý tlmený, hover páska */
+.ot-faq__tab {
+  max-width: 14ch; padding: 0 .1em .04em; border: 0; text-align: left; cursor: pointer;
+  font: 400 var(--fs-h2)/1.02 var(--font-r); letter-spacing: -.02em; color: var(--planned-text, var(--ink-2));
+  background: linear-gradient(var(--black), var(--black)) 0 100% / 100% 0 no-repeat;
+  transition: background-size .45s var(--ease), color .2s;
+}
+.ot-faq__tab[aria-selected="true"] { color: var(--black); cursor: default; }
+.ot-faq__tab[aria-selected="false"]:is(:hover, :focus-visible) { background-size: 100% 100%; color: var(--blue); }
+.ot-faq__tab:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.ot-faq__h { max-width: 14ch; margin-bottom: 22px; }
+.ot-faq__panel + .ot-faq__panel { margin-top: clamp(56px, 6vw, 96px); }
+.ot-faq.is-tabs .ot-faq__h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* s prepínačom nadpis číta len čítačka */
+.ot-faq.is-tabs .ot-faq__panel + .ot-faq__panel { margin-top: 0; }
+.ot-faq .faq details p a { color: var(--ink); text-underline-offset: 3px; }
+
+/* ---------- Výzva: jeden riadok ---------- */
+.ot-next { padding-top: 0; }
+.ot-next__row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px clamp(28px, 4vw, 64px); padding-top: 22px; border-top: 1px solid var(--line); }
+.ot-next__row h2 { margin: 0 auto 0 0; font-size: var(--fs-h3); }
+
+/* ---------- Tablet a mobil ---------- */
+@media (max-width: 900px) {
+  .ot-faq__grid { grid-template-columns: minmax(0, 1fr); }
+  .ot-faq__side { position: static; }
+}
+@media (max-width: 760px) {
+  .ot-faq__tab { font-size: 1.75rem; }
+  .ot-next__row h2 { flex-basis: 100%; }
+}

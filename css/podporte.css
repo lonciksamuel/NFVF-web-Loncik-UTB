@@ -1,0 +1,143 @@
+/* ==========================================================================
+   NFVF 3.0 – Podpořte (8. 12. 2026, 2. kolo 15. 12. 2026, úpravy po 2. kole 15. 12. 2026: dar navrch, Proč na dve obrazovky, otázky na otazky.html). Postup ako Příběh, plán PLAN-podporte-3.0.md.
+   Stojí na css/papir.css + css/stranky.css (p-head, quote, faq, capsule__field/check, pohyb); tu sú len časti tejto stránky.
+   ========================================================================== */
+
+/* ---------- 2 · Úvod písmom (pod darom): nadpis h2 v mierke otváracieho nadpisu, otázka veľkým písmom ---------- */
+.pd-head { min-height: 0; padding-top: clamp(88px, 11vw, 176px); }
+.pd-head .p-head__top { padding-top: 0; }
+.pd-head__title { font-size: clamp(3rem, 8vw, 9rem); line-height: .95; letter-spacing: -.03em; color: var(--black); }
+.pd-head__title span { display: block; }
+.pd-head .p-head__foot { align-items: end; }
+.pd-head .pd-head__q { max-width: 22ch; font-family: var(--font-r); font-size: clamp(1.75rem, 1rem + 2vw, 2.75rem); line-height: 1.08; letter-spacing: -.015em; color: var(--black); }
+.pd-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; margin-top: 10px; }
+
+/* ---------- 3 · Proč: prichytená scéna, dve obrazovky, obsah na stred ----------
+   Sekcia je --len × výška okna, čierny panel stojí (sticky) a obrazovky sa striedajú v jednej bunke mriežky (js/podporte.js):
+   najprv tri dôvody vedľa seba, potom 80 % a 85 %. Bez .is-live (bez JS, reduced motion, mobil) je sekcia bežná a všetko je pod sebou. */
+.pd-why { background: var(--black); }
+.pd-why .panel { display: grid; padding-block: clamp(64px, 8vw, 120px); }
+.pd-why__steps { display: grid; align-content: center; gap: clamp(72px, 9vw, 140px); margin: 0; list-style: none; text-align: center; }
+.pd-why__step { display: grid; justify-items: center; }
+/* dôvody (16. 12. 2026): každý na vlastnej obrazovke, bez čísel, väčšie písmo */
+.pd-why__name { margin: 0 0 clamp(18px, 2vw, 28px); max-width: 14ch; font-size: max(clamp(2.5rem, 1rem + 3.6vw, 5rem), 3.5vw); line-height: 1; letter-spacing: -.025em; color: var(--on-black); }
+.pd-why__text { margin: 0; max-width: 40ch; font-size: max(clamp(1.0625rem, .95rem + .35vw, 1.375rem), .95vw); line-height: 1.5; color: var(--ink-2); }
+.pd-why .pd-why__big { margin: 0; font-size: max(clamp(2.75rem, 1rem + 5vw, 7rem), 4.9vw); line-height: 1; letter-spacing: -.03em; color: var(--blue); font-weight: 400; }
+/* podpora verejnosti: nad číslom „Výstavbu podporuje“; bez .is-live obe čísla pod sebou (.pd-why__nums), naživo jedno rastúce číslo (.pd-why__meter) */
+.pd-why__say { margin: 0 0 clamp(18px, 2.4vw, 36px); font-family: var(--font-r); font-size: var(--fs-mark); line-height: 1.05; color: var(--ink); }
+.pd-why__nums { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px clamp(48px, 8vw, 160px); margin: 0; padding: 0; list-style: none; }
+.pd-why__nums li { display: grid; justify-items: center; gap: 10px; }
+.pd-why__nums .pd-why__num { font-size: clamp(5rem, 1rem + 11vw, 15rem); }
+.pd-why__nums .strip { font-size: var(--fs-mark); }
+.pd-why__num { display: block; font-family: var(--font-r); line-height: .8; letter-spacing: -.02em; color: var(--blue); white-space: nowrap; }
+.pd-why__meter { display: none; }
+.pd-why__big-n { margin: 0; font-size: clamp(6rem, 1rem + 12vw, 15rem); }   /* veľkosť na obale masky, aby posun masky (v em) zodpovedal číslu */
+.pd-why__big-n .pd-why__num { font-size: 1em; font-variant-numeric: tabular-nums; }
+/* páska pod číslom: vyrastie zľava, keď číslo dosiahne 80 (obyvatel ČR), pri 85 sa vymení (Pražanů) */
+.pd-why__who { display: grid; justify-items: center; min-height: 1.4em; margin: 14px 0 0; font-size: var(--fs-mark); }
+.pd-why__who .strip { grid-area: 1 / 1; clip-path: inset(-.3em calc(100% + .6em) -.3em -.6em);   /* aj presah pásky vľavo (inak ostane prúžok) */
+   transition: clip-path .5s cubic-bezier(.65, 0, .35, 1); }
+.pd-why__meter[data-who="0"] [data-who="0"], .pd-why__meter[data-who="1"] [data-who="1"] { clip-path: inset(-.3em -.6em); transition-delay: .12s; }
+.pd-why.is-live .pd-why__nums { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* naživo len pre čítačky */
+.pd-why.is-live .pd-why__meter { display: grid; justify-items: center; }
+/* štvorčeky v mierke sály na úvode (15. 12. 2026, predtým dav postáv): plátno cez celý panel pod textom; biela filharmónia a modrá Vltava (isolation: panel je vlastná vrstva,
+   plátno z-index −1 je nad jeho pozadím a pod textom); zobrazí sa s obrazovkou podpory (.is-support) */
+.pd-why .panel { isolation: isolate; }
+.pd-why__grid { display: none; }
+.pd-why.is-live .pd-why__grid { display: block; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.pd-why.is-live.is-support .pd-why__grid { opacity: 1; }
+/* zdroj úplne dole na paneli (panel je sticky, teda obsahujúci blok) */
+/* text hore, pod ním budova zo štvorčekov (js/podporte.js) */
+.pd-why.is-live .pd-why__steps { height: 100%; grid-template-rows: minmax(0, 1fr); }
+.pd-why.is-live .pd-why__step { align-self: center; }
+.pd-why.is-live .pd-why__step--support { align-self: start; margin-top: calc(clamp(64px, 8vw, 120px) * -.7); }
+.pd-why.is-live .pd-why__step--support .note { position: absolute; left: 50%; bottom: clamp(20px, 2.6vw, 36px); margin: 0; transform: translateX(-50%); white-space: nowrap; }
+.pd-why__step--support .note { margin: clamp(20px, 2.4vw, 32px) 0 0; }
+/* maska zdola: riadok vyjde zdola, pri ďalšej obrazovke odíde hore (ako popisok čísla v Hudbe) */
+.pd-why__m { display: block; overflow: hidden; padding: .14em .12em .1em; margin: -.14em -.12em -.1em; }
+.pd-why__m > span { display: block; }
+.pd-why.is-live { height: calc(var(--len, 3) * var(--scene-h)); }
+/* 16. 12. 2026: po percentách sekcia s citátom vyjde zdola a prekryje prichytený pás (posledná výška okna prichytenia, OUT v js/podporte.js) */
+.pd-why.is-live + .pd-over { position: relative; z-index: 2; margin-top: -100svh; background: var(--paper); }
+.pd-why.is-live .panel { position: sticky; top: var(--pin); height: calc(100svh - var(--pin)); }
+.pd-why.is-live .pd-why__steps { gap: 0; }
+.pd-why.is-live .pd-why__step { grid-area: 1 / 1; }
+.pd-why.is-live .pd-why__m > span { transform: translateY(calc(100% + .35em)); transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
+.pd-why.is-live .is-on .pd-why__m > span { transform: none; transition-delay: calc(.1s + var(--d, 0s)); }
+.pd-why.is-live .is-past .pd-why__m > span { transform: translateY(calc(-100% - .35em)); }   /* o výšku riadka a okraj masky, aj pri veľkom čísle */
+.pd-why.is-live .pd-why__step:not(.is-on) { pointer-events: none; }
+
+/* ---------- 4 · Citát: na papieri, menší ---------- */
+.pd-quote blockquote p { max-width: 26ch; font-size: clamp(1.75rem, 1rem + 2.2vw, 3.25rem); }
+
+/* ---------- 5 · Tri spôsoby ---------- */
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px clamp(20px, 2.4vw, 40px); margin: clamp(40px, 5vw, 72px) 0 0; list-style: none; }
+.options__item { display: grid; align-content: start; justify-items: start; padding-top: 18px; border-top: 1px solid var(--line); }
+.options__who { margin: 0 0 20px; font-size: clamp(1.05rem, .95rem + .3vw, 1.25rem); }
+.options__name { margin: 0 0 14px; font-size: clamp(2.25rem, 1rem + 2.6vw, 3.75rem); line-height: .94; letter-spacing: -.03em; color: var(--black); }
+.options__what { margin: 0 0 26px; max-width: 30ch; font-size: var(--fs-small); color: var(--ink-2); }
+/* od 2028: ako plánované roky osi – čiarkovaná linka, tlmený názov */
+.options__item--planned { border-top: 0; background: repeating-linear-gradient(to right, var(--line) 0 8px, transparent 8px 14px) 0 0 / 100% 1px no-repeat; }
+.options__item--planned .options__name { color: var(--planned-text); }
+
+/* ---------- 1 · Dar: čierny panel s formulárom, navrchu stránky (nadpis stránky h1) ---------- */
+.pd-gift .panel { min-height: 0; padding-block: clamp(56px, 7vw, 112px); }
+.gift { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px clamp(40px, 6vw, 112px); align-items: start; }
+.gift__head h1 { max-width: 11ch; margin-bottom: 22px; font-size: clamp(2.75rem, 1rem + 4.2vw, 5.5rem); line-height: .96; letter-spacing: -.03em; color: var(--ink); }
+.gift__form { display: grid; gap: 28px; }
+/* voľby (.gift__set, .gift__chip, .gift__type) sú od 16. 12. 2026 v css/stranky.css – používa ich aj rýchly dar v Příběhu */
+.gift__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }   /* meno a e-mail pod sebou */
+.gift__checks { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+.gift__sum { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 32px; }   /* bez súhrnu a bez linky nad výzvou (15. 12. 2026) */
+.gift .cta { --cta-fill: var(--blue); --cta-on: var(--black); --cta-line: var(--ink); color: var(--ink); }
+.gift .msg { margin: 0; color: var(--ink); }
+.gift .msg.err { color: #ff8a80; font-weight: 600; }
+
+/* ---------- 6 · Schody do nebe: schody z čiar, stúpajú zľava doprava; výber schodu (2. kolo) ---------- */
+.pd-stairs__grid { align-items: end; }
+.pd-stairs h2 { max-width: 12ch; }
+.pd-stairs__sub { display: block; margin-top: 14px; max-width: 22ch; font-size: var(--fs-h3); line-height: 1.1; letter-spacing: -.01em; color: var(--ink-2); }
+.pd-notify { margin-top: 30px; max-width: 520px; }
+.pd-notify .row .cta { --cta-fill: var(--blue); --cta-on: var(--black); --cta-line: var(--ink); color: var(--ink); }   /* na papieri ako ostatné výzvy (.row má farby pre modrý newsletter) */
+.pd-stairs__pick { display: grid; gap: 14px; margin-right: calc(var(--edge) - var(--gutter)); }
+.stairs { display: flex; align-items: flex-end; height: clamp(220px, 28vw, 440px); }
+.stairs span {   /* ako schody na úvode (.arch-walk__steps): plné čierne, najvyšší po 82 % (zväčšený pri myši sa vojde) */
+  position: relative; flex: 1; height: calc((var(--i) + 1) / 12 * 82%); background: var(--ink);
+  transform-origin: 50% 100%; transform: scaleY(var(--mag, 1)); transition: transform .3s var(--ease);
+}
+.stairs span::before { content: ""; position: absolute; inset: 0; background: var(--blue); transform: scaleY(0); transform-origin: bottom; }
+.stairs .is-yours::before { transform: none; animation: none !important; }   /* váš schod ostane modrý */
+.stairs[data-stairs] span { cursor: pointer; }
+
+/* ---------- 7 · Kam jdou peníze ---------- */
+.pd-money { padding-top: 0; }
+.pd-money__row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr); gap: 16px clamp(24px, 3vw, 48px); align-items: baseline; padding-top: 22px; border-top: 1px solid var(--line); }
+.pd-money__row h2 { margin: 0; font-size: var(--fs-h3); }
+.pd-money__row p { margin: 0; max-width: 52ch; font-size: var(--fs-small); color: var(--ink-2); }
+.pd-money__row .link { justify-self: end; }
+
+/* ---------- Pohyb ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* schody vyrastú zdola jeden po druhom, potom nimi dokola prebieha modrá vlna (@keyframes arch-fill v css/papir.css, ako na úvode) */
+  .js .stairs span { clip-path: inset(100% 0 0 0); transition: clip-path .5s cubic-bezier(.65, 0, .35, 1) calc(var(--i) * 60ms), transform .3s var(--ease); }
+  .js .stairs.is-on span { clip-path: inset(0); }
+  .js .stairs.is-on span::before { animation: arch-fill 5.6s cubic-bezier(.65, 0, .35, 1) calc(.9s + var(--i) * .32s) infinite; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .options { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .gift, .pd-money__row { grid-template-columns: minmax(0, 1fr); }
+  .pd-money__row .link { justify-self: start; }
+  .pd-stairs__pick { margin-right: 0; }
+  .stairs { height: 200px; }
+}
+
+/* ---------- Mobil ---------- */
+@media (max-width: 760px) {
+  .pd-why__nums .strip, .pd-why__say { font-size: 1.375rem; }
+  .pd-head { padding-top: 72px; }
+  .pd-head__title { font-size: 2.6rem; }
+  .pd-notify .row { flex-wrap: wrap; border-bottom: 0; }
+  .pd-notify .input { flex-basis: 100%; width: 100%; border-bottom: 1px solid var(--black); }
+}

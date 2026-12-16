@@ -1,0 +1,6 @@
+# Pracovné súbory, ktoré nepatria na zverejnený web
+.claude/
+.DS_Store
+podklady/
+_archiv/
+PLAN-*.md

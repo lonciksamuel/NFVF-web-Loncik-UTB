@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Příběh – Vltavská filharmonie. Nová kapitola české kultury</title>
+<meta name="description" content="Proč Vltavská filharmonie vzniká, co přinese hudbě i městu, cesta 2008–2034, kdo za ní stojí a kam jdou peníze.">
+<meta name="theme-color" content="#ebebeb">
+<link rel="icon" href="img/logo-vfh-modra.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/Rinter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/papir.css?v=33h">
+<link rel="stylesheet" href="css/stranky.css?v=30k">
+<link rel="stylesheet" href="css/pribeh.css?v=30m">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="hdr">
+  <a class="brand" href="index.html" aria-label="Vltava Philharmonic Hall Prague – úvod"><img src="img/logo-vfh-modra.png" alt="Vltava Philharmonic Hall Prague" width="120" height="70"></a>
+  <nav class="nav" aria-label="Hlavní menu"><ul><li><a href="pribeh.html" aria-current="page">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menu</button>
+  <a class="link hdr__cta" href="podporte.html"><span>Podpořte</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden><ul><li><a href="pribeh.html" aria-current="page">Příběh</a></li><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+
+<main id="obsah">
+
+<!-- Příběh 3.0, 2. kolo (15. 12. 2026): prestavba v jazyku Podpořte, Magazínu a úvodu. Plán: PLAN-pribeh-3.0.md („2. kolo“).
+     Rytmus (úprava 15.–16. 12. 2026, Město a prieskum odstránené): Cesta (zvislá linka zo štvorčekov, vypĺňa sa scrollom po dnešok; stránka ňou začína)
+     → Stálí rezidenti → Sály (prichytený čierny pás, skutočný tvar budovy zo štvorčekov, sály sa zapĺňajú jedna po druhej) 
+     → Dům pro všechny (veľké čísla, riadky s fotkou za kurzorom)
+     → Architektura (logo BIG, citát, stavby BIG vodorovne) → Svět (riadky) → Časová schránka → Kdo za tím stojí (riadky)
+     → Kam jdou peníze → rýchly dar (ako úvod). Texty sú doslovné vety z podklady/NFVF-obsah-a-struktura-v3.md.
+     Pôvodná stránka v _archiv/2026-12-15-pribeh-pred-2-kolom/. Pohyb: css/pribeh.css + js/pribeh.js. -->
+
+<!-- 1 · Cesta (od 15. 12. 2026, 2. kolo – úprava: stránka ňou začína, úvodná fotka odstránená; nadpis stránky h1 len pre čítačku):
+     zvislá linka len zo štvorčekov, bez čierneho pásu. Do 2026 neprejdené štvorčeky nie sú vidieť, prejdená časť modrá po dnešok, od 2027 čierne. Rok sa pri dosiahnutí odhalí čiernym pásom (ako na úvode) a zčernie, 2026 zmodrie, plánované ostávajú sivé.
+     Rovnaké odstupy riadkov, bez blokov pri rokoch (bod je len neviditeľná značka pre js/pribeh.js). -->
+<section class="section pb-cesta" id="cesta" aria-labelledby="cesta-title">
+  <h1 class="sr">Příběh Vltavské filharmonie</h1>
+  <div class="wrap pb-cesta__head">
+    <p class="mark strip head-mark grow" data-no-reveal>Cesta 2008–2034</p>
+    <h2 id="cesta-title">Vize, která se zhmotňuje každým rokem</h2>
+  </div>
+  <div class="wrap pb-road-wrap" data-sqroad>
+    <span class="pb-road__line" aria-hidden="true"><span class="pb-road__past"></span><span class="pb-road__fill"></span></span>
+    <ol class="pb-road" data-daily="left">
+      <li class="pb-road__step" data-ph="0"><p class="pb-road__year num"><span class="pb-road__y">2008</span></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>Vznik myšlenky</span></h3><p>Iniciátoři Josef Pleskot, Roman Bělor, Martin Gross, Jana Vohralíková a&nbsp;Jiří Bělohlávek, na kterého navázal dirigent Jakub Hrůša.</p></div></li>
+      <li class="pb-road__step" data-ph="1"><p class="pb-road__year num"><span class="pb-road__y">2017</span></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>Vybrána lokalita na Vltavské</span></h3><p>Blízkost centra, dobrá dopravní dostupnost a&nbsp;tradice kulturních staveb u&nbsp;Vltavy.</p></div></li>
+      <li class="pb-road__step" data-ph="2"><p class="pb-road__year num"><span class="pb-road__y">2021</span></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>Analýza využitelnosti záměru</span></h3><p>Provedena analýza, jak bude budova sloužit hudbě i&nbsp;městu.</p></div></li>
+      <li class="pb-road__step" data-ph="3"><p class="pb-road__year num"><span class="pb-road__y">2022</span></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>V&nbsp;soutěži vítězí návrh studia BIG</span></h3><p>Mezinárodní architektonickou soutěž vyhrálo kodaňské studio Bjarkeho Ingelse.</p></div></li>
+      <li class="pb-road__step" data-ph="4"><p class="pb-road__year num"><span class="pb-road__y">2024</span></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>Podrobná architektonická studie</span></h3><p>Dokončena studie budovy a&nbsp;navazujících veřejných prostor.</p></div></li>
+      <li class="pb-road__step" data-ph="5"><p class="pb-road__year num"><span class="pb-road__y">2025</span></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>Souhlasná stanoviska EIA a&nbsp;HIA</span></h3><p>Kladné stanovisko k&nbsp;vlivům na životní prostředí a&nbsp;k&nbsp;vlivům na památky.</p></div></li>
+      <li class="pb-road__step is-current" aria-current="step" data-ph="10">
+        <p class="pb-road__year num"><span class="pb-road__y">2026</span></p><span class="pb-road__dot" aria-hidden="true"></span>
+        <div class="pb-road__body">
+          <p class="pb-road__label"><span class="strip">Kde jsme teď</span> <span class="pb-road__when">stav k&nbsp;říjnu 2026</span></p>
+          <h3><span>Podána žádost o&nbsp;povolení záměru</span></h3>
+          <p>Probíhá povolovací řízení. Hlavní město Praha financuje přípravu projektu a&nbsp;povolovací proces.</p>
+        </div>
+      </li>
+      <li class="pb-road__step is-planned" data-ph="6">
+        <p class="pb-road__year num"><span class="pb-road__y">2027</span> <small>1.&nbsp;čtvrtletí</small></p><span class="pb-road__dot" aria-hidden="true"></span>
+        <div class="pb-road__body">
+          <p class="pb-road__label">Nejbližší milník</p>
+          <h3><span>Povolení záměru</span></h3>
+          <p>Předpoklad získání povolení.</p>
+          <a class="link" href="#newsletter"><span>Upozornit mě na tento milník</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        </div>
+      </li>
+      <li class="pb-road__step is-planned" data-ph="7"><p class="pb-road__year num"><span class="pb-road__y">2028</span> <small>1.&nbsp;čtvrtletí</small></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>Zahájení výstavby</span></h3><p>Plánovaný začátek stavby.</p></div></li>
+      <li class="pb-road__step is-planned" data-ph="8"><p class="pb-road__year num"><span class="pb-road__y">2033</span></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>Zkušební provoz</span></h3><p>Předpokládané zahájení zkušebního provozu a&nbsp;otevření časové schránky.</p><a class="link" href="#schranka"><span>Časová schránka</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div></li>
+      <li class="pb-road__step is-planned" data-ph="9"><p class="pb-road__year num"><span class="pb-road__y">2034</span></p><span class="pb-road__dot" aria-hidden="true"></span><div class="pb-road__body"><h3><span>První oficiální sezóna</span></h3><p>Očekávaná první sezóna rezidentních orchestrů a&nbsp;hostů.</p></div></li>
+    </ol>
+    <!-- fotka k roku na hover myšou (16. 12. 2026): ide za kurzorom vľavo od roka, [data-daily="left"] v js/papir.js; rad fotiek pri 2026 odstránený 16. 12. 2026, 2026 má fotku na hover ako ostatné -->
+    <div class="daily__ph pb-road__ph" aria-hidden="true">
+      <img src="fotky/uvod/hmla-900.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/navsteva_01.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/participace_02.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/vyhlaseni_02.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/exteriery_01.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/verejny_prostor_01.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/exteriery_03.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/uvod/most-900.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/saly_hlavni.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/sal_hlavni.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/participace_01.jpg" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Stálí rezidenti (15. 12. 2026, namiesto sekcie Vize a význam): jediný nadpis je veta z podkladu „Mezi stálé rezidenty budou patřit“,
+     pod ním tri mená veľkým písmom v riadkoch (čiary sa nakreslia zľava, hover = páska). Citáty a číslo knižnice odstránené (15. 12. 2026). -->
+<section class="section pb-home" id="rezidenti" aria-labelledby="home-title">
+  <div class="wrap">
+    <h2 class="pb-home__title" id="home-title">Mezi stálé rezidenty budou patřit</h2>
+    <ol class="pb-home__list" data-view>
+      <li class="pb-home__row" style="--k: 0"><h3 class="pb-home__name"><span>Česká filharmonie</span></h3><p class="pb-home__kind">Orchestr</p></li>
+      <li class="pb-home__row" style="--k: 1"><h3 class="pb-home__name"><span>Symfonický orchestr hl.&nbsp;m. Prahy FOK</span></h3><p class="pb-home__kind">Orchestr</p></li>
+      <li class="pb-home__row" style="--k: 2"><h3 class="pb-home__name"><span>Hudební oddělení Městské knihovny v&nbsp;Praze</span></h3><p class="pb-home__kind">Knihovna · 230&nbsp;000 položek</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 3 · Sály (2. kolo, úprava 15. 12. 2026): prichytený čierny pás, skutočný tvar Vltavskej filharmónie spredu zo štvorčekov cez celú šírku
+     (obrys z vektora „Proč takový tvar?“ ako na Podpořte: dosky a rampa = terasy, stĺpy, presklené jadrá), pod ňou zem a Vltava.
+     Sály sú oblasti v presklených jadrách; so scrollom sa zapĺňajú jedna po druhej (modré s bielym čelom, prejdené biele), číslo
+     rastie, páska jednotky vyrastie pri plnej; foyer = zvyšok skla, terasy = dosky a rampa od nábrežia; na konci celá budova (6 500).
+     Popisok miestnosti vľavo dole (číslo s páskou jednotky, názov, text), ovládač (čipy ako na Podpořte) vpravo dole (od 16. 12. 2026, predtým hore);
+     na miestnosti v modeli sa dá kliknúť (pri myši sa zosvetlí a ukáže názov); nadpis len pre čítačku, všetky štvorčeky v základe tmavosivé. Len desktop s pohybom (.is-live); inak riadky pod sebou bez plátna. -->
+<section class="scene scene--bleed pb-halls" id="saly" data-halls aria-labelledby="saly-title" style="--len: 5.8">
+  <div class="panel pb-halls__panel" id="hudba">
+    <canvas class="pb-halls__grid" aria-hidden="true"></canvas>
+    <span class="pb-halls__tag pb-halls__hint" data-tag="hint" aria-hidden="true"></span>
+    <div class="wrap pb-halls__in">
+      <div class="pb-halls__head">
+        <div>
+          <p class="mark strip head-mark grow" data-no-reveal>Pět sálů, jeden celek</p>
+          <h2 class="sr" id="saly-title">Pro hudbu ve všech podobách</h2>
+        </div>
+      </div>
+      <div class="pb-halls__box" aria-hidden="true"></div>
+      <ol class="pb-halls__steps" data-no-reveal>
+        <li class="pb-halls__step" data-room="hlavni" data-n="1800">
+          <p class="pb-halls__fig"><span class="pb-m" style="--d: 0s"><span><span class="pb-halls__num num">1&nbsp;800</span></span></span></p>
+          <p class="pb-halls__unit"><span class="strip">míst</span></p>
+          <h3 class="pb-halls__name"><span class="pb-m" style="--d: .08s"><span>Hlavní sál</span></span></h3>
+          <p class="pb-halls__text"><span class="pb-m" style="--d: .16s"><span>Akustiku hlavního sálu navrhuje japonská Nagata Acoustics. Konstrukce chrání sály před hlukem křižovatky i&nbsp;metra pod budovou a&nbsp;umožní souběžný provoz sálů.</span></span></p>
+        </li>
+        <li class="pb-halls__step" data-room="komorni" data-n="550">
+          <p class="pb-halls__fig"><span class="pb-m" style="--d: 0s"><span><span class="pb-halls__num num">550</span></span></span></p>
+          <p class="pb-halls__unit"><span class="strip">míst</span></p>
+          <h3 class="pb-halls__name"><span class="pb-m" style="--d: .08s"><span>Komorní sál</span></span></h3>
+          <p class="pb-halls__text"><span class="pb-m" style="--d: .16s"><span>Štípaný český pískovec</span></span></p>
+        </li>
+        <li class="pb-halls__step" data-room="multi" data-n="1200">
+          <p class="pb-halls__fig"><span class="pb-m" style="--d: 0s"><span><span class="pb-halls__pre">až</span> <span class="pb-halls__num num">1&nbsp;200</span></span></span></p>
+          <p class="pb-halls__unit"><span class="strip">k&nbsp;stání</span></p>
+          <h3 class="pb-halls__name"><span class="pb-m" style="--d: .08s"><span>Multifunkční sál</span></span></h3>
+          <p class="pb-halls__text"><span class="pb-m" style="--d: .16s"><span>500 míst k&nbsp;sezení</span></span></p>
+        </li>
+        <li class="pb-halls__step" data-room="skolni" data-n="200">
+          <p class="pb-halls__fig"><span class="pb-m" style="--d: 0s"><span><span class="pb-halls__num num">200</span></span></span></p>
+          <p class="pb-halls__unit"><span class="strip">míst</span></p>
+          <h3 class="pb-halls__name"><span class="pb-m" style="--d: .08s"><span>Školní sál</span></span></h3>
+          <p class="pb-halls__text"><span class="pb-m" style="--d: .16s"><span>Místo pro objevování hudby, vzdělávací programy a&nbsp;menší koncerty. Mladí hudebníci tu zažijí svá první vystoupení.</span></span></p>
+        </li>
+        <li class="pb-halls__step" data-room="zkusebna">
+          <p class="pb-halls__fig"><span class="pb-m" style="--d: 0s"><span><span class="pb-halls__num num">1&nbsp;:&nbsp;1</span></span></span></p>
+          <p class="pb-halls__unit"><span class="strip">s&nbsp;hlavním sálem</span></p>
+          <h3 class="pb-halls__name"><span class="pb-m" style="--d: .08s"><span>Zkušebna orchestrů</span></span></h3>
+          <p class="pb-halls__text"><span class="pb-m" style="--d: .16s"><span>Pódium stejných rozměrů a&nbsp;konstrukce jako v&nbsp;hlavním sále</span></span></p>
+        </li>
+        <li class="pb-halls__step pb-halls__step--word" data-room="foyer">
+          <h3 class="pb-halls__name"><span class="pb-m" style="--d: 0s"><span>Foyer</span></span></h3>
+          <p class="pb-halls__text"><span class="pb-m" style="--d: .1s"><span>Otevřená, propojitelná a&nbsp;denním světlem prozářená foyer pro výstavy, kulturní akce i&nbsp;každodenní setkávání.</span></span></p>
+        </li>
+        <li class="pb-halls__step pb-halls__step--word" data-room="terasy">
+          <h3 class="pb-halls__name"><span class="pb-m" style="--d: 0s"><span>Terasy a&nbsp;střecha</span></span></h3>
+          <p class="pb-halls__text"><span class="pb-m" style="--d: .1s"><span>Po veřejných ochozech od nábřeží až na střechu. Nové výhledy na Prahu a&nbsp;venkovní amfiteátr pro menší koncerty.</span></span></p>
+        </li>
+        <li class="pb-halls__step pb-halls__step--all" data-room="vse" data-n="6500">
+          <p class="pb-halls__fig"><span class="pb-m" style="--d: 0s"><span><span class="pb-halls__num num">6&nbsp;500</span></span></span></p>
+          <p class="pb-halls__unit"><span class="strip">návštěvníků současně</span></p>
+          <h3 class="pb-halls__name"><span class="pb-m" style="--d: .08s"><span>V&nbsp;celé budově</span></span></h3>
+          <p class="pb-halls__text"><span class="pb-m" style="--d: .16s"><span>Každá hudba potřebuje svůj prostor.</span></span></p>
+        </li>
+      </ol>
+      <ol class="pb-halls__nav" aria-label="Prostory budovy">
+        <li><button type="button" data-go="0"><span class="pb-halls__go-n">01</span> Hlavní sál</button></li>
+        <li><button type="button" data-go="1"><span class="pb-halls__go-n">02</span> Komorní sál</button></li>
+        <li><button type="button" data-go="2"><span class="pb-halls__go-n">03</span> Multifunkční sál</button></li>
+        <li><button type="button" data-go="3"><span class="pb-halls__go-n">04</span> Školní sál</button></li>
+        <li><button type="button" data-go="4"><span class="pb-halls__go-n">05</span> Zkušebna orchestrů</button></li>
+        <li><button type="button" data-go="5"><span class="pb-halls__go-n">06</span> Foyer</button></li>
+        <li><button type="button" data-go="6"><span class="pb-halls__go-n">07</span> Terasy a&nbsp;střecha</button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Dům pro všechny (s Vzděláváním): tri veľké čísla, miesta v riadkoch (pri hoveri myšou páska a fotka za kurzorom,
+     [data-daily] z js/papir.js ako na úvode a v Magazíne), prieskum odstránený 15. 12. 2026,  prepínačom (1 štvorček = 1 %, ČR čierne, Praha modré). -->
+<section class="section pb-dum" id="dum-pro-vsechny" aria-labelledby="dum-title">
+  <div class="wrap">
+    <div class="pb-dum__top">
+    <div class="pb-dum__head">
+      <p class="mark strip head-mark grow" data-no-reveal>Dům pro všechny</p>
+      <h2 id="dum-title">Od rána do večera. Sedm dní v&nbsp;týdnu</h2>
+      <p class="perex">Vltavská filharmonie bude součástí každodenního života města.</p>
+    </div>
+    <ul class="pb-nums" data-view>
+      <li><span class="pb-nums__n num" data-count>230&nbsp;000</span> <span class="pb-nums__u">položek v&nbsp;hudební knihovně</span></li>
+      <li><span class="pb-nums__n num" data-count>6&nbsp;012</span> <span class="pb-nums__u">m<sup>2</sup> zeleně</span></li>
+      <li><span class="pb-nums__n num" data-count>50</span> <span class="pb-nums__u">nových stromů</span></li>
+    </ul>
+    </div>
+    <ul class="pb-rows" id="vzdelavani" data-daily>
+      <li class="pb-row" data-ph="0"><h3 class="pb-row__t"><span>Hudební knihovna</span></h3><p class="pb-row__d">Hudební oddělení Městské knihovny v&nbsp;Praze – největší veřejná hudební knihovna v&nbsp;Česku.</p></li>
+      <li class="pb-row" data-ph="1"><h3 class="pb-row__t"><span>Studovny a&nbsp;edukační prostory</span></h3><p class="pb-row__d">Klid a&nbsp;technické zázemí pro soustředěnou práci, vzdělávání i&nbsp;jednání.</p></li>
+      <li class="pb-row" data-ph="2"><h3 class="pb-row__t"><span>Veřejné zkušebny</span></h3><p class="pb-row__d">Pro mladé autory, amatérské kapely i&nbsp;pěvecké sbory všech generací.</p></li>
+      <li class="pb-row" data-ph="3"><h3 class="pb-row__t"><span>Veřejné nahrávací studio</span></h3><p class="pb-row__d">Kompletně vybavené studio, kde si zájemci pořídí vlastní nahrávky.</p></li>
+      <li class="pb-row" data-ph="4"><h3 class="pb-row__t"><span>Louka a&nbsp;promenáda</span></h3><p class="pb-row__d">Pobytová louka, promenáda podél řeky, cyklostezky a&nbsp;parkourové hřiště.</p></li>
+    </ul>
+    <div class="daily__ph" aria-hidden="true">
+      <img src="fotky/os/interiery_01.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/foyer_01.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/saly_skolni.jpg" alt="" loading="lazy" decoding="async">
+      <img src="fotky/os/sal_hlavni.jpg" alt="" loading="lazy" decoding="async"><!-- nahrávací studio: ZATIAĽ ZÁSTUPNÁ (hlavný sál), vlastná vizualizácia chýba -->
+      <img src="fotky/os/verejny_prostor_01.jpg" alt="" loading="lazy" decoding="async">
+    </div>
+
+    <a class="link pb-dum__more" href="galerie.html"><span>Vizualizace v&nbsp;galerii</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+  </div>
+</section>
+
+<!-- 6 · Architektura (2. kolo, úprava 15.–16. 12. 2026): logo BIG (z úvodu, bloky písmen vyrastú zdola, potom podpis), pod ním krátko,
+     kto je BIG (perex z podkladu), vpravo citát Bjarkeho Ingelse; pod nimi rad predošlých stavieb BIG (názov, pod ním miesto a rok)
+     ako nekonečný pás, ktorý ide zľava doprava (od 16. 12. 2026, predtým prichytený panel a posun scrollom; js/pribeh.js [data-bigrun],
+     pri myši stojí; s reduced motion sa rad posúva prstom). Štítok, nadpis, materiály a odkaz odstránené. -->
+<section class="pb-arch" id="architektura" aria-label="Architektura">
+  <div class="panel">
+    <div class="wrap pb-arch__in">
+      <div class="pb-arch__top">
+      <div class="pb-arch__who">
+      <div class="pb-arch__logo" data-view>
+<svg class="arch-logo pb-logo" viewBox="0 0 451 251" role="img" aria-label="BIG – Bjarke Ingels Group">
+<rect x="0" y="164.8" width="164" height="41.2" style="--i: 0"/>
+<rect x="0" y="123.6" width="41" height="41.2" style="--i: 1"/>
+<rect x="0" y="82.4" width="164" height="41.2" style="--i: 2"/>
+<rect x="0" y="41.2" width="41" height="41.2" style="--i: 3"/>
+<rect x="0" y="0" width="123" height="41.2" style="--i: 4"/>
+<rect x="82" y="41.2" width="41" height="41.2" style="--i: 5"/>
+<rect x="123" y="123.6" width="41" height="41.2" style="--i: 6"/>
+<rect x="205" y="0" width="41" height="206" style="--i: 7"/>
+<rect x="287" y="164.8" width="164" height="41.2" style="--i: 8"/>
+<rect x="287" y="41.2" width="41" height="123.6" style="--i: 9"/>
+<rect x="287" y="0" width="164" height="41.2" style="--i: 10"/>
+<rect x="369" y="82.4" width="82" height="41.2" style="--i: 11"/>
+<rect x="410" y="123.6" width="41" height="41.2" style="--i: 12"/>
+<path class="arch-logo__cap" d="M0 225h15.6v5.2h-15.6zM41.5 225h5.2v20.8h-5.2zM51.8 225h20.7v5.2h-20.7zM77.8 225h20.7v5.2h-20.7zM103.7 225h5.2v10.4h-5.2zM119.2 225h5.2v10.4h-5.2zM129.6 225h20.7v5.2h-20.7zM171.1 225h5.2v26h-5.2zM181.4 225h20.7v5.2h-20.7zM207.4 225h20.7v5.2h-20.7zM233.3 225h20.7v5.2h-20.7zM259.2 225h5.2v20.8h-5.2zM285.1 225h20.7v5.2h-20.7zM326.6 225h20.7v5.2h-20.7zM352.5 225h20.7v5.2h-20.7zM378.4 225h20.7v5.2h-20.7zM404.3 225h5.2v20.8h-5.2zM419.9 225h5.2v20.8h-5.2zM430.3 225h20.7v5.2h-20.7zM0 230.2h5.2v5.2h-5.2zM10.4 230.2h5.2v5.2h-5.2zM51.8 230.2h5.2v5.2h-5.2zM67.4 230.2h5.2v5.2h-5.2zM77.8 230.2h5.2v5.2h-5.2zM93.3 230.2h5.2v5.2h-5.2zM129.6 230.2h5.2v5.2h-5.2zM181.4 230.2h5.2v20.8h-5.2zM197 230.2h5.2v20.8h-5.2zM207.4 230.2h5.2v15.6h-5.2zM233.3 230.2h5.2v5.2h-5.2zM285.1 230.2h5.2v5.2h-5.2zM326.6 230.2h5.2v15.6h-5.2zM352.5 230.2h5.2v5.2h-5.2zM368.1 230.2h5.2v5.2h-5.2zM378.4 230.2h5.2v15.6h-5.2zM394 230.2h5.2v15.6h-5.2zM430.3 230.2h5.2v5.2h-5.2zM445.8 230.2h5.2v5.2h-5.2zM0 235.4h20.7v5.2h-20.7zM51.8 235.4h20.7v5.2h-20.7zM77.8 235.4h15.6v5.2h-15.6zM103.7 235.4h15.6v5.2h-15.6zM129.6 235.4h20.7v5.2h-20.7zM217.7 235.4h10.4v5.2h-10.4zM233.3 235.4h20.7v5.2h-20.7zM285.1 235.4h20.7v5.2h-20.7zM337 235.4h10.4v5.2h-10.4zM352.5 235.4h15.6v5.2h-15.6zM430.3 235.4h20.7v5.2h-20.7zM0 240.6h5.2v5.2h-5.2zM15.6 240.6h5.2v5.2h-5.2zM25.9 240.6h5.2v5.2h-5.2zM51.8 240.6h5.2v10.4h-5.2zM67.4 240.6h5.2v10.4h-5.2zM77.8 240.6h5.2v10.4h-5.2zM93.3 240.6h5.2v10.4h-5.2zM103.7 240.6h5.2v10.4h-5.2zM119.2 240.6h5.2v10.4h-5.2zM129.6 240.6h5.2v5.2h-5.2zM222.9 240.6h5.2v5.2h-5.2zM233.3 240.6h5.2v5.2h-5.2zM300.7 240.6h5.2v5.2h-5.2zM342.1 240.6h5.2v5.2h-5.2zM352.5 240.6h5.2v10.4h-5.2zM368.1 240.6h5.2v10.4h-5.2zM430.3 240.6h5.2v10.4h-5.2zM0 245.8h20.7v5.2h-20.7zM25.9 245.8h20.7v5.2h-20.7zM129.6 245.8h20.7v5.2h-20.7zM207.4 245.8h20.7v5.2h-20.7zM233.3 245.8h20.7v5.2h-20.7zM259.2 245.8h20.7v5.2h-20.7zM285.1 245.8h20.7v5.2h-20.7zM326.6 245.8h20.7v5.2h-20.7zM378.4 245.8h20.7v5.2h-20.7zM404.3 245.8h20.7v5.2h-20.7z"/>
+</svg>
+      </div>
+      <p class="pb-arch__about">Vltavskou filharmonii navrhlo kodaňské studio BIG architekta Bjarkeho Ingelse, autora LEGO House v&nbsp;Billundu či CopenHillu se sjezdovkou na střeše. Budovu inspirovala Vltava a&nbsp;členitost města – jeho kopce, náměstí a&nbsp;vyhlídky.</p>
+      </div>
+      <figure class="quote quote--dark">
+        <blockquote><p>„My jsme se snažili představit si filharmonii, která je otevřená pro všechny, zve lidi dovnitř a&nbsp;je co nejvíce zapojená do života ve městě.“</p></blockquote>
+        <figcaption>Bjarke Ingels, zakladatel studia BIG</figcaption>
+      </figure>
+      </div>
+    </div>
+    <!-- Predošlé stavby BIG: ZATIAĽ ZÁSTUPNÉ PLOCHY – doplniť fotky (s právami) do .pb-big__ph ako <img>. Kópiu radu pre plynulú slučku pridá JS. -->
+    <div class="pb-big" data-bigrun>
+      <ul class="pb-big__track" aria-label="Stavby studia BIG">
+        <li class="pb-big__item"><span class="pb-big__ph" style="aspect-ratio: 16 / 9"><img src="fotky/big/lego.jpg" alt="LEGO House, Billund" loading="lazy" decoding="async"></span><p class="pb-big__cap"><span class="pb-big__name">LEGO House</span><span class="pb-big__where">Billund, 2017</span></p></li>
+        <li class="pb-big__item"><span class="pb-big__ph" style="aspect-ratio: 3 / 2"><img src="fotky/big/copenhill.jpg" alt="CopenHill, Kodaň" loading="lazy" decoding="async"></span><p class="pb-big__cap"><span class="pb-big__name">CopenHill</span><span class="pb-big__where">Kodaň, 2019</span></p></li>
+        <li class="pb-big__item"><span class="pb-big__ph" style="aspect-ratio: 3 / 2"><img src="fotky/big/8house.jpg" alt="8 House, Kodaň" loading="lazy" decoding="async"></span><p class="pb-big__cap"><span class="pb-big__name">8 House</span><span class="pb-big__where">Kodaň, 2010</span></p></li>
+        <li class="pb-big__item"><span class="pb-big__ph" style="aspect-ratio: 4 / 5"><img src="fotky/big/via57.jpg" alt="VIA 57 West, New York" loading="lazy" decoding="async"></span><p class="pb-big__cap"><span class="pb-big__name">VIA 57 West</span><span class="pb-big__where">New York, 2016</span></p></li>
+        <li class="pb-big__item"><span class="pb-big__ph" style="aspect-ratio: 16 / 9"><img src="fotky/big/twist.jpg" alt="The Twist, muzeum Kistefos" loading="lazy" decoding="async"></span><p class="pb-big__cap"><span class="pb-big__name">The Twist</span><span class="pb-big__where">Jevnaker, 2019</span></p></li>
+        <li class="pb-big__item"><span class="pb-big__ph" style="aspect-ratio: 4 / 5"><img src="fotky/big/superkilen.jpg" alt="Superkilen, Kodaň" loading="lazy" decoding="async"></span><p class="pb-big__cap"><span class="pb-big__name">Superkilen</span><span class="pb-big__where">Kodaň, 2012</span></p></li>
+        <li class="pb-big__item"><span class="pb-big__ph" style="aspect-ratio: 3 / 2"><img src="fotky/big/bay-view.jpg" alt="Google Bay View, Mountain View" loading="lazy" decoding="async"></span><p class="pb-big__cap"><span class="pb-big__name">Google Bay View</span><span class="pb-big__where">Mountain View, 2022</span></p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Svět (16. 12. 2026, predtým riadky): štyri mestá v stĺpcoch – fotka stavby (odkryje sa maskou zdola), mesto malým písmom,
+     stavba Rinterom, fakt. Fotky od používateľa (16. 12. 2026, fotky/svet/, zmenšené z Downloads) – PRÁVA OVERIŤ
+     (Hamburk a Oslo podľa názvu súboru z Wikimedia Commons, Sydney z Getty Images, Paríž neznámy zdroj). -->
+<section class="section pb-svet" id="svet" aria-labelledby="svet-title">
+  <div class="wrap">
+    <p class="mark strip head-mark grow" data-no-reveal>Světový kontext</p>
+    <h2 id="svet-title">Co hudba udělala pro jiná města</h2>
+    <ul class="pb-world" data-view>
+      <li style="--k: 0"><span class="pb-world__ph"><img src="fotky/svet/hamburk-1200.jpg" alt="Elbphilharmonie v Hamburku" loading="lazy" decoding="async"></span><p class="pb-list__k">Hamburk</p><h3 class="pb-world__t">Elbphilharmonie</h3><p class="pb-world__d">Kulturní a&nbsp;společenské centrum nové čtvrti HafenCity.</p></li>
+      <li style="--k: 1"><span class="pb-world__ph"><img src="fotky/svet/oslo-900h.jpg" alt="Opera v Oslu" loading="lazy" decoding="async"></span><p class="pb-list__k">Oslo</p><h3 class="pb-world__t">Opera</h3><p class="pb-world__d">Proměnila někdejší přístav Bjørvika a&nbsp;otevřela střechu pro setkávání u&nbsp;vody.</p></li>
+      <li style="--k: 2"><span class="pb-world__ph"><img src="fotky/svet/sydney-1200.jpg" alt="Opera v Sydney" loading="lazy" decoding="async"></span><p class="pb-list__k">Sydney</p><h3 class="pb-world__t">Opera</h3><p class="pb-world__d">Doslova symbol celé země.</p></li>
+      <li style="--k: 3"><span class="pb-world__ph"><img src="fotky/svet/pariz-1200.jpg" alt="Philharmonie de Paris" loading="lazy" decoding="async"></span><p class="pb-list__k">Paříž</p><h3 class="pb-world__t">Philharmonie de Paris</h3><p class="pb-world__d">Dostupné vstupenky a&nbsp;neformální prostředí otevřely hudbu lidem ze všech společenských vrstev.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 10 · Časová schránka: čierny panel s formulárom (ukážka, js/stranky.js) -->
+<section class="scene--panel p-capsule" id="schranka" aria-labelledby="schranka-title">
+  <div class="panel">
+    <div class="wrap capsule">
+      <div class="capsule__head">
+        <p class="mark strip head-mark grow" data-no-reveal>Časová schránka</p>
+        <h2 id="schranka-title">Vzkaz, který otevřeme v&nbsp;roce 2033</h2>
+        <p class="perex">Napište, co od filharmonie čekáte, komu ji věnujete nebo jaký koncert si přejete. Vzkazy uložíme do budovy a&nbsp;otevřeme se zahájením provozu v&nbsp;roce 2033.</p>
+      </div>
+      <form class="capsule__form" data-capsule novalidate>
+        <label class="sr" for="vz">Váš vzkaz</label>
+        <textarea class="capsule__field capsule__text" id="vz" rows="5" placeholder="Váš vzkaz…" required></textarea>
+        <label class="sr" for="vz-mail">E-mail</label>
+        <input class="capsule__field" id="vz-mail" type="email" placeholder="E-mail (pošleme vám kopii v roce 2033)" autocomplete="email" required>
+        <label class="capsule__check"><input type="checkbox"> <span>Posílejte mi novinky o&nbsp;stavbě</span></label>
+        <div><button class="cta" type="submit"><span>Uložit do schránky</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button></div>
+        <p class="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · Kdo za tím stojí: štyri inštitúcie v riadkoch ako kontakty (logo – od 16. 12. 2026: Praha od používateľa (img/logo-praha.jpg, len 250 px – vyžiadať vektor), projektový tým bez loga, fond logo VFH (vlastné logo fondu chýba), BIG z úvodu; všetky čierne (CSS filter); popisky rolí odstránené 16. 12. 2026; rola malým písmom, názov Rinterom, ľudia);
+     kontakty na tím sú od 15. 12. 2026 len na stránke Kontakt -->
+<section class="section pb-fond" id="fond" aria-labelledby="fond-title">
+  <div class="wrap">
+    <p class="mark strip head-mark grow" data-no-reveal>Kdo za tím stojí</p>
+    <h2 id="fond-title">Lidé a&nbsp;instituce za Vltavskou filharmonií</h2>
+    <ul class="pb-list pb-org pb-list--logo">
+      <li><span class="pb-org__logo pb-org__logo--sq"><img src="img/logo-praha.jpg" alt="Praha" width="250" height="250" loading="lazy" decoding="async"></span><h3 class="pb-list__t">Hlavní město Praha</h3><div class="pb-list__d"><p>Je hlavním investorem stavby a&nbsp;financuje přípravu projektu.</p><p class="pb-org__who">Primátor hl.&nbsp;m. Prahy</p></div></li>
+      <li><h3 class="pb-list__t">Projektový tým Vltavské filharmonie</h3><div class="pb-list__d"><p>Řídí přípravu budovy a&nbsp;koordinuje související stavby a&nbsp;infrastrukturu.</p><p class="pb-org__who">Martin Krupauer, vedoucí<br>Martin Gross, zástupce vedoucího</p></div></li>
+      <li id="tym"><span class="pb-org__logo"><img src="img/logo-vfh-modra.png" alt="Vltava Philharmonic Hall Prague" width="237" height="141" loading="lazy" decoding="async"></span><h3 class="pb-list__t">Nadační fond Vltavské filharmonie</h3><div class="pb-list__d"><p>Představuje projekt veřejnosti, propojuje kulturní instituce, partnery i&nbsp;soukromé podporovatele a&nbsp;spravuje svěřené prostředky.</p><p class="pb-org__who">Petr Dvořák, výkonný ředitel<br>Jana Marco, předsedkyně správní rady<br>Zdeněk Tůma, předseda dozorčí rady</p></div></li>
+      <li><span class="pb-org__logo"><svg viewBox="0 0 451 206" role="img" aria-label="BIG – Bjarke Ingels Group"><rect x="0" y="164.8" width="164" height="41.2"/><rect x="0" y="123.6" width="41" height="41.2"/><rect x="0" y="82.4" width="164" height="41.2"/><rect x="0" y="41.2" width="41" height="41.2"/><rect x="0" y="0" width="123" height="41.2"/><rect x="82" y="41.2" width="41" height="41.2"/><rect x="123" y="123.6" width="41" height="41.2"/><rect x="205" y="0" width="41" height="206"/><rect x="287" y="164.8" width="164" height="41.2"/><rect x="287" y="41.2" width="41" height="123.6"/><rect x="287" y="0" width="164" height="41.2"/><rect x="369" y="82.4" width="82" height="41.2"/><rect x="410" y="123.6" width="41" height="41.2"/></svg></span><h3 class="pb-list__t">Bjarke Ingels Group</h3><div class="pb-list__d"><p>Je autorem návrhu budovy a&nbsp;navazujících veřejných prostor.</p><p class="pb-org__who">Bjarke Ingels, zakladatel studia</p></div></li>
+    </ul>
+    <a class="link pb-fond__more" href="kontakt.html"><span>Kontakty na tým fondu</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+  </div>
+</section>
+
+<!-- 12 · Kam jdou peníze: náklady veľkým číslom, zdroje v riadkoch (otázky sú od 15. 12. 2026 na otazky.html), dokumenty -->
+<section class="section p-money pb-money" id="transparentnost" aria-labelledby="money-title">
+  <div class="wrap type-grid">
+    <div>
+      <p class="mark strip head-mark grow" data-no-reveal>Transparentnost a&nbsp;financování</p>
+      <h2 id="money-title">Kam jdou peníze</h2>
+      <p class="perex">Dary jednotlivců, firem a&nbsp;nadací směřují přímo na výstavbu budovy.</p>
+    </div>
+    <div class="p-cost" data-view>
+      <p class="p-cost__fig"><span class="p-cost__num num" data-count>12,32</span> <span class="p-cost__unit strip grow grow--r" data-no-reveal>mld.&nbsp;Kč</span></p>
+      <p class="p-cost__label">odhadované náklady na výstavbu budovy k&nbsp;září 2026</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <ul class="pb-list pb-src">
+      <li><p class="pb-list__k">Investor</p><h3 class="pb-list__t">Hlavní město Praha</h3><p class="pb-list__d">Hlavní investor stavby. Financuje přípravu projektu a&nbsp;povolovací proces.</p></li>
+      <li><p class="pb-list__k">Spoluúčast</p><h3 class="pb-list__t">Stát</h3><p class="pb-list__d">Vláda se k&nbsp;podpoře výstavby přihlásila v&nbsp;programovém prohlášení. O&nbsp;podobě a&nbsp;rozsahu spoluúčasti jedná s&nbsp;Prahou.</p></li>
+      <li><p class="pb-list__k">Dary</p><h3 class="pb-list__t">Soukromí dárci</h3><p class="pb-list__d">Dary přes nadační fond přímo na výstavbu. Nefinancují vyšší standard – budova je od začátku navržena ve špičkové kvalitě.</p></li>
+      <li><p class="pb-list__k">Od roku 2027</p><h3 class="pb-list__t">Fundraisingový cíl</h3><p class="pb-list__d">Ověřujeme v&nbsp;rozhovorech s&nbsp;dárci a&nbsp;partnery. Zveřejníme ho v&nbsp;prvních měsících roku 2027.</p></li>
+    </ul>
+    <ul class="docs pb-docs">
+      <li><a class="link" href="#"><span>Transparentní účet</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></li>
+      <li><a class="link" href="#"><span>Výroční zpráva 2026</span> <small>PDF</small> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3v12M5 10l5 5 5-5"/></svg></a></li>
+      <li><a class="link" href="#"><span>Statut fondu</span> <small>PDF</small> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3v12M5 10l5 5 5-5"/></svg></a></li>
+      <li><a class="link" href="otazky.html#financovani"><span>Časté otázky k&nbsp;financování</span> <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 13 · Výzva: rýchly dar (od 16. 12. 2026 voľby ako na Podpořte, predtým ako na úvode), čierny panel sa odkryje diagonálnymi stĺpcami -->
+<section class="scene scene--panel pb-cta" data-scene data-wipe aria-labelledby="cta-title">
+  <div class="panel">
+    <div class="wrap together">
+      <div class="together__head">
+        <h2 id="cta-title">Velké kulturní stavby vznikají díky lidem, kteří v&nbsp;ně věří</h2>
+      </div>
+      <div class="together__act">
+        <!-- rýchly dar (16. 12. 2026): voľby ako formulár na Podpořte (.gift__*, css/papir.css), „Jiná“ sa píše priamo do čipu;
+             výzva otvorí podporte.html?frekvence=…&castka=…(&jina=…)#dar s predvyplnenou voľbou ([data-donate][data-go] v js/papir.js) -->
+        <form class="gift__form give" action="podporte.html" data-donate data-go novalidate>
+          <fieldset class="gift__set">
+            <legend>Frekvence</legend>
+            <div class="gift__chips">
+              <label class="gift__chip"><input type="radio" name="frekvence" value="jednorazove" checked><span>Jednorázově</span></label>
+              <label class="gift__chip"><input type="radio" name="frekvence" value="mesicne"><span>Měsíčně</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="gift__set">
+            <legend>Částka</legend>
+            <div class="gift__chips gift__chips--sum">
+              <label class="gift__chip"><input type="radio" name="castka" value="500"><span>500&nbsp;Kč</span></label>
+              <label class="gift__chip"><input type="radio" name="castka" value="1000" checked><span>1&nbsp;000&nbsp;Kč</span></label>
+              <label class="gift__chip"><input type="radio" name="castka" value="5000"><span>5&nbsp;000&nbsp;Kč</span></label>
+              <label class="gift__chip gift__chip--other"><input type="radio" name="castka" value="jina"><span>Jiná</span></label>
+              <span class="gift__chip gift__type" hidden><label class="sr" for="q-jina">Jiná částka v&nbsp;Kč</label><input id="q-jina" type="text" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="Částka"><span aria-hidden="true">Kč</span></span>
+            </div>
+          </fieldset>
+          <div class="gift__sum">
+            <button class="cta" type="submit"><span>Podpořit darem</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+          </div>
+          <p class="msg" role="status"></p>
+        </form>
+        <div class="quick__partner">
+          <p class="quick__for">Pro firmy a&nbsp;mecenáše</p>
+          <a class="cta" href="partnerstvi.html"><span>Možnosti partnerství</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Časté otázky (15. 12. 2026, prerobené v ten istý deň): pás s otázkami z otazky.html, ktoré sa samy striedajú (6 s, pri myši
+     a fokuse stojí, po jednom kole zastane na prvej); otázka a odpoveď vyjdú maskou zdola, štvorčeky ukazujú poradie a čas (aktuálny
+     sa plní modrou). Jediný preklik: výzva „Všech 14 otázek“. Bez JS všetky otázky pod sebou. css/papir.css a js/papir.js, [data-faqband].
+     Odpovede doslovne z otazky.html – pri zmene tam upraviť aj tu (index, Příběh, Podpořte). -->
+<section class="section faq-band" aria-label="Časté otázky" data-faqband>
+  <div class="wrap faq-band__in">
+    <ol class="faq-band__list">
+      <li class="faq-band__item" aria-current="true">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Je dar daňově uznatelný?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ano. Dar nadačnímu fondu si můžete odečíst ze základu daně. Potvrzení o&nbsp;daru vám pošleme e-mailem.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Na co budou dary využity?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Dary v&nbsp;této fázi směřují přímo na výstavbu Vltavské filharmonie a&nbsp;vyjadřují podporu samotné myšlence jejího vzniku.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Proč přispívat soukromě, když jde o&nbsp;veřejný projekt placený z&nbsp;daní?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Daň je povinnost, dar je osobní rozhodnutí. Svým darem se lidé a&nbsp;firmy hlásí k&nbsp;myšlenkám a&nbsp;hodnotám, které Vltavská filharmonie představuje, a&nbsp;potvrzují její společenskou potřebnost.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Získají dárci vliv na program nebo chod filharmonie?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ne. Dar není vstupenkou k&nbsp;rozhodování o&nbsp;programu, personálním obsazení ani provozu budoucí instituce. Podmínky partnerství budou transparentní a&nbsp;smluvně vymezené.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Mohu darovat anonymně?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Ano. Jména dárců zveřejňujeme jen s&nbsp;jejich souhlasem.</span></span></p>
+      </li>
+      <li class="faq-band__item">
+        <p class="faq-band__q"><span class="faq-band__m"><span>Bude filharmonie díky darům kvalitnější?</span></span></p>
+        <p class="faq-band__a"><span class="faq-band__m"><span>Vltavská filharmonie je od začátku projektována ve špičkovém technickém, stavebním, architektonickém i&nbsp;akustickém standardu. Nejde o&nbsp;lepší budovu, ale o&nbsp;silnější projekt.</span></span></p>
+      </li>
+    </ol>
+    <div class="faq-band__foot">
+      <a class="cta" href="otazky.html"><span>Časté otázky</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a>
+    </div>
+    <span class="faq-band__bar" aria-hidden="true"></span>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="section nl-sec" id="newsletter" aria-labelledby="nl-title">
+  <div class="wrap nl">
+    <div>
+      <h2 id="nl-title">Zůstaňte s&nbsp;námi v&nbsp;kontaktu</h2>
+      <p>Novinky ze stavby a&nbsp;magazínu, zhruba jednou měsíčně.</p>
+    </div>
+    <form data-demo novalidate>
+      <div class="row">
+        <label class="sr" for="nl-email">E-mail</label>
+        <input class="input" id="nl-email" type="email" placeholder="váš@email.cz" autocomplete="email" required>
+        <button class="cta" type="submit"><span>Odebírat</span> <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+      </div>
+      <p class="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-cols">
+      <div><h3>Nadační fond VF</h3><ul><li><a href="pribeh.html#fond">Kdo za tím stojí</a></li><li><a href="pribeh.html#transparentnost">Transparentnost</a></li><li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li></ul></div>
+      <div><h3>Web</h3><ul><li><a href="pribeh.html">Příběh</a></li><li><a href="magazin.html">Magazín</a></li><li><a href="galerie.html">Galerie</a></li><li><a href="podporte.html">Podpořte</a></li></ul></div>
+      <div><h3>Pro</h3><ul><li><a href="partnerstvi.html">Partnerství</a></li><li><a href="galerie.html#media">Pro média</a></li><li><a href="kontakt.html">Kontakt</a></li><li><a href="otazky.html">Časté otázky</a></li></ul></div>
+      <div><h3>Ekosystém</h3><ul><li><a href="https://www.vltavskafilharmonie.cz">vltavskafilharmonie.cz</a></li><li><a href="vydrzte.html">vydrzte.cz</a></li><li><a href="#">Sociální sítě</a></li></ul></div>
+    </div>
+    <div class="ftr-legal"><span>© Nadační fond Vltavské filharmonie, 2026</span><span>U Radnice 10/2, 110 00 Praha 1</span><a href="mailto:office@nadacnifondvf.cz">office@nadacnifondvf.cz</a><span>Informace odpovídají stavu projektu k říjnu 2026.</span></div>
+    <p class="ftr-word" aria-hidden="true">Stavíme spolu</p>
+  </div>
+</footer>
+
+<script src="js/papir.js?v=31p"></script>
+<script src="js/papir-odhalenie.js?v=30i"></script>
+<script src="js/uvod-sceny.js?v=30q"></script>
+<script src="js/stranky.js?v=30h"></script>
+<script src="js/pribeh.js?v=30j"></script>
+</body>
+</html>

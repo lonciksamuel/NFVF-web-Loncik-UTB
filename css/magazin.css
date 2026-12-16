@@ -1,0 +1,160 @@
+/* ==========================================================================
+   NFVF 3.0 – Magazín (magazin.html, 15. 12. 2026, PLAN-magazin-3.0.md).
+   Stojí na css/papir.css + css/stranky.css (.sq-line). Fotka za kurzorom v indexe: .daily__ph a [data-daily] z css/papir.css
+   a js/papir.js (ako „Dům pro všechny“ na úvode). Filter a odkrytie riadkov: js/magazin.js.
+   ========================================================================== */
+
+/* kategória a dĺžka čítania: kategória na malej páske */
+.m-meta { font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); white-space: nowrap; }
+.m-meta__cat { display: inline-block; padding: .12em .4em .16em; margin-right: .1em; background: var(--black); color: var(--blue); }
+
+/* ---------- 1 · Hlavný článok: fotka na celé prvé okno a papierový panel (stránka ním začína) ---------- */
+.m-lead { position: relative; margin-inline: var(--edge); }
+.m-lead > .m-lead__mark.strip { position: absolute; z-index: 3; top: clamp(20px, 4vh, 40px); left: 0; margin: 0; }   /* páska pritlačená k ľavej hrane fotky (15. 12. 2026, predtým vpravo) */
+.m-lead__a { position: relative; display: block; height: max(520px, calc(100svh - var(--hdr) - var(--edge))); color: var(--ink); text-decoration: none; }
+.m-lead__media { position: absolute; inset: 0; overflow: hidden; background: #3a4146; }
+.m-lead__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.m-lead__a:hover .m-lead__media img { transform: scale(1.025); }
+.m-lead__card {
+  position: absolute; z-index: 2; left: 0; bottom: 0; display: grid; justify-items: start; gap: 0;
+  width: min(700px, 100%); padding: clamp(28px, 3vw, 48px) clamp(28px, 3vw, 48px) clamp(6px, .8vw, 12px) calc(var(--gutter) - var(--edge));
+  background: var(--paper);
+}
+.m-lead__card { padding-bottom: max(56px, 8vh); }   /* odkaz nad hranicou odhalenia textu (92 % okna), článok je na celé prvé okno */
+.m-lead__card .m-meta { margin-bottom: 18px; }
+.m-lead__card h2 { margin-bottom: 18px; font-size: var(--fs-h2); line-height: 1.02; max-width: 13ch; }
+.m-lead__card .perex { display: block; max-width: 38ch; margin-bottom: 26px; color: var(--ink-2); }
+.m-lead__a:is(:hover, :focus-visible) .link span { background-image: linear-gradient(var(--strip-bg), var(--strip-bg)); background-size: 100% 100%; color: var(--strip-fg); }
+.m-lead__a:is(:hover, :focus-visible) .link svg { transform: translateX(4px); }
+.m-lead__a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* ---------- 3 · Index článkov ---------- */
+.m-list__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; margin-bottom: clamp(28px, 3vw, 44px); }
+.m-list__head h2 { margin: 0; max-width: 10ch; }
+/* filter: slová, vybrané na páske, hover = páska */
+.m-filters { display: flex; flex-wrap: wrap; gap: 6px 22px; max-width: 640px; }
+.m-filter { padding: 0; border: 0; background: none; cursor: pointer; font: 500 var(--fs-body)/1.3 var(--font-t); color: var(--ink); }
+.m-filter span {
+  padding: .1em .3em .14em; margin-inline: -.3em;
+  background: linear-gradient(var(--strip-bg), var(--strip-bg)) 0 100% / 100% 1px no-repeat;
+  background-size: 100% 0; transition: background-size .45s var(--ease), color .2s;
+}
+.m-filter[aria-pressed="true"] span, .m-filter:is(:hover, :focus-visible) span { background-size: 100% 100%; color: var(--strip-fg); }
+.m-filter:focus-visible { outline-offset: 5px; }
+
+.m-rows { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.m-row { border-top: 1px solid var(--line); }
+.m-row[hidden] { display: none; }
+.m-row__a {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) auto; align-items: baseline; gap: 10px clamp(40px, 6vw, 112px);
+  padding: clamp(18px, 1.8vw, 28px) 0 clamp(20px, 2vw, 30px); color: var(--ink); text-decoration: none;
+}
+.m-row__a .m-meta { grid-column: 1; grid-row: 1; }
+.m-row__t { grid-column: 2; grid-row: 1; justify-self: start; max-width: 24ch; font: 400 clamp(1.5rem, .9rem + 1.6vw, 2.75rem)/1.06 var(--font-r); letter-spacing: -.015em; color: var(--black); }
+.m-row__t span {
+  padding: 0 .1em .04em; margin-inline: -.1em;
+  background: linear-gradient(var(--black), var(--black)) 0 100% / 100% 0 no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .45s var(--ease), color .2s;
+}
+.m-row__a:is(.is-hover, :focus-visible) .m-row__t span { background-size: 100% 100%; color: var(--blue); }
+.m-row__go { grid-column: 3; grid-row: 1; align-self: center; width: 24px; height: 24px; color: var(--ink); transition: transform .5s var(--ease), color .2s; }
+.m-row__a:is(.is-hover, :focus-visible) .m-row__go { transform: translateX(6px); color: var(--blue); }
+.m-row__img { display: none; }
+.m-row__a:focus-visible { outline-offset: 4px; }
+/* bez myši (dotyk) páska na hover nefunguje cez .is-hover, stačí bežný :hover */
+@media (hover: none) { .m-row__a:active .m-row__t span { background-size: 100% 100%; color: var(--blue); } }
+
+.m-empty { display: grid; justify-items: start; gap: 24px; padding: clamp(32px, 4vw, 56px) 0; border-top: 1px solid var(--line); }
+.m-empty[hidden] { display: none; }
+.m-empty__t { max-width: 20ch; margin: 0; font: 400 var(--fs-h3)/1.1 var(--font-r); color: var(--black); }
+.m-more { margin-top: clamp(28px, 3vw, 44px); }
+
+/* ---------- 4 · Deník stavby: linka týždňov ---------- */
+.m-denik__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(40px, 6vw, 112px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.m-denik__head h2 { margin: 0; max-width: 9ch; }
+.m-denik__head .perex { margin: 0; max-width: 34ch; }
+.m-soon { color: var(--planned-text); }
+.m-denik__line { margin-inline: var(--edge); }
+.m-weeks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(24px, 3vw, 48px); margin: 0; padding-top: 0; list-style: none; }
+.m-weeks li { position: relative; padding-top: clamp(28px, 3vw, 40px); color: var(--planned-text); }
+.m-weeks li::before { content: ""; position: absolute; left: 0; top: 0; width: 1px; height: clamp(18px, 2vw, 26px); background: var(--black); }   /* značka od linky k zápisu */
+.m-weeks__wk { display: inline-block; margin: 0 0 14px; padding: .12em .4em .16em; border: 1px solid var(--planned-text); font: 500 var(--fs-small)/1.3 var(--font-t); }
+.m-weeks h3 { margin-bottom: 8px; color: var(--planned-text); }
+.m-weeks p { margin: 0; }
+
+/* ---------- 5 · Archiv čísel: vejár obálok ---------- */
+.m-print__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 48px clamp(40px, 6vw, 112px); align-items: center; }
+.m-print__txt { display: grid; justify-items: start; }
+.m-print__txt h2.mark { font-size: var(--fs-mark); line-height: 1.05; letter-spacing: -.01em; }   /* páska ako nadpis sekcie */
+.m-print__txt .perex { max-width: 34ch; margin: 0 0 32px; }
+.m-print__go { display: grid; justify-items: start; gap: 22px; }   /* Archiv PDF pod výzvou */
+.m-print { overflow-x: clip; }   /* natočené obálky nesmú rozšíriť stránku */
+.m-fan { position: relative; height: clamp(360px, 38vw, 560px); }
+.m-cover {
+  --rot: calc(var(--i) * 11deg); --dx: calc(var(--i) * 36%);
+  position: absolute; left: 50%; top: 4%; width: 40%; aspect-ratio: 210 / 297; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--paper); outline: 1px solid var(--hair);
+  transform-origin: 50% 120%; translate: -50% 0; transform: translateX(var(--dx)) rotate(var(--rot));
+  transition: transform .9s var(--ease), translate .5s var(--ease);
+}
+.m-cover:nth-child(3) { z-index: 2; }
+.m-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.m-cover__mast { position: relative; z-index: 1; justify-self: start; margin: 8% 0 0; padding: .06em .2em .08em; background: var(--black); color: var(--blue); font: 400 clamp(.8rem, .4rem + .7vw, 1.2rem)/1.05 var(--font-r); white-space: nowrap; }
+.m-cover__n { position: relative; z-index: 1; grid-row: 3; justify-self: end; margin: 0 6% 5% 0; font: 400 clamp(1.6rem, 1rem + 1.6vw, 2.75rem)/1 var(--font-r); color: #fff; }
+.m-fan:hover .m-cover { --rot: calc(var(--i) * 15deg); --dx: calc(var(--i) * 48%); }
+.m-fan .m-cover:hover { translate: -50% -5%; }
+
+/* ---------- Pohyb ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* riadky indexu: linka sa vykreslí zľava, názov a meta sa odkryjú maskou zdola (js/magazin.js dáva .is-in postupne) */
+  .js .m-row { position: relative; border-top-color: transparent; }
+  .js .m-row::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease) var(--dl, 0ms); }
+  .js .m-row :is(.m-row__t, .m-meta, .m-row__go) { clip-path: inset(calc(100% + .3em) -.15em -.3em -.15em); transition: clip-path .7s cubic-bezier(.65, 0, .35, 1) calc(var(--dl, 0ms) + .12s); }
+  .js .m-row.is-in::before { transform: none; }
+  .js .m-row.is-in :is(.m-row__t, .m-meta, .m-row__go) { clip-path: inset(-.3em -.15em -.3em -.15em); }
+  .js .m-row .m-row__go { transition: clip-path .7s cubic-bezier(.65, 0, .35, 1) calc(var(--dl, 0ms) + .12s), transform .5s var(--ease), color .2s; }
+  .js .m-rows { border-bottom-color: transparent; position: relative; }
+  .js .m-rows::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--line); transform: scaleX(0); transform-origin: left; transition: transform .9s var(--ease) .3s; }
+  .js .m-rows.is-in::after { transform: none; }
+  /* hlavný článok: fotka sa jemne zmenší z priblíženia */
+  .js .m-lead__media img { transform: scale(1.08); transition: transform 1.6s var(--ease); }
+  .js .m-lead.is-in .m-lead__media img { transform: none; }
+  .js .m-lead.is-in .m-lead__a:hover .m-lead__media img { transform: scale(1.025); transition-duration: 1.2s; }
+  /* vejár: obálky začnú v kôpke a rozostúpia sa pri vstupe */
+  .js .m-fan:not(.is-on) .m-cover { transform: none; }
+  .js .m-fan .m-cover { transition-delay: calc((var(--i) + 1) * 80ms), 0ms; }
+  .js .m-fan:hover .m-cover, .js .m-fan .m-cover:hover { transition-delay: 0ms; }
+  /* Deník: zápisy prídu po linke */
+  .js .m-weeks li::before { transform: scaleY(0); transform-origin: top; transition: transform .6s var(--ease); }
+  .js .m-denik__line.is-on + .m-weeks li::before { transform: none; transition-delay: calc(.9s + var(--k, 0) * .25s); }
+  .m-weeks li:nth-child(2) { --k: 1; }
+  .m-weeks li:nth-child(3) { --k: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-cover, .m-lead__media img { transition: none; }
+}
+
+/* ---------- Tablet a mobil ---------- */
+@media (max-width: 900px) {
+  .m-print__grid { grid-template-columns: minmax(0, 1fr); }
+  .m-fan { height: clamp(320px, 70vw, 520px); }
+}
+@media (max-width: 760px) {
+  .m-denik__head { grid-template-columns: minmax(0, 1fr); }
+  .m-lead > .m-lead__mark.strip { font-size: 1.375rem; top: 16px; }
+  .m-lead__a { height: auto; display: grid; }
+  .m-lead__media { position: relative; aspect-ratio: 4 / 3; }
+  .m-lead__card { position: relative; width: auto; padding: 24px 0 8px calc(var(--gutter) - var(--edge)); }
+  .m-filters { gap: 6px 18px; }
+  /* riadok: miniatúra vľavo, vedľa meta a názov */
+  .m-row__a { grid-template-columns: 88px minmax(0, 1fr); gap: 8px 16px; align-items: start; padding: 16px 0 18px; }
+  .m-row__img { display: block; grid-column: 1; grid-row: 1 / span 2; width: 88px; aspect-ratio: 1; object-fit: cover; }
+  .m-row__a .m-meta { grid-column: 2; grid-row: 1; }
+  .m-row__t { grid-column: 2; grid-row: 2; font-size: 1.375rem; }
+  .m-row__go { display: none; }
+  .m-weeks { grid-template-columns: minmax(0, 1fr); }
+  .m-cover { width: 44%; }
+  .m-fan { height: 74vw; }
+  .m-print__go .cta { font-size: clamp(1.375rem, 6vw, 2rem); white-space: normal; }
+}

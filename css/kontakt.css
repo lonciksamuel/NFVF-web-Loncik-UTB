@@ -1,0 +1,82 @@
+/* ==========================================================================
+   NFVF 3.0 – Kontakt (kontakt.html, 15. 12. 2026, PLAN-kontakt-3.0.md). Jednoducho, bez scén.
+   Stojí na css/papir.css + css/stranky.css (.capsule__field, .capsule__check). Formulár (ukážka): js/kontakt.js.
+   ========================================================================== */
+
+.k-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 112px); align-items: start; }
+.k-head { display: grid; justify-items: start; }
+.k-head h1 { max-width: 9ch; margin-bottom: 22px; font-size: clamp(2.75rem, 1rem + 4.2vw, 5.5rem); line-height: .96; letter-spacing: -.03em; color: var(--black); }
+.k-head h2 { max-width: 9ch; }
+.k-head .perex { max-width: 30ch; margin: 0; }
+
+/* odkaz v texte (e-mail, telefón): podčiarknutý, hover = páska */
+.k-a { color: var(--ink); text-decoration: none; }
+.k-a span {
+  padding: .04em .14em; margin-inline: -.14em;
+  background: linear-gradient(var(--ink), var(--ink)) 0 100% / 100% 1px no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .45s var(--ease), color .2s;
+}
+.k-a:is(:hover, :focus-visible) span { background-image: linear-gradient(var(--strip-bg), var(--strip-bg)); background-size: 100% 100%; color: var(--strip-fg); }
+
+/* ---------- 1 · Kontakty ---------- */
+.k-top { padding-top: clamp(48px, 7vw, 112px); }
+.k-rows { border-top: 1px solid var(--line); }
+.k-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 12px 32px; padding: clamp(22px, 2.4vw, 32px) 0; border-bottom: 1px solid var(--line); }
+.k-row__topic { margin: 0; padding-top: .5em; font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); }
+.k-row__who { display: grid; justify-items: start; }
+.k-row__who h2 { margin: 0 0 6px; font-size: var(--fs-h3); line-height: 1.12; letter-spacing: -.01em; }
+.k-row__who p { margin: 0 0 18px; font-size: var(--fs-body); line-height: 1.5; color: var(--ink); }
+.k-row__who p:last-child { margin-bottom: 0; }
+.k-row__who .link { margin-top: 4px; }
+
+/* ---------- 2 · Formulár ---------- */
+.k-form-sec .panel { padding-block: clamp(64px, 7vw, 120px); }
+.k-form { display: grid; gap: 26px; }
+.k-fields { display: grid; gap: 22px; }
+.k-set { margin: 0; padding: 0; border: 0; min-width: 0; }
+.k-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.k-chip { position: relative; cursor: pointer; }
+.k-chip > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+/* čip ako na Podpořte: bez obrysu, hover = modrá linka zľava a modré písmo, vybraný = modrá výplň */
+.k-chip > span {
+  display: block; padding: .4em .62em .26em; color: var(--ink);
+  font-family: var(--font-r); font-size: clamp(1.125rem, 1rem + .4vw, 1.375rem); line-height: 1; letter-spacing: -.01em;
+  background: linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 0 no-repeat, linear-gradient(var(--blue), var(--blue)) 0 100% / 0 2px no-repeat;
+  transition: background-size .45s var(--ease), color .2s;
+}
+.k-chip:hover > span { background-size: 100% 0, 100% 2px; color: var(--blue); }
+.k-chip > input:checked + span, .k-chip:hover > input:checked + span { background-size: 100% 100%, 100% 2px; color: var(--black); }
+.k-chip > input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 3px; }
+.k-form .capsule__text { min-height: 6em; font: 400 clamp(1.5rem, 1rem + 1vw, 2rem)/1.2 var(--font-r); letter-spacing: -.01em; }   /* Kontakt ostáva Rinterom (schránka v Příběhu od 16. 12. 2026 písmom e-mailu) */
+.k-send { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
+.k-form .cta { --cta-fill: var(--blue); --cta-on: var(--black); --cta-line: var(--ink); color: var(--ink); }
+.k-note { margin: 0; font-size: var(--fs-note); color: var(--ink-2); }
+.k-note a { color: var(--ink); text-underline-offset: 3px; }
+.k-form .msg { margin: 0; color: var(--ink); }
+.k-form .msg.err { color: #ff8a80; font-weight: 600; }
+
+/* ---------- 3 · Údaje fondu ---------- */
+.k-facts-sec { padding-bottom: 0; }
+.k-facts { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 24px 32px; margin: 0; }
+.k-facts div { padding-top: 14px; border-top: 1px solid var(--line); }
+.k-facts dt { margin-bottom: 8px; font: 500 var(--fs-small)/1.3 var(--font-t); color: var(--ink-2); }
+.k-facts dd { margin: 0; font: 400 clamp(1.25rem, 1rem + .6vw, 1.625rem)/1.2 var(--font-r); letter-spacing: -.01em; color: var(--black); }
+.k-facts__more { font: 500 var(--fs-small)/1.3 var(--font-t); letter-spacing: 0; white-space: nowrap; }
+
+/* ---------- 4 · Dotazy ke stavbě ---------- */
+.k-build__row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
+.k-build h2 { margin-bottom: 10px; font-size: var(--fs-h3); }
+.k-build p { max-width: 46ch; margin: 0; color: var(--ink-2); }
+
+/* ---------- Tablet a mobil ---------- */
+@media (max-width: 900px) {
+  .k-grid { grid-template-columns: minmax(0, 1fr); }
+  .k-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .k-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .k-row__topic { padding-top: 0; }
+  .k-facts { grid-template-columns: minmax(0, 1fr); }
+  .k-build__row { align-items: start; }
+}

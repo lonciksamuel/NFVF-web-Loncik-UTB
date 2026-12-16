@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vydržte. – Vltavská filharmonie otevře v roce 2033</title>
+<meta name="description" content="Sedm let uteče jak voda. V roce 2033 otevřeme Vltavskou filharmonii. Nechte nám e-mail a dáme vám vědět u každého důležitého milníku.">
+<meta name="theme-color" content="#e3c986">
+<meta property="og:title" content="Vydržte. Sedm let uteče jak voda.">
+<meta property="og:description" content="V roce 2033 otevřeme Vltavskou filharmonii.">
+<meta property="og:image" content="fotky/vydrzte/og-sedm.jpg">
+<link rel="icon" href="img/logo-vf-praha.png">
+<link rel="preload" href="fonts/Rinter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/vydrzte.css?v=30i">
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<!-- Navigácia: záložka s „Vydržte.“ a logom VF vo farbe aktuálnej obrazovky -->
+<header class="vy-nav" data-nav>
+  <a class="vy-nav__home" href="#uvod" aria-label="Vydržte. Vltavská filharmonie – na začátek">
+    <span class="vy-nav__word">Vydržte.</span>
+    <img class="vf-logo" src="img/logo-vf-praha.png" alt="" width="358" height="195">
+  </a>
+</header>
+
+<main id="obsah" class="deck">
+
+  <!-- 1. ÚVOD — fotka na celé okno, rok 2026 → 2033, „Sedm let uteče jak voda“, formulár -->
+  <section class="slide intro kv" id="uvod" data-slide data-title="Úvod" data-c="gold" aria-labelledby="hero-t" data-field-host>
+    <div class="intro__frame kv__panel" data-intro>
+      <!-- fotka ku každému roku 2026–2033 (prelínajú sa s valčekmi roka), posledná ostane pod nadpisom a formulárom -->
+      <div class="kv__img intro__imgs" data-years>
+        <img src="fotky/hero-vf-poster.jpg" alt="Vizualizace Vltavské filharmonie za soumraku" fetchpriority="high">
+        <img src="fotky/uvod/most-1440.jpg" alt="" loading="lazy">
+        <img src="fotky/uvod/hmla-1440.jpg" alt="" loading="lazy">
+        <img src="fotky/vf-z-hlavkova-mostu.jpg" alt="" loading="lazy">
+        <img src="fotky/uvod/arch-strecha-1440.jpg" alt="" loading="lazy">
+        <img src="fotky/vf-hmla-nabrezi.jpg" alt="" loading="lazy">
+        <img src="fotky/uvod/arch-sal-1440.jpg" alt="" loading="lazy">
+        <img src="fotky/vf-noc-odraz.jpg" alt="" loading="lazy" style="object-position:50% 62%">
+      </div>
+      <p class="intro__year" aria-hidden="true" data-cut="year"><span class="intro__yr"><span>2</span><span>0</span><span class="roll" data-roll="tens"><span>2</span><span>3</span></span><span class="roll" data-roll="units"><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span></span></span></p>
+      <h1 class="kv__h intro__h" id="hero-t">
+        <span class="kv__l kv__l--l" data-cut="line">Sedm</span>
+        <span class="kv__l kv__l--m" data-cut="line">let uteče</span>
+        <span class="kv__l kv__l--r" data-cut="line">jak voda</span>
+      </h1>
+      <div class="kv__notch intro__card" data-cut="card" id="registrace">
+        <p class="kv__sub">V roce 2033 otevřeme Vltavskou filharmonii.</p>
+        <form class="vy-form" data-demo novalidate>
+          <fieldset>
+            <legend class="hero__lbl">Do Vltavské filharmonie se těším…</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="zajem" value="jazz" data-field="mint">i na jazz</label>
+              <label class="chip"><input type="radio" name="zajem" value="tanec" data-field="coral">i na tanec</label>
+              <label class="chip"><input type="radio" name="zajem" value="cteni" data-field="sky">za dobrým čtením</label>
+              <label class="chip"><input type="radio" name="zajem" value="kava" data-field="butter">na dobrou kávu</label>
+              <label class="chip"><input type="radio" name="zajem" value="klasika" data-field="peach">na klasiku</label>
+              <label class="chip"><input type="radio" name="zajem" value="rande" data-field="gold" checked>na rande</label>
+            </div>
+          </fieldset>
+          <div class="inline-form"><label class="sr-only" for="vy-mail">E-mail</label><input class="input" id="vy-mail" type="email" placeholder="váš@email.cz" autocomplete="email" required><button class="btn" type="submit">Vydržím</button></div>
+          <p class="form-msg" role="status"></p>
+          <p class="note">Žádný spam. Jen milníky a pozvánky. Odesláním souhlasíte se <a href="ochrana-osobnich-udaju.html">zpracováním údajů</a>.</p>
+        </form>
+      </div>
+      <span class="kv__badge">Vizualizace BIG</span>
+      <span class="intro__hint" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3v13M5 11l5 5 5-5"/></svg></span>
+    </div>
+  </section>
+
+  <!-- 2. DĚKUJEME (po odeslání) -->
+  <section class="slide thanks" id="dekujeme" data-slide data-hold data-title="Děkujeme" data-c="peach" aria-labelledby="th-t" tabindex="-1">
+    <div class="wrap thanks__grid">
+      <div class="thanks__a">
+        <h2 class="h2" id="th-t">Díky. Vydržíme spolu.</h2>
+        <p class="lead">Potvrďte prosím e-mail. První zprávu pošleme u povolení stavby.</p>
+      </div>
+      <div class="thanks__b">
+        <div><h3>Pozvěte někoho na rande v roce 2033</h3><p><a class="btn" href="#" data-share><span>Sdílet pozvánku</span></a></p></div>
+        <div><h3>Nechte vzkaz v časové schránce</h3><p class="muted">Otevřeme ji při zahájení provozu. Na webu nadačního fondu.</p><a class="link" href="pribeh.html#schranka"><span>Napsat vzkaz</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MANIFEST -->
+  <section class="slide manifest" id="manifest" data-slide data-hold data-title="Manifest" data-c="paper" aria-labelledby="mf-t">
+    <div class="wrap manifest__grid">
+      <h2 class="manifest__q" id="mf-t" data-ribbon><span>Jsou věci,</span> <span>které si rozhodně</span> <span>nechceme nechat ujít.</span></h2>
+      <div class="manifest__b rv">
+        <p class="lead">Vltavská filharmonie se svou světovou architekturou a úžasnými koncerty bude jednou z nich.</p>
+        <p class="muted">Jenže abychom se toho za sedm let ve zdraví dočkali, musíme pro to něco udělat. A na tom je třeba začít pracovat už dnes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FOTKY — fotky vizualizací a medzi nimi fakty, prepínajú sa scrollom -->
+  <section class="slide show" id="fotky" data-slide data-title="Fotky" data-c="paper" aria-label="Vizualizace Vltavské filharmonie" data-show>
+    <!-- prichytené okno; fotky sa prepínajú scrollom (výška snímky podľa počtu fotiek, js/vydrzte.js) -->
+    <div class="show__frame">
+    <div class="show__stage" data-show-stage>
+      <!-- fotky a medzi nimi fakty (5 sálů, Bubny-Zátory, BIG); fakt má vlastnú farbu poľa a stuhu, keď príde na rad -->
+      <figure class="show__item is-on"><img src="fotky/hero-vf-poster.jpg" alt="Vltavská filharmonie za soumraku, lidé na nábřeží před budovou" loading="lazy"></figure>
+      <figure class="show__item"><img src="fotky/uvod/most-2560.jpg" alt="Vltavská filharmonie na břehu Vltavy, pohled od vody" loading="lazy"></figure>
+      <!-- fakt: 5 sálů -->
+      <div class="show__item fact kv kv--peach" id="saly" data-c="peach">
+        <div class="fact__frame kv__panel" data-kv>
+          <img class="kv__img" src="fotky/uvod/arch-sal-1536.jpg" alt="Hlavní sál s orchestrem na pódiu, hlediště kolem dokola" loading="lazy" style="object-position:50% 55%">
+          <h2 class="kv__h fact__h" id="f1-t"><span class="kv__l kv__l--l" data-cut="line">5 sálů</span></h2>
+          <div class="kv__notch fact__notch" data-cut="notch"><p class="fact__p">Hlavní sál pro 1&nbsp;800 posluchačů a čtyři další.</p></div>
+        </div>
+      </div>
+      <figure class="show__item"><img src="fotky/uvod/arch-strecha-1802.jpg" alt="Veřejná promenáda pod terasami budovy, lidé u řeky" loading="lazy"></figure>
+      <figure class="show__item"><img src="fotky/uvod/hmla-2560.jpg" alt="Budova v ranní mlze nad Vltavou" loading="lazy"></figure>
+      <!-- fakt: Bubny-Zátory -->
+      <div class="show__item fact kv kv--butter" id="bubny-zatory" data-c="butter">
+        <div class="fact__frame kv__panel" data-kv>
+          <img class="kv__img" src="fotky/vf-z-hlavkova-mostu.jpg" alt="Vltavská filharmonie z Hlávkova mostu, za ní nová čtvrť" loading="lazy" style="object-position:50% 60%">
+          <h2 class="kv__h fact__h" id="f2-t"><span class="kv__l kv__l--l" data-cut="line">Bubny-</span><span class="kv__l kv__l--m" data-cut="line">Zátory</span></h2>
+          <div class="kv__notch fact__notch" data-cut="notch"><p class="fact__p">Z bývalého nádraží nová čtvrť s 10&nbsp;000 byty.</p></div>
+        </div>
+      </div>
+      <figure class="show__item"><img src="fotky/vf-hmla-nabrezi.jpg" alt="Budova v mlze na nábřeží" loading="lazy"></figure>
+      <!-- fakt: BIG -->
+      <div class="show__item fact kv kv--sky" id="big" data-c="sky">
+        <div class="fact__frame kv__panel" data-kv>
+          <img class="kv__img" src="fotky/uvod/arch-autor2-2560.jpg" alt="Bjarke Ingels v hledišti sálu" loading="lazy" style="object-position:50% 30%">
+          <h2 class="kv__h fact__h" id="f3-t"><span class="kv__l kv__l--l fact__logo" data-cut="line"><span class="sr-only">BIG</span><svg class="big-logo" aria-hidden="true" viewBox="0 0 451 251">
+<rect x="0" y="164.8" width="164" height="41.2" style="--i: 0"/>
+<rect x="0" y="123.6" width="41" height="41.2" style="--i: 1"/>
+<rect x="0" y="82.4" width="164" height="41.2" style="--i: 2"/>
+<rect x="0" y="41.2" width="41" height="41.2" style="--i: 3"/>
+<rect x="0" y="0" width="123" height="41.2" style="--i: 4"/>
+<rect x="82" y="41.2" width="41" height="41.2" style="--i: 5"/>
+<rect x="123" y="123.6" width="41" height="41.2" style="--i: 6"/>
+<rect x="205" y="0" width="41" height="206" style="--i: 7"/>
+<rect x="287" y="164.8" width="164" height="41.2" style="--i: 8"/>
+<rect x="287" y="41.2" width="41" height="123.6" style="--i: 9"/>
+<rect x="287" y="0" width="164" height="41.2" style="--i: 10"/>
+<rect x="369" y="82.4" width="82" height="41.2" style="--i: 11"/>
+<rect x="410" y="123.6" width="41" height="41.2" style="--i: 12"/>
+<path class="arch-logo__cap" d="M0 225h15.6v5.2h-15.6zM41.5 225h5.2v20.8h-5.2zM51.8 225h20.7v5.2h-20.7zM77.8 225h20.7v5.2h-20.7zM103.7 225h5.2v10.4h-5.2zM119.2 225h5.2v10.4h-5.2zM129.6 225h20.7v5.2h-20.7zM171.1 225h5.2v26h-5.2zM181.4 225h20.7v5.2h-20.7zM207.4 225h20.7v5.2h-20.7zM233.3 225h20.7v5.2h-20.7zM259.2 225h5.2v20.8h-5.2zM285.1 225h20.7v5.2h-20.7zM326.6 225h20.7v5.2h-20.7zM352.5 225h20.7v5.2h-20.7zM378.4 225h20.7v5.2h-20.7zM404.3 225h5.2v20.8h-5.2zM419.9 225h5.2v20.8h-5.2zM430.3 225h20.7v5.2h-20.7zM0 230.2h5.2v5.2h-5.2zM10.4 230.2h5.2v5.2h-5.2zM51.8 230.2h5.2v5.2h-5.2zM67.4 230.2h5.2v5.2h-5.2zM77.8 230.2h5.2v5.2h-5.2zM93.3 230.2h5.2v5.2h-5.2zM129.6 230.2h5.2v5.2h-5.2zM181.4 230.2h5.2v20.8h-5.2zM197 230.2h5.2v20.8h-5.2zM207.4 230.2h5.2v15.6h-5.2zM233.3 230.2h5.2v5.2h-5.2zM285.1 230.2h5.2v5.2h-5.2zM326.6 230.2h5.2v15.6h-5.2zM352.5 230.2h5.2v5.2h-5.2zM368.1 230.2h5.2v5.2h-5.2zM378.4 230.2h5.2v15.6h-5.2zM394 230.2h5.2v15.6h-5.2zM430.3 230.2h5.2v5.2h-5.2zM445.8 230.2h5.2v5.2h-5.2zM0 235.4h20.7v5.2h-20.7zM51.8 235.4h20.7v5.2h-20.7zM77.8 235.4h15.6v5.2h-15.6zM103.7 235.4h15.6v5.2h-15.6zM129.6 235.4h20.7v5.2h-20.7zM217.7 235.4h10.4v5.2h-10.4zM233.3 235.4h20.7v5.2h-20.7zM285.1 235.4h20.7v5.2h-20.7zM337 235.4h10.4v5.2h-10.4zM352.5 235.4h15.6v5.2h-15.6zM430.3 235.4h20.7v5.2h-20.7zM0 240.6h5.2v5.2h-5.2zM15.6 240.6h5.2v5.2h-5.2zM25.9 240.6h5.2v5.2h-5.2zM51.8 240.6h5.2v10.4h-5.2zM67.4 240.6h5.2v10.4h-5.2zM77.8 240.6h5.2v10.4h-5.2zM93.3 240.6h5.2v10.4h-5.2zM103.7 240.6h5.2v10.4h-5.2zM119.2 240.6h5.2v10.4h-5.2zM129.6 240.6h5.2v5.2h-5.2zM222.9 240.6h5.2v5.2h-5.2zM233.3 240.6h5.2v5.2h-5.2zM300.7 240.6h5.2v5.2h-5.2zM342.1 240.6h5.2v5.2h-5.2zM352.5 240.6h5.2v10.4h-5.2zM368.1 240.6h5.2v10.4h-5.2zM430.3 240.6h5.2v10.4h-5.2zM0 245.8h20.7v5.2h-20.7zM25.9 245.8h20.7v5.2h-20.7zM129.6 245.8h20.7v5.2h-20.7zM207.4 245.8h20.7v5.2h-20.7zM233.3 245.8h20.7v5.2h-20.7zM259.2 245.8h20.7v5.2h-20.7zM285.1 245.8h20.7v5.2h-20.7zM326.6 245.8h20.7v5.2h-20.7zM378.4 245.8h20.7v5.2h-20.7zM404.3 245.8h20.7v5.2h-20.7z"/>
+</svg></span></h2>
+          <div class="kv__notch fact__notch" data-cut="notch"><p class="fact__p">Návrh kodaňského studia Bjarkeho Ingelse.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-show-live></p>
+    <span class="kv__badge show__badge">Vizualizace BIG</span>
+    </div>
+  </section>
+
+  <!-- 5. KAMPAŇ — TV spot -->
+  <section class="slide campaign" id="spot" data-slide data-hold data-title="Spot" data-c="sky" aria-labelledby="cp-t">
+    <div class="wrap">
+      <div class="campaign__head">
+        <h2 class="h2" id="cp-t" data-ribbon>Paní Medvecká trénuje na rok 2033.</h2>
+        <p class="muted rv">Ledová koupel, zelené smoothie, veslování na Vltavě. Paní Medvecká se udržuje v kondici, aby se otevření Vltavské filharmonie dočkala v plné síle. Celý spot doprovází Vltava Bedřicha Smetany.</p>
+      </div>
+      <!-- Výsledný TV spot. Video dodá agentura: fotky/vydrzte/spot-vydrzte.mp4 (+ .webm) -->
+      <div class="spot rv" data-spot>
+        <video class="spot__video" preload="none" playsinline poster="fotky/vydrzte/spot-5.jpg" aria-label="TV spot Vydržte, 20 sekund">
+          <source src="fotky/vydrzte/spot-vydrzte.webm" type="video/webm">
+          <source src="fotky/vydrzte/spot-vydrzte.mp4" type="video/mp4">
+        </video>
+        <button class="spot__play" type="button"><i aria-hidden="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5.5 3.5v13l11-6.5z"/></svg></i><span>Přehrát spot</span><span class="spot__dur">0:20</span></button>
+        <p class="spot__msg" role="status" hidden>Spot dokončujeme, brzy ho tu pustíme.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KAMPAŇ — rádiový spot. Zvuk dodá agentura: fotky/vydrzte/radio-babicka.mp3 -->
+  <section class="slide radio-sl" id="radio" data-slide data-hold data-title="Rádio" data-c="coral" aria-labelledby="rd-t">
+    <div class="wrap">
+      <div class="radio" data-audio>
+        <p class="radio__desc" id="rd-t">Babička skáče přes švihadlo a vnučka nechápe proč. Chce být ve formě, má totiž rande. Za sedm let, se Smetanou, nebo s Dvořákem. Poslechněte si rádiový spot kampaně.</p>
+        <div class="radio__player">
+          <audio preload="none"><source src="fotky/vydrzte/radio-babicka.mp3" type="audio/mpeg"></audio>
+          <button class="radio__btn" type="button" aria-label="Přehrát rádiový spot" aria-pressed="false">
+            <svg class="i-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 3.5v13l11-6.5z"/></svg>
+            <svg class="i-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3.5h3.5v13H5zM11.5 3.5H15v13h-3.5z"/></svg>
+          </button>
+          <div class="radio__track">
+            <div class="wave" data-wave aria-hidden="true"></div>
+            <div class="radio__meta"><span data-time>0:00</span><span>0:20</span></div>
+          </div>
+          <p class="radio__msg" role="status" hidden>Spot dokončujeme, brzy ho tu pustíme.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MILNÍKY — schody -->
+  <section class="slide miles reveal-steps" id="milniky" data-slide data-hold data-title="Milníky" data-c="paper" aria-labelledby="ms-t">
+    <div class="wrap">
+      <div class="miles__head">
+        <h2 class="h2" id="ms-t" data-ribbon>Už jen sedm let.</h2>
+        <p class="muted" style="max-width:420px">Jeden e-mail u každého milníku. Pozvánky na akce, které začnou dřív než budova.</p>
+      </div>
+      <ol class="steps">
+        <li class="now" style="--h:34%;--w:52%"><span class="y">2026</span><p>Dnes</p><em>Začínáme trénovat</em></li>
+        <li style="--c:var(--mint);--h:50%;--w:64%"><span class="y">2027</span><p>Povolení záměru</p><em>Pošleme zprávu</em></li>
+        <li style="--c:var(--sky);--h:66%;--w:76%"><span class="y">2028</span><p>Zahájení stavby</p><em>Pošleme zprávu</em></li>
+        <li style="--c:var(--coral);--h:83%;--w:88%"><span class="y">2033</span><p>Zkušební provoz</p><em>Pozvánka</em></li>
+        <li style="--c:var(--gold);--h:100%;--w:100%"><span class="y">2034</span><p>První sezóna</p><em>Pozvánka</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. ZÁVĚREČNÁ VÝZVA — pozadie vytvoria stuhy -->
+  <section class="slide cta" id="vydrzite" data-slide data-hold data-title="Vydržíte?" data-c="mint" aria-labelledby="vs-t" data-bands>
+    <div class="cta__frame">
+      <div class="cta__bands" aria-hidden="true" data-bands-box></div>
+      <div class="wrap cta__in">
+        <h2 class="cta__h" id="vs-t" data-ribbon="manual">Vydržíte s&nbsp;námi?</h2>
+        <p class="cta__sub rv">Jeden e-mail u každého milníku. Pozvánky na akce, které začnou dřív než budova.</p>
+        <form class="vy-form rv" data-demo novalidate>
+          <div class="inline-form inline-form--stack"><label class="sr-only" for="vy-mail2">E-mail</label><input class="input" id="vy-mail2" type="email" placeholder="váš@email.cz" autocomplete="email" required><button class="btn" type="submit">Vydržím</button></div>
+          <p class="form-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. PREKLIKY — okienka do oficiálneho webu a webu nadačného fondu -->
+  <nav class="slide go" id="dal" data-slide data-title="Dál" data-c="paper" aria-label="Další informace">
+    <div class="wrap go__grid">
+      <div class="go__item rv">
+        <span class="win win--vf" aria-hidden="true">
+          <span class="win__bar"><i></i><i></i><i></i><span class="win__url">vltavskafilharmonie.cz</span></span>
+          <span class="win__page">
+            <span class="vfo__hdr"><span class="vfo__logo"></span><span class="vfo__nav"><span>Lokalita</span><span>Projekt</span><span>Architektura</span><span>3D prohlídka</span><span>Nadační fond</span></span></span>
+            <span class="vfo__hero"><img src="fotky/uvod/most-1440.jpg" alt="" loading="lazy"><span class="vfo__t">Vltavská filharmonie</span><span class="vfo__s">Národní hudební centrum</span></span>
+          </span>
+        </span>
+        <span class="go__cap"><span class="go__k">vltavskafilharmonie.cz</span><a class="go__t" href="https://www.vltavskafilharmonie.cz">Oficiální web projektu</a><i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></span>
+      </div>
+      <div class="go__item rv">
+        <!-- živý náhľad úvodu webu fondu 3.0 (index.html), zmenšený z 1440 × 900 (js/vydrzte.js, --s) -->
+        <span class="win win--nf" aria-hidden="true">
+          <span class="win__bar"><i></i><i></i><i></i><span class="win__url">nadacnifondvf.cz</span></span>
+          <span class="win__page" data-live><iframe src="index.html" title="Náhled webu Nadačního fondu Vltavské filharmonie" tabindex="-1" loading="lazy" scrolling="no"></iframe></span>
+        </span>
+        <span class="go__cap"><span class="go__k">Nadační fond Vltavské filharmonie</span><a class="go__t" href="index.html">Nadační fond VF</a><i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10h13M11 5l5 5-5 5"/></svg></i></span>
+      </div>
+    </div>
+  </nav>
+</main>
+
+<footer class="vy-foot">
+  <div class="wrap">
+    <div class="vy-foot__top">
+      <p class="vy-foot__word">Vydržte.</p>
+      <img class="vf-logo" src="img/logo-vf-praha.png" alt="Vltavská filharmonie Praha" width="358" height="195">
+    </div>
+    <div class="vy-foot__bot">
+      <nav aria-label="Odkazy"><a href="https://www.vltavskafilharmonie.cz">vltavskafilharmonie.cz</a><a href="index.html">Nadační fond VF</a><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></nav>
+      <span>Vizualizace: BIG – Bjarke Ingels Group. Informace odpovídají stavu projektu k říjnu 2026.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/vydrzte.js?v=30i" defer></script>
+</body>
+</html>

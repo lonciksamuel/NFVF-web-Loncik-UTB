@@ -1,0 +1,129 @@
+/* ==========================================================================
+   NFVF 3.0 – Galerie (galerie.html, 15. 12. 2026, PLAN-galerie-3.0.md).
+   Stojí na css/papir.css + css/stranky.css. Písmo a čísla (zároveň filter) → mozaika od okraja po okraj → Pro média.
+   Mozaiku, filter a prehliadač riadi js/galerie.js; bez JS je to obyčajná mriežka s odkazmi na fotky.
+   ========================================================================== */
+
+/* ---------- 1 · Úvod: písmo a čísla ---------- */
+.g-head { padding-top: clamp(48px, 6vw, 96px); padding-bottom: clamp(40px, 5vw, 72px); }   /* stránka začína číslami (15. 12. 2026) */
+
+/* čísla = filter: počet fotiek veľkým Rinterom, pod ním názov; vybrané je modré (číslo, hrubá linka navrchu, páska na názve), ostatné čierne */
+.g-nums { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.g-num {
+  position: relative; display: grid; justify-items: start; align-content: start; gap: 14px;
+  padding: clamp(14px, 1.4vw, 22px) 16px 4px 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; color: var(--ink);
+}
+.g-num::before { content: ""; position: absolute; left: 0; right: 16px; top: -2px; height: 3px; background: var(--blue); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.g-num[aria-pressed="true"]::before { transform: none; }
+.g-num__n { font: 400 clamp(3rem, 1rem + 6vw, 7.5rem)/.9 var(--font-r); letter-spacing: .02em;   /* Rinter: „1“ má dlhú vlajku, voľnejšia prestrkávka */ color: var(--black); transition: color .3s var(--ease); }
+.g-num__t span {
+  padding: .1em .25em .14em; margin-inline: -.25em; font: 500 var(--fs-small)/1.3 var(--font-t);
+  background: linear-gradient(var(--strip-bg), var(--strip-bg)) 0 100% / 100% 0 no-repeat;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-size .45s var(--ease), color .2s;
+}
+.g-num[aria-pressed="true"] .g-num__n { color: var(--blue); }
+.g-num[aria-pressed="true"] .g-num__t span, .g-num:is(:hover, :focus-visible) .g-num__t span { background-size: 100% 100%; color: var(--strip-fg); }
+.g-num:focus-visible { outline-offset: 6px; }
+
+/* ---------- 2 · Mozaika ---------- */
+.g-gal { container-type: inline-size; padding-bottom: var(--sec); }
+.gal { --gap: clamp(6px, .7vw, 10px); display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--gap); margin-inline: var(--edge); }
+.gal[hidden] { display: none; }
+.gal__tile { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 10; background: var(--hair); cursor: zoom-in; }
+.gal__tile[hidden] { display: none; }
+.gal__tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.gal__tile:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.gal__tile:focus-visible .gal__cap span { clip-path: inset(0); }
+/* popisok na páske, pri hoveri vyrastie zľava; na dotyku stále */
+.gal__cap { position: absolute; left: 0; bottom: 0; max-width: calc(100% - 24px); pointer-events: none; line-height: 0; }
+.gal__cap span { display: inline-block; padding: .32em .55em .38em; background: var(--black); color: var(--blue); font: 500 var(--fs-small)/1.25 var(--font-t); clip-path: inset(0 100% 0 0); transition: clip-path .45s var(--ease); }
+.gal__tile:hover .gal__cap span { clip-path: inset(0); }
+@media (hover: none) { .gal__cap span { clip-path: none; font-size: var(--fs-note); } }
+
+/* mozaika (js/galerie.js): 12 stĺpcov, riadok je šestina výšky malej dlaždice (3 stĺpce, pomer 1,6);
+   veľká dlaždica 6 × 12, malé 3 × 6, rad troch 4 × 8, panoráma 12 × 18. Polohu píše JS do grid-area. */
+.js .gal.is-mosaic {
+  --cw: calc((100cqw - 2 * var(--edge) - 11 * var(--gap)) / 12);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: calc(((3 * var(--cw) + 2 * var(--gap)) / 1.6 - 5 * var(--gap)) / 6);
+}
+.js .gal.is-mosaic .gal__tile { aspect-ratio: auto; }
+
+/* stavba: zatiaľ nič, linka so štvorčekmi ako os po 2028 */
+.g-empty { display: grid; gap: clamp(32px, 4vw, 56px); margin-inline: var(--edge); padding-block: clamp(24px, 4vw, 64px) clamp(48px, 6vw, 96px); }
+.g-empty[hidden] { display: none; }
+.g-empty__t { max-width: 22ch; margin: 0; padding-inline: calc(var(--gutter) - var(--edge)); font: 400 var(--fs-h2)/1.02 var(--font-r); letter-spacing: -.02em; color: var(--black); }
+
+/* ---------- 3 · Pro média ---------- */
+.g-media { padding-top: clamp(24px, 4vh, 48px); padding-bottom: 0; }   /* navrchu stránky (16. 12. 2026) */
+.g-media__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 6vw, 112px); align-items: start; }
+.g-media__head { display: grid; justify-items: start; }
+.g-media__head h2 { max-width: 10ch; margin-bottom: 20px; }
+.g-media__head .perex { max-width: 34ch; margin: 0 0 28px; }
+.g-docs { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.g-docs li { border-bottom: 1px solid var(--line); }
+.g-doc { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px 24px; padding: clamp(20px, 2vw, 28px) 0; color: var(--ink); text-decoration: none; }
+.g-doc__name { grid-column: 1; margin: 0; font: 400 var(--fs-h3)/1.1 var(--font-r); letter-spacing: -.01em; color: var(--ink); }
+.g-doc__name span {
+  padding: .04em .14em .08em; margin-inline: -.14em;
+  background: linear-gradient(var(--strip-bg), var(--strip-bg)) 0 100% / 100% 0 no-repeat;
+  transition: background-size .45s var(--ease), color .2s;
+}
+a.g-doc:is(:hover, :focus-visible) .g-doc__name span { background-size: 100% 100%; color: var(--strip-fg); }
+.g-doc__what { grid-column: 1; margin: 0; font-size: var(--fs-small); color: var(--ink-2); }
+.g-doc__fmt { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; gap: 10px; font: 500 var(--fs-small)/1 var(--font-t); color: var(--ink-2); white-space: nowrap; transition: color .2s; }
+.g-doc__fmt svg { width: 20px; height: 20px; transition: transform .5s var(--ease); }
+a.g-doc:is(:hover, :focus-visible) .g-doc__fmt { color: var(--blue); }
+a.g-doc:is(:hover, :focus-visible) .g-doc__fmt svg { transform: translateY(3px); }
+.g-doc--terms .g-doc__name { color: var(--ink-2); }
+
+/* ---------- Prehliadač (js/galerie.js; základ .photo-viewer v css/papir.css) ---------- */
+.photo-viewer--gal { cursor: default; }
+.photo-viewer--gal .photo-viewer__caption { padding-inline: 120px; }
+.gv__btn {
+  position: fixed; z-index: 2; top: 50%; display: grid; place-items: center; width: 56px; height: 56px; translate: 0 -50%;
+  border: 0; background: transparent; color: var(--on-black); cursor: pointer; opacity: 0; transition: opacity .3s var(--ease) .15s, background-color .2s, color .2s;
+}
+.gv__btn svg { width: 26px; height: 26px; }
+.gv__btn:is(:hover, :focus-visible) { background: var(--blue); color: var(--black); }
+.gv__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.gv__prev { left: var(--edge); }
+.gv__next { right: var(--edge); }
+.gv__close { top: var(--edge); right: var(--edge); translate: none; }
+.gv__count { position: fixed; left: max(20px, calc(var(--gutter) - var(--edge))); bottom: 24px; margin: 0; color: var(--on-black-2); font: 500 15px/1.3 var(--font-t); font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .3s var(--ease) .15s; }
+.photo-viewer.is-open :is(.gv__btn, .gv__count) { opacity: 1; }
+
+/* ---------- Pohyb ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* dlaždice sa odkryjú maskou zdola (fotka sa pritom jemne zmenší), pri zmene filtra odídu maskou nahor */
+  .js .gal__tile { clip-path: inset(100% 0 0 0); }
+  .js .gal__tile img { transform: scale(1.12); }
+  .js .gal__tile.is-in { clip-path: inset(0); transition: clip-path .8s cubic-bezier(.65, 0, .35, 1) var(--dl, 0ms); }
+  .js .gal__tile.is-in img { transform: none; transition: transform 1.2s var(--ease) var(--dl, 0ms); }
+  .js .gal__tile.is-in:hover img { transform: scale(1.035); transition-delay: 0ms; }
+  .js .gal__tile.is-out { clip-path: inset(0 0 100% 0); transition: clip-path .36s cubic-bezier(.65, 0, .35, 1); }
+  .js .g-empty .sq-line { clip-path: inset(0 100% 0 0); }
+  .js .g-empty .g-empty__t { clip-path: inset(calc(100% + .3em) -.15em -.3em -.15em); }
+  .js .g-empty.is-on .g-empty__t { clip-path: inset(-.3em -.15em -.3em -.15em); transition: clip-path .7s cubic-bezier(.65, 0, .35, 1); }
+  .js .g-empty.is-on .sq-line { clip-path: inset(0); transition: clip-path 1.4s cubic-bezier(.65, 0, .35, 1) .25s; }
+}
+
+/* ---------- Tablet a mobil ---------- */
+@media (max-width: 900px) {
+  .g-media__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .g-nums { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 8px; }
+  .g-num { padding-right: 10px; gap: 8px; }
+  .g-num::before { right: 10px; }
+  .g-num__n { font-size: 2.75rem; }
+  .g-num__t span { font-size: var(--fs-note); }
+  /* mozaika: dva stĺpce, veľké dlaždice cez oba */
+  .js .gal.is-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .js .gal.is-mosaic .gal__tile { grid-area: auto !important; aspect-ratio: 16 / 10; }
+  .js .gal.is-mosaic .gal__tile.is-wide { grid-column: span 2 !important; }
+  .photo-viewer--gal .photo-viewer__caption { bottom: 84px; padding-inline: 20px; }
+  .gv__prev, .gv__next { top: auto; bottom: 14px; translate: none; }
+  .gv__count { left: 50%; bottom: 30px; translate: -50% 0; }
+}

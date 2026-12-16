@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Test modré – NFVF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<!-- Pracovná stránka (nie je v menu): skúška modrej naprieč webom.
+     Do každej stránky v rámčeku prepíše modrú webu #00b2ff (CSS premenné aj napevno zapísané rgba(…), farby v SVG,
+     ktoré si skripty prečítali, a modrú v canvase sály). Zdroj webu nemení. Pri zmene modrej na webe upraviť WEB v skripte dole. -->
+<style>
+@font-face { font-family: "Rinter"; src: url("fonts/Rinter-Regular.woff2") format("woff2"); font-display: swap; }
+:root {
+  --paper: #ebebeb; --ink: #111111; --ink-2: #5d5d58; --hair: rgba(17, 17, 17, .14);
+  --blue: #00b2ff; --orig: #00b2ff;
+  --font-r: "Rinter", "Archivo", sans-serif; --font-t: "Archivo", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--paper); color: var(--ink); font: 400 14px/1.4 var(--font-t); display: grid; grid-template-columns: 340px 1fr; }
+
+/* ---------- ovládanie ---------- */
+.side { height: 100vh; overflow: auto; padding: 22px 20px 40px; border-right: 1px solid var(--hair); display: flex; flex-direction: column; gap: 22px; }
+.side h1 { margin: 0; font: 400 34px/1 var(--font-r); }
+.side h2 { margin: 0 0 8px; font: 600 11px/1 var(--font-t); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.pick { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: stretch; }
+.pick input[type=color] { width: 64px; height: 64px; padding: 0; border: 1px solid var(--ink); background: none; cursor: pointer; }
+.pick input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
+.pick input[type=color]::-webkit-color-swatch { border: 0; }
+.pick__hex { display: flex; flex-direction: column; gap: 6px; }
+.pick__hex input { width: 100%; font: 400 26px/1 var(--font-r); letter-spacing: .02em; border: 0; border-bottom: 1px solid var(--ink); background: transparent; padding: 4px 0; text-transform: uppercase; }
+.pick__hex input:focus { outline: 0; border-bottom-color: var(--blue); }
+.pick__hex small { color: var(--ink-2); }
+.row { display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: 500 13px/1 var(--font-t); color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: 8px 10px; cursor: pointer; }
+button:hover { background: var(--ink); color: var(--paper); }
+button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+
+.presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.presets button { padding: 0; border: 0; height: 44px; position: relative; background: var(--c); }
+.presets button span { position: absolute; left: 4px; bottom: 3px; font-size: 10px; color: #fff; mix-blend-mode: difference; }
+.presets button[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.presets button:hover { background: var(--c); outline: 1px solid var(--ink); outline-offset: 2px; }
+.mine { margin-top: 6px; }
+
+/* porovnanie pôvodná / nová */
+.duo { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); }
+.duo div { height: 54px; display: flex; align-items: flex-end; padding: 6px; font-size: 11px; color: #fff; }
+.duo div:first-child { background: var(--orig); }
+.duo div:last-child { background: var(--blue); }
+
+/* ukážky prvkov v jazyku Papír */
+.demo { display: grid; gap: 10px; }
+.strip { display: inline-block; padding: 6px 10px 5px; font: 400 22px/1 var(--font-r); background: #111; color: var(--blue); }
+.strip--inv { background: var(--blue); color: #111; }
+.demo-black { background: #111; padding: 14px; display: grid; gap: 10px; justify-items: start; }
+.demo-black p { margin: 0; color: #ecebe4; }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 13px 23px; border-radius: 14px; background: var(--blue); color: #fff; font: 500 15px/1.33 var(--font-t); border: 0; }
+.big { font: 400 64px/.9 var(--font-r); color: var(--blue); }
+.link { color: var(--ink); text-decoration: none; background: linear-gradient(#111, #111) 0 100% / 100% 0.5em no-repeat; color: var(--blue); padding: 0 2px; font-weight: 500; }
+
+/* kontrast */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+td { padding: 5px 0; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+td:nth-child(2), td:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td:nth-child(2) { color: var(--ink-2); padding-right: 10px; }
+.sw { display: inline-block; width: 18px; height: 14px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--hair); }
+.ok { color: #1a7f37; } .mid { color: #9a6700; } .bad { color: #b3261e; }
+.note { color: var(--ink-2); font-size: 12px; margin: 6px 0 0; }
+
+/* ---------- náhľad ---------- */
+.main { height: 100vh; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--hair); }
+.bar .row button { padding: 7px 9px; }
+.bar label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.stage { display: grid; grid-template-columns: 1fr; gap: 0; min-height: 0; background: #d8d8d8; }
+.stage.is-duo { grid-template-columns: 1fr 1fr; gap: 2px; }
+.pane { position: relative; min-height: 0; display: flex; justify-content: center; overflow: hidden; }
+.pane iframe { border: 0; width: 100%; height: 100%; background: var(--paper); }
+.stage.is-mobile .pane iframe { width: 390px; }
+.pane__tag { position: absolute; bottom: 10px; left: 10px; z-index: 2; padding: 5px 8px 4px; font: 400 15px/1 var(--font-r); background: #111; color: var(--tag); pointer-events: none; }
+.stage:not(.is-duo) .pane--orig { display: none; }
+.stage:not(.is-duo) .pane__tag { display: none; }
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <h1>Test modré</h1>
+
+  <section>
+    <h2>Nová modrá</h2>
+    <div class="pick">
+      <input type="color" id="pick" value="#00b2ff" aria-label="Výber farby">
+      <div class="pick__hex">
+        <input id="hex" value="#00B2FF" spellcheck="false" aria-label="Hex kód">
+        <small id="rgb">rgb(0, 178, 255)</small>
+      </div>
+    </div>
+  </section>
+
+
+  <section>
+    <h2>Na webe / nová</h2>
+    <div class="duo"><div>#00B2FF</div><div id="duoNew">#00B2FF</div></div>
+    <div class="row" style="margin-top:8px">
+      <button id="reset">Späť na web</button>
+      <button id="copy">Kopírovať hex</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Návrhy</h2>
+    <div class="presets" id="presets"></div>
+    <div class="row mine">
+      <button id="save">+ Uložiť aktuálnu</button>
+      <button id="clear">Vymazať uložené</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Prvky</h2>
+    <div class="demo">
+      <div><span class="strip">Vltavská filharmonie</span></div>
+      <div><span class="btn">Podpořte stavbu</span></div>
+      <div class="big">1 800</div>
+      <p style="margin:0">Text s <a class="link" href="#" onclick="return false">odkazom pri hoveri</a> v odseku.</p>
+      <div class="demo-black">
+        <span class="strip strip--inv">Jak být u toho</span>
+        <p>Čierny pás: páska sa obráti.</p>
+        <span class="btn">Podpořte stavbu</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Kontrast (WCAG)</h2>
+    <table id="contrast"></table>
+    <p class="note">AA: 4,5 pre bežný text, 3 pre veľký text (od 24 px) a ovládače.</p>
+  </section>
+</aside>
+
+<main class="main">
+  <div class="bar">
+    <div class="row" id="pages"></div>
+    <label><input type="checkbox" id="duo"> Vedľa webu</label>
+    <label><input type="checkbox" id="mobile"> Mobil (390 px)</label>
+    <label><input type="checkbox" id="sync" checked> Spoločný scroll</label>
+  </div>
+  <div class="stage" id="stage">
+    <div class="pane pane--orig" style="--tag:#00b2ff"><span class="pane__tag">Na webe</span><iframe id="fOrig" title="Modrá na webe"></iframe></div>
+    <div class="pane pane--new" style="--tag:var(--blue)"><span class="pane__tag">Nová</span><iframe id="fNew" title="Nová modrá"></iframe></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const WEB = [0, 178, 255];   // modrá, ktorá je teraz v CSS webu (--blue)
+  const PAGES = [
+    ["Úvod", "index.html"], ["Úvod B", "index-b.html"], ["Příběh", "pribeh.html"], ["Partnerství", "partnerstvi.html"],
+    ["Magazín", "magazin.html"], ["Galerie", "galerie.html"], ["Kontakt", "kontakt.html"], ["Podpořte", "podporte.html"],
+    ["Děkujeme", "dekujeme.html"], ["404", "404.html"]
+  ];
+  const PRESETS = ["#0096ff", "#0088ff", "#007aff", "#0a6cff", "#1f5bff", "#0055d4", "#00a3ff", "#00b2ff",
+                   "#2a7fff", "#3b6cf6", "#0070c9", "#005eb8"];
+  const KEY = "nfvf-modra-ulozene";
+
+  const $ = (s) => document.querySelector(s);
+  const pick = $("#pick"), hex = $("#hex"), rgbOut = $("#rgb"), stage = $("#stage");
+  const fNew = $("#fNew"), fOrig = $("#fOrig");
+  let cur = WEB.slice();
+
+  /* ---------- farby ---------- */
+  const toHex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+  const parse = (s) => {
+    s = s.trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(s)) s = s.split("").map((x) => x + x).join("");
+    if (!/^[0-9a-f]{6}$/i.test(s)) return null;
+    return [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16));
+  };
+  const lum = (c) => {
+    const [r, g, b] = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+    return .2126 * r + .7152 * g + .0722 * b;
+  };
+  const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
+
+  /* Všetky zápisy modrej webu: #00b2ff (aj %2300b2ff v SVG v CSS), rgb(0, 178, 255), rgba(0, 178, 255, a) */
+  const hx = (c) => toHex(c).slice(1);
+  const RE = new RegExp(`(#|%23)${hx(WEB)}\\b|rgba?\\(\\s*${WEB.join("\\s*,\\s*")}\\s*(?:,\\s*([\\d.]+%?)\\s*)?\\)`, "gi");
+  const swap = (text) => text.replace(RE, (m, pre, a) =>
+    pre ? pre + hx(cur) : a !== undefined ? `rgba(${cur.join(", ")}, ${a})` : `rgb(${cur.join(", ")})`);
+
+  /* ---------- prepis v rámčeku ---------- */
+  const store = new WeakMap();   // pravidlo → { vlastnosť: [pôvodná hodnota, priorita] }
+  const walk = (rules, fn) => { for (const r of rules) { if (r.style) fn(r); if (r.cssRules) walk(r.cssRules, fn); } };
+
+  const recolor = (frame) => {
+    let doc, win;
+    try { doc = frame.contentDocument; win = frame.contentWindow; } catch (e) { return; }
+    if (!doc || !doc.documentElement) return;
+    // 1) CSS: premenné aj napevno zapísané farby (aj v @media)
+    for (const sheet of doc.styleSheets) {
+      let rules; try { rules = sheet.cssRules; } catch (e) { continue; }   // Google Fonts: iný pôvod
+      walk(rules, (r) => {
+        let map = store.get(r);
+        if (!map) {
+          map = {};
+          for (let i = 0; i < r.style.length; i++) {
+            const p = r.style[i], v = r.style.getPropertyValue(p);
+            RE.lastIndex = 0;
+            if (RE.test(v)) map[p] = [v, r.style.getPropertyPriority(p)];
+          }
+          store.set(r, map);
+        }
+        for (const p in map) r.style.setProperty(p, swap(map[p][0]), map[p][1]);
+      });
+    }
+    // 2) atribúty a inline štýly (SVG z HTML aj z JS, ktoré si prečítalo --blue pri štarte)
+    recolorAttrs(frame);
+    // 3) canvas (sála v Hudbe): pôvodná modrá sa pri kreslení zamení za novú
+    const proto = win.CanvasRenderingContext2D && win.CanvasRenderingContext2D.prototype;
+    if (proto && !proto.__modra) {
+      const d = Object.getOwnPropertyDescriptor(proto, "fillStyle");
+      Object.defineProperty(proto, "fillStyle", {
+        get() { return d.get.call(this); },
+        set(v) { d.set.call(this, typeof v === "string" ? swap(v) : v); },
+        configurable: true
+      });
+      proto.__modra = true;
+    }
+    win.dispatchEvent(new win.Event("resize"));
+  };
+
+  // Skripty stránky pridávajú SVG aj po načítaní (os Cesty pri scrolle) → sledovať zmeny DOM
+  const watch = (frame) => {
+    const doc = frame.contentDocument; if (!doc) return;
+    let q = false;
+    new frame.contentWindow.MutationObserver(() => {
+      if (q) return; q = true;
+      requestAnimationFrame(() => { q = false; recolorAttrs(frame); });
+    }).observe(doc.body, { childList: true, subtree: true });
+  };
+  const recolorAttrs = (frame) => {
+    const doc = frame.contentDocument; if (!doc) return;
+    doc.querySelectorAll("[fill], [stroke], [stop-color], [style]").forEach((el) => {
+      for (const a of ["fill", "stroke", "stop-color", "style"]) {
+        if (!el.hasAttribute(a)) continue;
+        const key = "modraOrig" + a.replace("-", "");
+        if (el.dataset[key] === undefined) {
+          const v = el.getAttribute(a); RE.lastIndex = 0;
+          if (!RE.test(v)) continue;
+          el.dataset[key] = v;
+        }
+        const nv = swap(el.dataset[key]);
+        if (el.getAttribute(a) !== nv) el.setAttribute(a, nv);
+      }
+    });
+  };
+
+  fNew.addEventListener("load", () => { recolor(fNew); watch(fNew); hookScroll(fNew, fOrig); });
+  fOrig.addEventListener("load", () => hookScroll(fOrig, fNew));
+
+  /* spoločný scroll */
+  let lock = false;
+  const hookScroll = (a, b) => {
+    try {
+      a.contentWindow.addEventListener("scroll", () => {
+        if (!$("#sync").checked || !stage.classList.contains("is-duo") || lock) return;
+        lock = true;
+        try { b.contentWindow.scrollTo(0, a.contentWindow.scrollY); } catch (e) {}
+        requestAnimationFrame(() => { lock = false; });
+      }, { passive: true });
+    } catch (e) {}
+  };
+
+  /* ---------- UI ---------- */
+  const hashNow = () => "#" + hx(cur) + (pageNow ? "/" + pageNow : "");
+  const update = () => {
+    const h = toHex(cur);
+    document.documentElement.style.setProperty("--blue", h);
+    rgbOut.textContent = `rgb(${cur.join(", ")})`;
+    $("#duoNew").textContent = h.toUpperCase();
+    history.replaceState(null, "", hashNow());
+    renderPresets(); renderContrast();
+    recolor(fNew);
+  };
+  const set = (c, from) => {
+    cur = c;
+    if (from !== "pick") pick.value = toHex(c);
+    if (from !== "hex") hex.value = toHex(c).toUpperCase();
+    update();
+  };
+
+  const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const renderPresets = () => {
+    const box = $("#presets"), h = toHex(cur);
+    box.innerHTML = "";
+    for (const p of [...PRESETS, ...saved()]) {
+      const b = document.createElement("button");
+      b.style.setProperty("--c", p);
+      b.setAttribute("aria-pressed", String(p === h));
+      b.title = p.toUpperCase();
+      b.innerHTML = `<span>${p.slice(1).toUpperCase()}${p === "#0096ff" ? " · pôv." : p === toHex(WEB) ? " · web" : ""}</span>`;
+      b.onclick = () => set(parse(p));
+      box.append(b);
+    }
+  };
+
+  const renderContrast = () => {
+    const P = [235, 235, 235], K = [17, 17, 17], W = [255, 255, 255];
+    const rows = [
+      ["Modrá na papieri", cur, P, "veľké čísla, aktuálne"],
+      ["Modrá na čiernej", cur, K, "páska"],
+      ["Čierna na modrej", K, cur, "páska v čiernych plochách"],
+      ["Biela na modrej", W, cur, "modré tlačidlo"]
+    ];
+    const cls = (r) => r >= 4.5 ? "ok" : r >= 3 ? "mid" : "bad";
+    const f = (r) => r.toFixed(2).replace(".", ",");
+    $("#contrast").innerHTML = rows.map(([n, fg, bg, use]) => {
+      const now = ratio(fg, bg), was = ratio(fg === cur ? WEB : fg, bg === cur ? WEB : bg);
+      return `<tr><td><span class="sw" style="background:rgb(${bg});box-shadow:inset 0 0 0 4px rgb(${fg})"></span>${n}<br><span class="note" style="margin:0">${use}</span></td>`
+        + `<td title="na webe">${f(was)}</td><td class="${cls(now)}"><b>${f(now)}</b></td></tr>`;
+    }).join("");
+  };
+
+  pick.addEventListener("input", () => set(parse(pick.value), "pick"));
+  hex.addEventListener("input", () => { const c = parse(hex.value); if (c) set(c, "hex"); });
+  hex.addEventListener("blur", () => { hex.value = toHex(cur).toUpperCase(); });
+  $("#reset").onclick = () => set(WEB.slice());
+  $("#copy").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(toHex(cur).toUpperCase()); e.target.textContent = "Skopírované"; }
+    catch (err) { hex.select(); e.target.textContent = "Označené, Cmd+C"; }
+    setTimeout(() => { e.target.textContent = "Kopírovať hex"; }, 1400);
+  };
+  $("#save").onclick = () => { const s = saved(), h = toHex(cur); if (!s.includes(h) && !PRESETS.includes(h)) { s.push(h); localStorage.setItem(KEY, JSON.stringify(s)); } renderPresets(); };
+  $("#clear").onclick = () => { localStorage.removeItem(KEY); renderPresets(); };
+
+  // stránky
+  let pageNow = "";
+  const go = (file) => {
+    pageNow = file;
+    fNew.src = file; if (stage.classList.contains("is-duo")) fOrig.src = file;
+    document.querySelectorAll("#pages button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === file)));
+    history.replaceState(null, "", hashNow());
+  };
+  for (const [n, f] of PAGES) {
+    const b = document.createElement("button");
+    b.textContent = n; b.dataset.f = f; b.onclick = () => go(f);
+    $("#pages").append(b);
+  }
+  $("#duo").onchange = (e) => {
+    stage.classList.toggle("is-duo", e.target.checked);
+    if (e.target.checked && fOrig.getAttribute("src") !== pageNow) fOrig.src = pageNow;
+  };
+  $("#mobile").onchange = (e) => stage.classList.toggle("is-mobile", e.target.checked);
+
+  // štart: #00b2ff/pribeh.html
+  const [hCol, hPage] = location.hash.slice(1).split("/");
+  set(parse((hCol || "").split("-")[0]) || WEB.slice());
+  go(PAGES.some((p) => p[1] === hPage) ? hPage : "index.html");
+})();
+</script>
+</body>
+</html>
